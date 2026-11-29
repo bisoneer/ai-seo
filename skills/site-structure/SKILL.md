@@ -1,16 +1,28 @@
 ---
 name: site-structure
 description: "Use when planning URLs, hubs, or internal links."
-version: 0.1.0
-author: Justin Brock (jbrck)
 license: MIT
-platforms: [linux, macos]
+compatibility: Needs web access to read the live site.
 metadata:
+  author: Justin Brock (jbrck)
+  version: 0.2.0
   hermes:
-    tags: [seo, information-architecture, internal-linking, urls, navigation, migrations]
-    related_skills: [search-program, technical-audit, query-research, content-opportunities]
+    tags:
+    - seo
+    - information-architecture
+    - internal-linking
+    - urls
+    - navigation
+    - migrations
+    related_skills:
+    - search-program
+    - technical-audit
+    - query-research
+    - content-opportunities
   provenance:
-    - {repo: "coreyhaines31/marketingskills", path: "skills/site-architecture/SKILL.md", use: "idea of designing page hierarchy and hub pages from query clusters"}
+  - repo: coreyhaines31/marketingskills
+    path: skills/site-architecture/SKILL.md
+    use: idea of designing page hierarchy and hub pages from query clusters
 ---
 
 # Site Structure

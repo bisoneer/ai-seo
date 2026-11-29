@@ -1,17 +1,35 @@
 ---
 name: query-research
 description: "Use when choosing queries or buyer questions to target."
-version: 0.1.0
-author: Justin Brock (jbrck)
 license: MIT
-platforms: [linux, macos]
+compatibility: Python 3 (standard library) for the script; web access.
 metadata:
+  author: Justin Brock (jbrck)
+  version: 0.2.0
   hermes:
-    tags: [seo, aeo, keyword-research, buyer-questions, autocomplete, intent, competitors]
-    related_skills: [search-program, search-console, content-opportunities, site-structure, ai-answer-audit, ahrefs, dataforseo]
+    tags:
+    - seo
+    - aeo
+    - keyword-research
+    - buyer-questions
+    - autocomplete
+    - intent
+    - competitors
+    related_skills:
+    - search-program
+    - search-console
+    - content-opportunities
+    - site-structure
+    - ai-answer-audit
+    - ahrefs
+    - dataforseo
   provenance:
-    - {repo: "nowork-studio/notfair-plugin", path: "skills/keyword-research/SKILL.md", use: "idea of clustering queries by intent and mapping clusters to pages"}
-    - {repo: "nowork-studio/notfair-plugin", path: "skills/competitor-pages/SKILL.md", use: "idea of a competitor page gap check for a target query"}
+  - repo: nowork-studio/notfair-plugin
+    path: skills/keyword-research/SKILL.md
+    use: idea of clustering queries by intent and mapping clusters to pages
+  - repo: nowork-studio/notfair-plugin
+    path: skills/competitor-pages/SKILL.md
+    use: idea of a competitor page gap check for a target query
 ---
 
 # Query Research
@@ -30,7 +48,7 @@ Don't use for: improving pages that already rank (`content-opportunities`, `page
 - Sales call notes, support tickets, or chat logs as plain text, if the client has them. Strip personal data first.
 
 ## How to Run
-Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder with `terminal`.
+Set `S` to this skill's `scripts` folder and run these from the engagement folder in a shell.
 
 `python3 $S/question_mine.py --seeds "crm for agencies" "acme" --gsc-csv Queries.csv --text-file notes.txt > seo/questions.csv`
 
@@ -52,7 +70,7 @@ Output columns: `question,intent,source,seed,impressions`. Autocomplete sources 
 - Search endpoints block bursty traffic: the script pauses between calls. Don't parallelize it.
 
 ## Verification
-- `terminal(command="cd $S && pytest -q")` passes.
+- `cd $S && pytest -q` passes.
 - Every cluster in the deliverable has evidence (source column), intent, SERP format, and a mapped page.
 
 ## Sources

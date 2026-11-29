@@ -1,17 +1,36 @@
 ---
 name: ai-answer-audit
 description: "Use when checking what AI says about a brand. Score it."
-version: 0.1.0
-author: Justin Brock (jbrck)
 license: MIT
-platforms: [linux, macos]
+compatibility: Python 3 (standard library) for the script; a real browser or AI vendor API keys to sample answers.
 metadata:
+  author: Justin Brock (jbrck)
+  version: 0.2.0
   hermes:
-    tags: [aeo, ai-visibility, chatgpt, perplexity, claude, gemini, grok, ai-overviews, citations]
-    related_skills: [search-program, brand-facts, ai-crawler-access, query-research, dataforseo, profound]
+    tags:
+    - aeo
+    - ai-visibility
+    - chatgpt
+    - perplexity
+    - claude
+    - gemini
+    - grok
+    - ai-overviews
+    - citations
+    related_skills:
+    - search-program
+    - brand-facts
+    - ai-crawler-access
+    - query-research
+    - dataforseo
+    - profound
   provenance:
-    - {repo: "coreyhaines31/marketingskills", path: "skills/ai-seo/SKILL.md", use: "the retrieved, cited, mentioned, recommended visibility ladder"}
-    - {repo: "nowork-studio/notfair-plugin", path: "skills/geo-optimizer/SKILL.md", use: "idea of tracking a fixed prompt set across AI engines"}
+  - repo: coreyhaines31/marketingskills
+    path: skills/ai-seo/SKILL.md
+    use: the retrieved, cited, mentioned, recommended visibility ladder
+  - repo: nowork-studio/notfair-plugin
+    path: skills/geo-optimizer/SKILL.md
+    use: idea of tracking a fixed prompt set across AI engines
 ---
 
 # AI Answer Audit
@@ -30,14 +49,14 @@ Don't use for: crawler access (`ai-crawler-access`), fixing facts (`brand-facts`
 - `aeo/answers.jsonl`: one line per captured answer, shape in `templates/answers.template.jsonl`. Optional `"recommended": true|false` is a human judgment.
 
 ## Methods (record one per answer)
-- `browser`: the consumer app, logged out or a clean profile, in `browser_exec`. Closest to what buyers see. Captures text and cited links.
+- `browser`: the consumer app, logged out or a clean profile, in a real browser. Closest to what buyers see. Captures text and cited links.
 - `api`: vendor APIs with web search enabled: OpenAI's web search tool [S:oai-web-search-tool], Anthropic's web search tool [S:anthropic-web-search-tool], xAI's web search tool for Grok, which returns citations [S:xai-web-search] [S:xai-citations]. API answers differ from the consumer apps; never mix methods in one rate.
 - `api` through DataForSEO: `dataforseo` samples ChatGPT, Claude, Gemini, and Perplexity at volume and converts the answers to this file's format with engine `<engine>-api`. Vendor panels such as `profound` or Ahrefs Brand Radar are separate measurements; report them beside these rates, never inside them.
 - Google AI Overviews and AI Mode: capture in a browser. Their traffic is inside GSC "Web" totals [S:g-ai-features]; the answer text is only visible on the SERP.
 - ChatGPT search shows sources and links when it searches the web [S:oai-chatgpt-search].
 
 ## How to Run
-Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder with `terminal`.
+Set `S` to this skill's `scripts` folder and run these from the engagement folder in a shell.
 
 `python3 $S/score_answers.py --answers aeo/answers.jsonl --facts aeo/brand-facts.json --prompts aeo/prompts.json --export-texts aeo/facts/captured/answers`
 
@@ -59,7 +78,7 @@ Output per prompt and engine: `mention_rate`, `own_citation_rate`, `recommendati
 - Never fabricate an answer or fill a missing run. A blocked engine is reported as blocked.
 
 ## Verification
-- `terminal(command="cd $S && pytest -q")` passes.
+- `cd $S && pytest -q` passes.
 - The report table rows match `score_answers.py` output exactly.
 
 ## Sources

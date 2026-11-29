@@ -4,7 +4,7 @@
 Usage:
   python3 nojs_parity.py --url https://example.com/pricing --rendered rendered.txt --must "$49/mo" "10,000 API calls"
   python3 nojs_parity.py --html-file page.html --rendered rendered.txt --must "$49/mo"
-rendered.txt = document.body.innerText captured with browser_exec.
+rendered.txt = document.body.innerText captured in a real browser.
 Exit code 1 when verdict is FAIL (a result, not a crash).
 """
 import argparse

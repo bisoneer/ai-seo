@@ -1,17 +1,41 @@
 ---
 name: search-program
 description: "Use when running SEO/AEO for a client. Plan and report."
-version: 0.1.0
-author: Justin Brock (jbrck)
 license: MIT
-platforms: [linux, macos]
+compatibility: Needs web access to read live pages and SERPs.
 metadata:
+  author: Justin Brock (jbrck)
+  version: 0.2.0
   hermes:
-    tags: [seo, aeo, program, prioritization, reporting, cadence]
-    related_skills: [technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo]
+    tags:
+    - seo
+    - aeo
+    - program
+    - prioritization
+    - reporting
+    - cadence
+    related_skills:
+    - technical-audit
+    - ai-crawler-access
+    - search-console
+    - page-review
+    - structured-data
+    - query-research
+    - content-opportunities
+    - site-structure
+    - brand-facts
+    - ai-answer-audit
+    - screaming-frog
+    - ahrefs
+    - profound
+    - dataforseo
   provenance:
-    - {repo: "coreyhaines31/marketingskills", path: "skills/seo-audit/SKILL.md", use: "idea of an audit priority order (crawl, technical, on-page, content, authority)"}
-    - {repo: "nowork-studio/notfair-plugin", path: "skills/seo-analysis/SKILL.md", use: "idea of loading prior audit history before a new pass"}
+  - repo: coreyhaines31/marketingskills
+    path: skills/seo-audit/SKILL.md
+    use: idea of an audit priority order (crawl, technical, on-page, content, authority)
+  - repo: nowork-studio/notfair-plugin
+    path: skills/seo-analysis/SKILL.md
+    use: idea of loading prior audit history before a new pass
 ---
 
 # Search Program
@@ -92,7 +116,7 @@ AI answers and journalists cite specific, sourced numbers. When the answer audit
 Every external claim in these skills cites a source id like `[S:g-ai-features]` that resolves in the repo's `sources/registry.json`.
 1. From the repo root run `python3 tools/check_sources.py`. Done when every source shows SAME or has been handled.
 2. For each CHANGED or MOVED id: re-read the page, then search the skills for `[S:<id>]` with `search_files` and fix any statement the page no longer supports. Record what changed in `CHANGELOG.md`.
-3. For each MANUAL id: read it in a browser (`browser_exec`) and compare with the skills that cite it.
+3. For each MANUAL id: read it in a real browser and compare with the skills that cite it.
 4. Run `python3 tools/check_sources.py --update`, then `python3 tools/validate_skills.py` and `pytest -q`. Commit and push to main.
 5. AI crawler tokens live only in `ai-crawler-access/assets/ai_bots.json`. Update `checked_on` there when the vendor pages were re-read.
 

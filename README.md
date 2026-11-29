@@ -1,10 +1,10 @@
 # aeo-seo
 
-SEO and AI answer visibility (AEO) skills for AI agents that read `SKILL.md` files: Hermes Agent, Claude Code, Grok, Cursor, and others. Every claim about how Google, Bing, OpenAI, Anthropic, Perplexity, or xAI behave cites the publisher's own documentation, and a checker flags when those pages change.
+SEO and AI answer visibility (AEO) skills for any AI agent that reads `SKILL.md` files or Agent Plugins packages: Claude Code, Codex, Cursor, Hermes Agent, and others. Every claim about how Google, Bing, OpenAI, Anthropic, Perplexity, or xAI behave cites the publisher's own documentation, and a checker flags when those pages change.
 
 ## Skills
 
-### SEO and AEO (`skills/seo-aeo/`)
+### SEO and AEO (`skills/`)
 
 | Skill | Use it when |
 |---|---|
@@ -22,7 +22,7 @@ SEO and AI answer visibility (AEO) skills for AI agents that read `SKILL.md` fil
 
 ### Tool skills (separate repos)
 
-Each vendor tool has its own repo, so you install only the tools you pay for. They write data the skills above read, and the skills above name them in `related_skills`. Clone each next to this repo and add its `skills` folder to `external_dirs`.
+Each vendor tool has its own repo, so you install only the tools you pay for. They write data the skills above read, and the skills above name them in `related_skills`. Install each the same way as this repo; the Claude Code marketplace below lists all of them.
 
 | Skill | Use it when |
 |---|---|
@@ -33,23 +33,51 @@ Each vendor tool has its own repo, so you install only the tools you pay for. Th
 
 Scripts are Python 3 standard library only. Each script has offline tests next to it.
 
-## Quick start
+## Install
 
-Hermes Agent, linked so `git pull` updates the skills:
+The skills follow the open [Agent Skills](https://agentskills.io/specification) format, one `skills/<name>/SKILL.md` folder each, and the repo root is an [Agent Plugins](https://agent-plugins.org/) 1.0.0 package (`plugin.json`), so any agent that reads either format can use them. Nothing here is tied to one agent.
 
-```bash
-git clone git@github.com:jbrck/aeo-seo.git ~/aeo-seo
-hermes config set skills.external_dirs '["~/aeo-seo/skills"]'
-hermes skills list
+### As a plugin
+
+Claude Code, from the `aeo-seo` marketplace:
+
+```
+/plugin marketplace add jbrck/aeo-seo
+/plugin install aeo-seo@aeo-seo
+/plugin install aeo-seo-screaming-frog@aeo-seo
+/plugin install aeo-seo-ahrefs@aeo-seo
+/plugin install aeo-seo-profound@aeo-seo
+/plugin install aeo-seo-dataforseo@aeo-seo
 ```
 
-Other agents, copied:
+Hermes Agent:
 
 ```bash
-cp -r skills/seo-aeo ~/.claude/skills/
-cp -r skills/seo-aeo ~/.grok/skills/
-cp -r skills/seo-aeo ~/.cursor/skills/
+hermes plugins install jbrck/aeo-seo --no-enable
+hermes plugins enable aeo-seo
 ```
+
+Cursor loads Agent Plugins packages. Install from the Customize page, or clone the repo into `~/.cursor/plugins/local/aeo-seo` to load it locally.
+
+Plugin loaders may prefix skill names with the plugin name (for example `aeo-seo:technical-audit`). Cross-references in `related_skills` use the bare skill name.
+
+### As plain skills
+
+For any agent that reads `SKILL.md` folders. Symlinks keep the skills current with `git pull`:
+
+```bash
+git clone https://github.com/jbrck/aeo-seo.git ~/aeo-seo
+mkdir -p ~/.agents/skills
+ln -s ~/aeo-seo/skills/* ~/.agents/skills/
+```
+
+| Agent | Skills folder |
+|---|---|
+| Codex | `~/.agents/skills/` |
+| Cursor | `~/.agents/skills/`, `~/.cursor/skills/`, or `~/.claude/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| Hermes Agent | add `~/aeo-seo/skills` to `skills.external_dirs` |
+| Anything else | whatever folder it reads skills from, or point it at `skills/` |
 
 ## Keeping it current
 
@@ -60,7 +88,7 @@ python3 tools/validate_skills.py
 pytest -q
 ```
 
-`check_sources.py` prints SAME, CHANGED, MOVED, NEW, ERROR, or MANUAL per source and exits 1 when anything needs a look. For each CHANGED source, re-read the page, search the skills for its `[S:<id>]` citations, fix what the page no longer supports, and note it in `CHANGELOG.md`. MANUAL sources block plain fetches; read them in a browser. AI crawler user agents live only in `skills/seo-aeo/ai-crawler-access/assets/ai_bots.json`.
+`check_sources.py` prints SAME, CHANGED, MOVED, NEW, ERROR, or MANUAL per source and exits 1 when anything needs a look. For each CHANGED source, re-read the page, search the skills for its `[S:<id>]` citations, fix what the page no longer supports, and note it in `CHANGELOG.md`. MANUAL sources block plain fetches; read them in a browser. AI crawler user agents live only in `skills/ai-crawler-access/assets/ai_bots.json`.
 
 ## Development
 
@@ -70,7 +98,7 @@ pytest -q
 python3 tools/validate_skills.py
 ```
 
-Rules the validator enforces: `name` matches the folder; `description` starts with "Use when", ends with a period, and is 60 characters or fewer; `author` is `Justin Brock (jbrck)`; `license` is MIT; every skill has a `## Sources` section and only cites ids that exist in `sources/registry.json`; scripts have tests; no machine paths or key-shaped strings. Private strings that must never be published go one regex per line in `.local/forbidden.txt`, which git ignores.
+Rules the validator enforces: `name` matches the folder; `description` starts with "Use when", ends with a period, and is 60 characters or fewer; only Agent Skills spec fields sit at the top level, in block-style YAML; `metadata.author` is `Justin Brock (jbrck)`; `metadata.version` is semver; `license` is MIT; skills sit directly in `skills/<name>/`; `plugin.json` follows Agent Plugins 1.0.0 and `.claude-plugin/plugin.json` matches it; skill text names no agent-specific tools; every skill has a `## Sources` section and only cites ids that exist in `sources/registry.json`; scripts have tests; no machine paths or key-shaped strings. Private strings that must never be published go one regex per line in `.local/forbidden.txt`, which git ignores.
 
 ## License
 

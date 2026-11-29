@@ -1,16 +1,27 @@
 ---
 name: search-console
 description: "Use when pulling GSC or Bing Webmaster data. Read it right."
-version: 0.1.0
-author: Justin Brock (jbrck)
 license: MIT
-platforms: [linux, macos]
+compatibility: Python 3 (standard library); a Google Search Console OAuth token in GSC_ACCESS_TOKEN; web access.
 metadata:
+  author: Justin Brock (jbrck)
+  version: 0.2.0
   hermes:
-    tags: [seo, google-search-console, bing-webmaster-tools, url-inspection, indexnow, measurement]
-    related_skills: [search-program, content-opportunities, technical-audit]
+    tags:
+    - seo
+    - google-search-console
+    - bing-webmaster-tools
+    - url-inspection
+    - indexnow
+    - measurement
+    related_skills:
+    - search-program
+    - content-opportunities
+    - technical-audit
   provenance:
-    - {repo: "nowork-studio/notfair-plugin", path: "skills/seo-analysis/SKILL.md", use: "idea of pairing Search Analytics pulls with URL Inspection on top pages"}
+  - repo: nowork-studio/notfair-plugin
+    path: skills/seo-analysis/SKILL.md
+    use: idea of pairing Search Analytics pulls with URL Inspection on top pages
 ---
 
 # Search Console
@@ -29,7 +40,7 @@ Don't use for: deciding what to fix from the data (`content-opportunities`), cra
 - Bing: Webmaster Tools exports (Search Performance, Site Explorer, URL Inspection), or the user reads the screens with you.
 
 ## How to Run
-Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder with `terminal`.
+Set `S` to this skill's `scripts` folder and run these from the engagement folder in a shell.
 
 | Command | Does |
 |---|---|
@@ -58,7 +69,7 @@ Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder wi
 - Exports from the UI cap at 1,000 rows. Say so when working from exports.
 
 ## Verification
-- `terminal(command="cd $S && pytest -q")` passes.
+- `cd $S && pytest -q` passes.
 - The output JSON records `site`, `start`, `end`, `dimensions`, `data_state`, and filter; the report quotes them.
 
 ## Sources

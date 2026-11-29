@@ -1,16 +1,28 @@
 ---
 name: brand-facts
 description: "Use when brand facts or pricing drift. Find stale copies."
-version: 0.1.0
-author: Justin Brock (jbrck)
 license: MIT
-platforms: [linux, macos]
+compatibility: Python 3 (standard library) for the script; web access and a real browser for JavaScript pages.
 metadata:
+  author: Justin Brock (jbrck)
+  version: 0.2.0
   hermes:
-    tags: [aeo, entity, brand, pricing, consistency, knowledge-panel]
-    related_skills: [search-program, ai-answer-audit, structured-data, page-review]
+    tags:
+    - aeo
+    - entity
+    - brand
+    - pricing
+    - consistency
+    - knowledge-panel
+    related_skills:
+    - search-program
+    - ai-answer-audit
+    - structured-data
+    - page-review
   provenance:
-    - {repo: "coreyhaines31/marketingskills", path: "skills/ai-seo/SKILL.md", use: "idea that consistent brand facts across the web shape AI answers"}
+  - repo: coreyhaines31/marketingskills
+    path: skills/ai-seo/SKILL.md
+    use: idea that consistent brand facts across the web shape AI answers
 ---
 
 # Brand Facts
@@ -25,10 +37,10 @@ Don't use for: writing marketing copy.
 
 ## Inputs
 - `aeo/brand-facts.json`: copy `templates/brand-facts.template.json`. Seed it from the client's product marketing context file if one exists (for example `.agents/product-marketing.md`), then have a named person at the client verify every fact. `NEEDS CLIENT INPUT` values block the report.
-- Third-party profiles the brand controls or appears on: Google Business Profile, LinkedIn, Crunchbase, G2, Capterra, app stores, Wikipedia/Wikidata if they exist, partner directories. Save each as HTML or text in `aeo/facts/captured/` (use `browser_exec` for JS pages).
+- Third-party profiles the brand controls or appears on: Google Business Profile, LinkedIn, Crunchbase, G2, Capterra, app stores, Wikipedia/Wikidata if they exist, partner directories. Save each as HTML or text in `aeo/facts/captured/` (use a real browser for JavaScript pages).
 
 ## How to Run
-Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder with `terminal`.
+Set `S` to this skill's `scripts` folder and run these from the engagement folder in a shell.
 
 | Command | Does |
 |---|---|
@@ -51,7 +63,7 @@ Findings: `STALE` (an old value is present), `MISSING_ON_SOURCE` (the fact's own
 - Facts need a verification date. A fact nobody re-verified in 6 months is unverified.
 
 ## Verification
-- `terminal(command="cd $S && pytest -q")` passes.
+- `cd $S && pytest -q` passes.
 - Re-run the same scans after fixes; the finding count drops and fixed sources show no STALE rows.
 
 ## Sources

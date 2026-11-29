@@ -1,18 +1,36 @@
 ---
 name: page-review
 description: "Use when reviewing one page for search and AI answers."
-version: 0.1.0
-author: Justin Brock (jbrck)
 license: MIT
-platforms: [linux, macos]
+compatibility: Needs web access and a real browser to check the live page and SERP.
 metadata:
+  author: Justin Brock (jbrck)
+  version: 0.2.0
   hermes:
-    tags: [seo, aeo, on-page, title, meta-description, content-quality, intent]
-    related_skills: [search-program, technical-audit, structured-data, search-console, brand-facts]
+    tags:
+    - seo
+    - aeo
+    - on-page
+    - title
+    - meta-description
+    - content-quality
+    - intent
+    related_skills:
+    - search-program
+    - technical-audit
+    - structured-data
+    - search-console
+    - brand-facts
   provenance:
-    - {repo: "nowork-studio/notfair-plugin", path: "skills/seo-page/SKILL.md", use: "idea of a single-page review that starts from the queries the page already gets"}
-    - {repo: "nowork-studio/notfair-plugin", path: "skills/meta-tags-optimizer/SKILL.md", use: "idea of writing title and description options against the live SERP"}
-    - {repo: "coreyhaines31/marketingskills", path: "skills/ai-seo/SKILL.md", use: "idea of making key claims extractable as standalone sentences"}
+  - repo: nowork-studio/notfair-plugin
+    path: skills/seo-page/SKILL.md
+    use: idea of a single-page review that starts from the queries the page already gets
+  - repo: nowork-studio/notfair-plugin
+    path: skills/meta-tags-optimizer/SKILL.md
+    use: idea of writing title and description options against the live SERP
+  - repo: coreyhaines31/marketingskills
+    path: skills/ai-seo/SKILL.md
+    use: idea of making key claims extractable as standalone sentences
 ---
 
 # Page Review
@@ -27,7 +45,7 @@ Don't use for: site-wide audits (`technical-audit`), schema writing (`structured
 
 ## Inputs
 - The URL, and its target queries: from `search-console` (`--page-contains <path>`) or the user.
-- The live SERP for the top 1 to 3 queries, checked in a browser (`browser_exec`), plus the AI Overview if one shows.
+- The live SERP for the top 1 to 3 queries, checked in a real browser, plus the AI Overview if one shows.
 
 ## Procedure
 1. **Indexable first.** Run `technical-audit` `url_check.py --urls <url>`. Done when status, canonical, and robots are clean or the blocker is the finding (stop there).

@@ -1,16 +1,30 @@
 ---
 name: ai-crawler-access
 description: "Use when AI bots may be blocked or unseen. Prove access."
-version: 0.1.0
-author: Justin Brock (jbrck)
 license: MIT
-platforms: [linux, macos]
+compatibility: Python 3 (standard library) for the scripts; web access; server access logs for the log check.
 metadata:
+  author: Justin Brock (jbrck)
+  version: 0.2.0
   hermes:
-    tags: [aeo, ai-crawlers, robots, cdn, logs, gptbot, claudebot, perplexitybot]
-    related_skills: [search-program, technical-audit, ai-answer-audit, brand-facts]
+    tags:
+    - aeo
+    - ai-crawlers
+    - robots
+    - cdn
+    - logs
+    - gptbot
+    - claudebot
+    - perplexitybot
+    related_skills:
+    - search-program
+    - technical-audit
+    - ai-answer-audit
+    - brand-facts
   provenance:
-    - {repo: "coreyhaines31/marketingskills", path: "skills/ai-seo/SKILL.md", use: "the retrieved, cited, mentioned, recommended visibility ladder"}
+  - repo: coreyhaines31/marketingskills
+    path: skills/ai-seo/SKILL.md
+    use: the retrieved, cited, mentioned, recommended visibility ladder
 ---
 
 # AI Crawler Access
@@ -40,7 +54,7 @@ Don't use for: site-wide technical audits (`technical-audit`), what AI says abou
 - CDN dashboard access or screenshots.
 
 ## How to Run
-Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder with `terminal`.
+Set `S` to this skill's `scripts` folder and run these from the engagement folder in a shell.
 
 | Command | Does |
 |---|---|
@@ -66,7 +80,7 @@ Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder wi
 - Registry entries with `"verified": false` were not re-read on `checked_on`. Say so in reports.
 
 ## Verification
-- `terminal(command="cd $S && pytest -q")` passes.
+- `cd $S && pytest -q` passes.
 - After a fix ships, re-run the same script on the same URLs and show the verdict changed.
 - Spot-check 3 verified GPTBot log lines: their IPs fall inside `aeo/logs/ranges/GPTBot.json`.
 

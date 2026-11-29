@@ -109,7 +109,7 @@ def main():
             docs.append((u, visible_text(fetch_html(u))))
         except Exception as e:  # blocked profiles are common; tell the agent what to do
             report.append({"doc": u, "error": f"{type(e).__name__}: {e}",
-                           "hint": "capture with browser_exec into facts/captured/ and use --text-dir"})
+                           "hint": "capture in a real browser into facts/captured/ and use --text-dir"})
     if a.text_dir:
         for p in sorted(pathlib.Path(a.text_dir).iterdir()):
             if p.suffix in (".html", ".htm"):

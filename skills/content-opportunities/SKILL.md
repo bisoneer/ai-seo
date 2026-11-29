@@ -1,16 +1,31 @@
 ---
 name: content-opportunities
 description: "Use when finding pages to improve, merge, or prune."
-version: 0.1.0
-author: Justin Brock (jbrck)
 license: MIT
-platforms: [linux, macos]
+compatibility: Python 3 (standard library) for the script; a Search Console export.
 metadata:
+  author: Justin Brock (jbrck)
+  version: 0.2.0
   hermes:
-    tags: [seo, content, striking-distance, cannibalization, content-decay, pruning]
-    related_skills: [search-program, search-console, page-review, query-research, site-structure, ahrefs, dataforseo]
+    tags:
+    - seo
+    - content
+    - striking-distance
+    - cannibalization
+    - content-decay
+    - pruning
+    related_skills:
+    - search-program
+    - search-console
+    - page-review
+    - query-research
+    - site-structure
+    - ahrefs
+    - dataforseo
   provenance:
-    - {repo: "nowork-studio/notfair-plugin", path: "skills/content-planner/SKILL.md", use: "idea of a content plan driven by Search Console data"}
+  - repo: nowork-studio/notfair-plugin
+    path: skills/content-planner/SKILL.md
+    use: idea of a content plan driven by Search Console data
 ---
 
 # Content Opportunities
@@ -30,7 +45,7 @@ From `search-console` `gsc_query.py`, final data:
 - Conversion data per page from analytics, if the client shares it.
 
 ## How to Run
-Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder with `terminal`.
+Set `S` to this skill's `scripts` folder and run these from the engagement folder in a shell.
 
 | Command | Does |
 |---|---|
@@ -52,7 +67,7 @@ Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder wi
 - Merges need redirects mapped page to page, not everything to the home page.
 
 ## Verification
-- `terminal(command="cd $S && pytest -q")` passes.
+- `cd $S && pytest -q` passes.
 - After changes ship, re-run the same commands for the next equal window and report the movement for the changed pages only.
 
 ## Sources
