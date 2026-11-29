@@ -1,0 +1,31 @@
+{
+  "brand": "Acme",
+  "aliases": ["Acme", "Acme.io"],
+  "own_domains": ["acme.io"],
+  "as_of": "YYYY-MM-DD",
+  "canonical": {
+    "legal_name": "NEEDS CLIENT INPUT",
+    "one_liner": "Acme is a [category] for [audience] that [differentiator].",
+    "short": "NEEDS CLIENT INPUT",
+    "category": "NEEDS CLIENT INPUT",
+    "founded": "NEEDS CLIENT INPUT",
+    "hq": "NEEDS CLIENT INPUT",
+    "website": "https://acme.io"
+  },
+  "facts": [
+    {
+      "id": "pro_price_monthly",
+      "label": "Pro plan monthly price",
+      "current": ["$49/mo", "$49 per month"],
+      "stale": ["$39/mo", "$39 per month"],
+      "source_url": "https://acme.io/pricing",
+      "verified_by": "NEEDS CLIENT INPUT",
+      "verified_on": ""
+    }
+  ],
+  "competitors": ["Globex", "Initech"],
+  "not_us": [
+    {"name": "Acme Corporation (cartoon anvils)", "markers": ["anvil", "road runner"]}
+  ],
+  "check_urls": []
+}

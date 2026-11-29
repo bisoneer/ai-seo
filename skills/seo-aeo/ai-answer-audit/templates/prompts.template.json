@@ -1,0 +1,14 @@
+{
+  "version": "YYYY-MM",
+  "brand": "Acme",
+  "prompts": [
+    {"id": "cat-1", "intent": "category", "prompt": "What are the best [category] tools for [audience]?"},
+    {"id": "prob-1", "intent": "problem", "prompt": "How do I [job the product does] without [common pain]?"},
+    {"id": "cmp-1", "intent": "comparison", "prompt": "[Competitor A] vs [Competitor B] for [use case]"},
+    {"id": "alt-1", "intent": "alternative", "prompt": "What are good alternatives to [Competitor A]?"},
+    {"id": "price-1", "intent": "pricing", "prompt": "How much does Acme cost?"},
+    {"id": "brand-1", "intent": "brand", "prompt": "What is Acme?"},
+    {"id": "int-1", "intent": "integration", "prompt": "Which [category] tools integrate with [platform]?"},
+    {"id": "trust-1", "intent": "trust", "prompt": "Is Acme SOC 2 compliant?"}
+  ]
+}
