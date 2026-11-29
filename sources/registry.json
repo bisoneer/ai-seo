@@ -1,0 +1,607 @@
+{
+  "about": "Every external source the skills cite. Skills cite with [S:<id>]. tools/check_sources.py fills last_updated, fingerprint, final_url and checked_on.",
+  "sources": [
+    {
+      "id": "g-search-essentials",
+      "publisher": "Google",
+      "title": "Google Search Essentials",
+      "url": "https://developers.google.com/search/docs/essentials",
+      "kind": "official",
+      "topics": [
+        "policy"
+      ]
+    },
+    {
+      "id": "g-technical-reqs",
+      "publisher": "Google",
+      "title": "Google Search technical requirements",
+      "url": "https://developers.google.com/search/docs/essentials/technical",
+      "kind": "official",
+      "topics": [
+        "technical"
+      ]
+    },
+    {
+      "id": "g-spam-policies",
+      "publisher": "Google",
+      "title": "Spam policies for Google web search",
+      "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "kind": "official",
+      "topics": [
+        "policy",
+        "content"
+      ]
+    },
+    {
+      "id": "g-seo-starter",
+      "publisher": "Google",
+      "title": "SEO Starter Guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "kind": "official",
+      "topics": [
+        "on-page"
+      ]
+    },
+    {
+      "id": "g-helpful-content",
+      "publisher": "Google",
+      "title": "Creating helpful, reliable, people-first content",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "kind": "official",
+      "topics": [
+        "content"
+      ]
+    },
+    {
+      "id": "g-gen-ai-content",
+      "publisher": "Google",
+      "title": "Guidance on using generative AI content",
+      "url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "kind": "official",
+      "topics": [
+        "content",
+        "policy"
+      ]
+    },
+    {
+      "id": "g-ai-features",
+      "publisher": "Google",
+      "title": "AI features and your website",
+      "url": "https://developers.google.com/search/docs/appearance/ai-features",
+      "kind": "official",
+      "topics": [
+        "ai-search"
+      ]
+    },
+    {
+      "id": "g-robots-spec",
+      "publisher": "Google",
+      "title": "How Google interprets the robots.txt specification",
+      "url": "https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec",
+      "kind": "official",
+      "topics": [
+        "crawl"
+      ]
+    },
+    {
+      "id": "g-common-crawlers",
+      "publisher": "Google",
+      "title": "Google's common crawlers",
+      "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "kind": "official",
+      "topics": [
+        "crawl",
+        "ai-crawlers"
+      ]
+    },
+    {
+      "id": "g-google-extended",
+      "publisher": "Google",
+      "title": "Google-Extended",
+      "url": "https://developers.google.com/crawling/docs/google-extended",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers"
+      ]
+    },
+    {
+      "id": "g-verify-requests",
+      "publisher": "Google",
+      "title": "Verifying Google crawlers and fetchers",
+      "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+      "kind": "official",
+      "topics": [
+        "crawl",
+        "logs"
+      ]
+    },
+    {
+      "id": "g-js-seo",
+      "publisher": "Google",
+      "title": "JavaScript SEO basics",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      "kind": "official",
+      "topics": [
+        "rendering"
+      ]
+    },
+    {
+      "id": "g-canonical",
+      "publisher": "Google",
+      "title": "How to specify a canonical URL",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+      "kind": "official",
+      "topics": [
+        "indexing"
+      ]
+    },
+    {
+      "id": "g-block-indexing",
+      "publisher": "Google",
+      "title": "Block Search indexing with noindex",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+      "kind": "official",
+      "topics": [
+        "indexing"
+      ]
+    },
+    {
+      "id": "g-sitemaps",
+      "publisher": "Google",
+      "title": "Build and submit a sitemap",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "kind": "official",
+      "topics": [
+        "indexing"
+      ]
+    },
+    {
+      "id": "g-links-crawlable",
+      "publisher": "Google",
+      "title": "Link best practices",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+      "kind": "official",
+      "topics": [
+        "architecture"
+      ]
+    },
+    {
+      "id": "g-hreflang",
+      "publisher": "Google",
+      "title": "Localized versions of your pages",
+      "url": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      "kind": "official",
+      "topics": [
+        "international"
+      ]
+    },
+    {
+      "id": "g-title-links",
+      "publisher": "Google",
+      "title": "Influencing your title links",
+      "url": "https://developers.google.com/search/docs/appearance/title-link",
+      "kind": "official",
+      "topics": [
+        "on-page"
+      ]
+    },
+    {
+      "id": "g-snippets",
+      "publisher": "Google",
+      "title": "Control your snippets in search results",
+      "url": "https://developers.google.com/search/docs/appearance/snippet",
+      "kind": "official",
+      "topics": [
+        "on-page",
+        "ai-search"
+      ]
+    },
+    {
+      "id": "g-sd-policies",
+      "publisher": "Google",
+      "title": "General structured data guidelines",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+      "kind": "official",
+      "topics": [
+        "structured-data"
+      ]
+    },
+    {
+      "id": "g-sd-gallery",
+      "publisher": "Google",
+      "title": "Structured data markup that Google Search supports",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/search-gallery",
+      "kind": "official",
+      "topics": [
+        "structured-data"
+      ]
+    },
+    {
+      "id": "g-business-details",
+      "publisher": "Google",
+      "title": "Establish your business details with Google",
+      "url": "https://developers.google.com/search/docs/appearance/establish-business-details",
+      "kind": "official",
+      "topics": [
+        "entity"
+      ]
+    },
+    {
+      "id": "g-page-experience",
+      "publisher": "Google",
+      "title": "Understanding page experience",
+      "url": "https://developers.google.com/search/docs/appearance/page-experience",
+      "kind": "official",
+      "topics": [
+        "performance"
+      ]
+    },
+    {
+      "id": "g-cwv",
+      "publisher": "Google",
+      "title": "Core Web Vitals and Google Search",
+      "url": "https://developers.google.com/search/docs/appearance/core-web-vitals",
+      "kind": "official",
+      "topics": [
+        "performance"
+      ]
+    },
+    {
+      "id": "webdev-vitals",
+      "publisher": "Google (web.dev)",
+      "title": "Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "kind": "official",
+      "topics": [
+        "performance"
+      ]
+    },
+    {
+      "id": "g-traffic-drops",
+      "publisher": "Google",
+      "title": "Debugging drops in Google Search traffic",
+      "url": "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops",
+      "kind": "official",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "id": "g-search-updates",
+      "publisher": "Google",
+      "title": "Google Search Central latest updates",
+      "url": "https://developers.google.com/search/updates",
+      "kind": "official",
+      "topics": [
+        "changes"
+      ]
+    },
+    {
+      "id": "g-status-dashboard",
+      "publisher": "Google",
+      "title": "Google Search Status Dashboard",
+      "url": "https://status.search.google.com/",
+      "kind": "official",
+      "topics": [
+        "changes",
+        "measurement"
+      ],
+      "auto_check": false,
+      "note": "Live incident dashboard; changes constantly. Read when diagnosing a traffic change."
+    },
+    {
+      "id": "g-gsc-searchanalytics",
+      "publisher": "Google",
+      "title": "Search Console API: searchanalytics.query",
+      "url": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+      "kind": "official",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "id": "g-gsc-url-inspection",
+      "publisher": "Google",
+      "title": "Search Console API: urlInspection.index.inspect",
+      "url": "https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect",
+      "kind": "official",
+      "topics": [
+        "measurement",
+        "indexing"
+      ]
+    },
+    {
+      "id": "g-gsc-limits",
+      "publisher": "Google",
+      "title": "Search Console API usage limits",
+      "url": "https://developers.google.com/webmaster-tools/limits",
+      "kind": "official",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "id": "oai-bots",
+      "publisher": "OpenAI",
+      "title": "Overview of OpenAI crawlers",
+      "url": "https://developers.openai.com/api/docs/bots",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers"
+      ]
+    },
+    {
+      "id": "oai-chatgpt-search",
+      "publisher": "OpenAI",
+      "title": "Searching the web with ChatGPT",
+      "url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+      "kind": "official",
+      "topics": [
+        "ai-search"
+      ]
+    },
+    {
+      "id": "oai-web-search-tool",
+      "publisher": "OpenAI",
+      "title": "Web search tool (API)",
+      "url": "https://developers.openai.com/api/docs/guides/tools-web-search",
+      "kind": "official",
+      "topics": [
+        "ai-sampling"
+      ]
+    },
+    {
+      "id": "anthropic-crawlers",
+      "publisher": "Anthropic",
+      "title": "Does Anthropic crawl data from the web, and how can site owners block the crawler?",
+      "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers"
+      ]
+    },
+    {
+      "id": "anthropic-web-search-tool",
+      "publisher": "Anthropic",
+      "title": "Web search tool (Claude API)",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+      "kind": "official",
+      "topics": [
+        "ai-sampling"
+      ]
+    },
+    {
+      "id": "pplx-crawlers",
+      "publisher": "Perplexity",
+      "title": "Perplexity crawlers",
+      "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers"
+      ]
+    },
+    {
+      "id": "xai-web-search",
+      "publisher": "xAI",
+      "title": "Grok API: Web Search tool",
+      "url": "https://docs.x.ai/developers/tools/web-search",
+      "kind": "official",
+      "topics": [
+        "ai-search",
+        "ai-sampling"
+      ]
+    },
+    {
+      "id": "xai-citations",
+      "publisher": "xAI",
+      "title": "Grok API: Citations",
+      "url": "https://docs.x.ai/developers/tools/citations",
+      "kind": "official",
+      "topics": [
+        "ai-sampling"
+      ]
+    },
+    {
+      "id": "xai-training-summary",
+      "publisher": "xAI",
+      "title": "Public Summary of Training Content for Grok 4.5 (8 July 2026)",
+      "url": "https://media.x.ai/v1/website/public-summary-of-training-content-for-grok-4.5_8jul2026.docx-fc25014a.pdf",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers"
+      ],
+      "note": "PDF. Section 2.3 names the xAI Web Crawler. A newer model summary may replace this URL; search x.ai for the latest."
+    },
+    {
+      "id": "xai-consumer-faq",
+      "publisher": "xAI",
+      "title": "Consumer FAQs",
+      "url": "https://x.ai/legal/faq",
+      "kind": "official",
+      "topics": [
+        "ai-search"
+      ]
+    },
+    {
+      "id": "bing-guidelines",
+      "publisher": "Microsoft",
+      "title": "Bing Webmaster Guidelines",
+      "url": "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a",
+      "kind": "official",
+      "topics": [
+        "policy",
+        "technical"
+      ],
+      "auto_check": false,
+      "note": "JS-rendered page; plain fetch returns the same shell for every Bing help page. Read in a browser."
+    },
+    {
+      "id": "bing-crawlers",
+      "publisher": "Microsoft",
+      "title": "Which crawlers does Bing use?",
+      "url": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "kind": "official",
+      "topics": [
+        "crawl",
+        "ai-crawlers"
+      ],
+      "auto_check": false,
+      "note": "JS-rendered page; plain fetch returns the same shell for every Bing help page. Read in a browser."
+    },
+    {
+      "id": "bing-wmt-docs",
+      "publisher": "Microsoft",
+      "title": "Bing Webmaster Tools documentation",
+      "url": "https://learn.microsoft.com/en-us/bingwebmaster/",
+      "kind": "official",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "id": "indexnow",
+      "publisher": "IndexNow",
+      "title": "IndexNow documentation",
+      "url": "https://www.indexnow.org/documentation",
+      "kind": "official",
+      "topics": [
+        "indexing"
+      ]
+    },
+    {
+      "id": "apple-applebot",
+      "publisher": "Apple",
+      "title": "About Applebot",
+      "url": "https://support.apple.com/en-us/119829",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers"
+      ]
+    },
+    {
+      "id": "meta-crawlers",
+      "publisher": "Meta",
+      "title": "Meta web crawlers",
+      "url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers"
+      ],
+      "auto_check": false,
+      "note": "Returns HTTP 400 to non-browser clients; read with a browser."
+    },
+    {
+      "id": "ccbot",
+      "publisher": "Common Crawl",
+      "title": "CCBot",
+      "url": "https://commoncrawl.org/ccbot",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers"
+      ]
+    },
+    {
+      "id": "cf-ai-crawl-control",
+      "publisher": "Cloudflare",
+      "title": "AI Crawl Control",
+      "url": "https://developers.cloudflare.com/ai-crawl-control/",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers",
+        "cdn"
+      ]
+    },
+    {
+      "id": "cf-verified-bots",
+      "publisher": "Cloudflare",
+      "title": "Verified bots",
+      "url": "https://developers.cloudflare.com/bots/concepts/bot/verified-bots/",
+      "kind": "official",
+      "topics": [
+        "cdn"
+      ]
+    },
+    {
+      "id": "content-signals",
+      "publisher": "Cloudflare",
+      "title": "Content Signals",
+      "url": "https://contentsignals.org/",
+      "kind": "proposal",
+      "topics": [
+        "ai-crawlers"
+      ]
+    },
+    {
+      "id": "rfc9309",
+      "publisher": "IETF",
+      "title": "RFC 9309: Robots Exclusion Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "kind": "standard",
+      "topics": [
+        "crawl"
+      ]
+    },
+    {
+      "id": "ietf-aipref-draft",
+      "publisher": "IETF",
+      "title": "Draft: AI training preference signal",
+      "url": "https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/",
+      "kind": "proposal",
+      "topics": [
+        "ai-crawlers"
+      ]
+    },
+    {
+      "id": "schema-org",
+      "publisher": "schema.org",
+      "title": "Schema.org releases",
+      "url": "https://schema.org/docs/releases.html",
+      "kind": "standard",
+      "topics": [
+        "structured-data"
+      ]
+    },
+    {
+      "id": "llmstxt",
+      "publisher": "llmstxt.org",
+      "title": "The /llms.txt file",
+      "url": "https://llmstxt.org/",
+      "kind": "proposal",
+      "topics": [
+        "ai-search"
+      ],
+      "note": "Proposal. No major AI search engine documents using it."
+    },
+    {
+      "id": "geo-paper",
+      "publisher": "Aggarwal et al.",
+      "title": "GEO: Generative Engine Optimization",
+      "url": "https://arxiv.org/abs/2311.09735",
+      "kind": "research",
+      "topics": [
+        "ai-search"
+      ],
+      "note": "Lab benchmark study, not production engines."
+    },
+    {
+      "id": "up-marketingskills",
+      "publisher": "Corey Haines",
+      "title": "coreyhaines31/marketingskills (MIT)",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "kind": "upstream",
+      "topics": [
+        "upstream"
+      ]
+    },
+    {
+      "id": "up-notfair",
+      "publisher": "Toprank Contributors",
+      "title": "nowork-studio/notfair-plugin (MIT)",
+      "url": "https://github.com/nowork-studio/notfair-plugin",
+      "kind": "upstream",
+      "topics": [
+        "upstream"
+      ]
+    }
+  ]
+}

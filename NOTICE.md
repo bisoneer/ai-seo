@@ -1,0 +1,25 @@
+# Provenance
+
+This repository is an original skill set written by Justin Brock. The skill text, scripts, tests, and tools here were written for this repository. No skill file was copied from another project.
+
+Earlier vendor skills shaped some ideas: section order, a checklist item, a measurement framing. Each skill names what it borrowed in its frontmatter under `metadata.provenance`, with the upstream repo, file, and the idea used. Those upstream projects:
+
+| Project | License | Copyright | Commit reviewed |
+|---|---|---|---|
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | Copyright (c) 2025 Corey Haines | `2bf95edb4ebd37198ab7fd18b99ba95c2145ec64` |
+| [nowork-studio/notfair-plugin](https://github.com/nowork-studio/notfair-plugin) | MIT | Copyright (c) 2026 Toprank Contributors | `be3a43233c8836525fafcfdb85f78fb08e56a43f` |
+
+Both projects are MIT licensed. If text from either project is ever quoted here, the quote must be marked, the source file named in the skill's `metadata.provenance`, and the upstream copyright and permission notice added to this file.
+
+## Documentation sources
+
+Facts about search engines and AI crawlers come from the publishers' own documentation, listed with URLs and check dates in `sources/registry.json`. Skills cite them inline as `[S:<id>]`. Google Search Central documentation is published under CC BY 4.0, with code samples under Apache 2.0. Other publishers' pages are cited and summarized, not copied. Product names belong to their owners; this project is not affiliated with or endorsed by them.
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| `skills/seo-aeo/` | 11 skills, one folder each |
+| `sources/registry.json` | Every cited source, with the date it was last checked |
+| `tools/check_sources.py` | Flags sources that changed since they were last read |
+| `tools/validate_skills.py` | Checks frontmatter, citations, provenance, and private strings |
