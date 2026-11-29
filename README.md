@@ -8,17 +8,17 @@ SEO and AI answer visibility (AEO) skills for any AI agent that reads `SKILL.md`
 
 | Skill | Use it when |
 |---|---|
-| `search-program` | Running SEO and AEO for a client: intake, order of work, priorities, cadence, report |
-| `technical-audit` | A site may have crawl, render, or index problems |
-| `ai-crawler-access` | AI crawlers may be blocked, or you need proof they visit |
-| `search-console` | Pulling and reading Google Search Console or Bing Webmaster Tools data |
-| `page-review` | Reviewing one page for search and AI answers |
-| `structured-data` | Adding or fixing JSON-LD |
-| `query-research` | Choosing queries and buyer questions to target |
-| `content-opportunities` | Finding pages to improve, merge, or prune |
-| `site-structure` | Planning URLs, hubs, and internal links |
-| `brand-facts` | Brand facts or prices are stale or inconsistent across the web |
-| `ai-answer-audit` | Checking and scoring what AI answers say about a brand |
+| [`search-program`](skills/search-program/SKILL.md) | Running SEO and AEO for a client: intake, order of work, priorities, cadence, report |
+| [`technical-audit`](skills/technical-audit/SKILL.md) | A site may have crawl, render, or index problems |
+| [`ai-crawler-access`](skills/ai-crawler-access/SKILL.md) | AI crawlers may be blocked, or you need proof they visit |
+| [`search-console`](skills/search-console/SKILL.md) | Pulling and reading Google Search Console or Bing Webmaster Tools data |
+| [`page-review`](skills/page-review/SKILL.md) | Reviewing one page for search and AI answers |
+| [`structured-data`](skills/structured-data/SKILL.md) | Adding or fixing JSON-LD |
+| [`query-research`](skills/query-research/SKILL.md) | Choosing queries and buyer questions to target |
+| [`content-opportunities`](skills/content-opportunities/SKILL.md) | Finding pages to improve, merge, or prune |
+| [`site-structure`](skills/site-structure/SKILL.md) | Planning URLs, hubs, and internal links |
+| [`brand-facts`](skills/brand-facts/SKILL.md) | Brand facts or prices are stale or inconsistent across the web |
+| [`ai-answer-audit`](skills/ai-answer-audit/SKILL.md) | Checking and scoring what AI answers say about a brand |
 
 ### Tool skills (separate repos)
 
@@ -26,10 +26,10 @@ Each vendor tool has its own repo, so you install only the tools you pay for. Th
 
 | Skill | Use it when |
 |---|---|
-| [`screaming-frog`](https://github.com/jbrck/screaming-frog-agent-skills) | Crawling a site with Screaming Frog SEO Spider (CLI or MCP) and triaging the export |
-| [`ahrefs`](https://github.com/jbrck/ahrefs-agent-skills) | Pulling Ahrefs keywords, backlinks, SERPs, or Brand Radar data, with a unit estimate first |
-| [`profound`](https://github.com/jbrck/profound-agent-skills) | Pulling Profound AI visibility, citation, and sentiment reports |
-| [`dataforseo`](https://github.com/jbrck/dataforseo-agent-skills) | Pulling DataForSEO SERPs, keyword data, or LLM answers within a budget |
+| [`screaming-frog`](https://github.com/jbrck/screaming-frog-agent-skills/blob/main/skills/screaming-frog/SKILL.md) | Crawling a site with Screaming Frog SEO Spider (CLI or MCP) and triaging the export |
+| [`ahrefs`](https://github.com/jbrck/ahrefs-agent-skills/blob/main/skills/ahrefs/SKILL.md) | Pulling Ahrefs keywords, backlinks, SERPs, or Brand Radar data, with a unit estimate first |
+| [`profound`](https://github.com/jbrck/profound-agent-skills/blob/main/skills/profound/SKILL.md) | Pulling Profound AI visibility, citation, and sentiment reports |
+| [`dataforseo`](https://github.com/jbrck/dataforseo-agent-skills/blob/main/skills/dataforseo/SKILL.md) | Pulling DataForSEO SERPs, keyword data, or LLM answers within a budget |
 
 Scripts are Python 3 standard library only. Each script has offline tests next to it.
 
