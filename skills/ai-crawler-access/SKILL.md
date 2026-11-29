@@ -5,10 +5,10 @@ license: MIT
 compatibility: Python 3 (standard library) for the scripts; web access; server access logs for the log check.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: aeo, ai-crawlers, robots, cdn, logs, gptbot, claudebot, perplexitybot
   related_skills: search-program, technical-audit, ai-answer-audit, brand-facts
-  provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder)
+  provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder); zubair-trabzada/geo-seo-claude:scripts/fetch_page.py (detecting Cloudflare's managed robots.txt block)
 ---
 
 # AI Crawler Access
@@ -24,7 +24,7 @@ The only list of AI crawler tokens is `assets/ai_bots.json`. Every script reads 
 - Google: AI Overviews and AI Mode use Googlebot. `Google-Extended` is a robots.txt token only, with no user agent of its own, and has no effect on Google Search [S:g-google-extended] [S:g-ai-features]. Limit what AI features show with `nosnippet`, `data-nosnippet`, `max-snippet`, or `noindex` [S:g-snippets]. The Search Console setting Settings > Search generative AI removes a whole site from AI Overviews, AI Mode, and Discover generative features without touching other Search results; it doesn't affect training, which `Google-Extended` covers [S:g-gsc-genai-control]. Check it whenever Google AI visibility is zero.
 - Microsoft: Bingbot is the main crawler [S:bing-crawlers]. Bing pages render in a browser only; read them there.
 - xAI: its training-content summary names one crawler, the "xAI Web Crawler", used to collect public web pages for training (January 2024 to June 2026). It publishes no user agent string, robots.txt token, or IP ranges, and says only that it "respects opt-out signals" [S:xai-training-summary]. Grok also runs real-time web searches and returns citations, without saying whether it fetches pages itself or uses a third-party index [S:xai-consumer-faq] [S:xai-web-search]. Third-party lists name tokens such as GrokBot or xAI-SearchBot; none appear in xAI's docs. If they show up in logs, report them as unverified. Measure Grok visibility through answer sampling (`ai-answer-audit`).
-- Cloudflare can block AI crawlers by default and offers per-crawler controls [S:cf-ai-crawl-control]; verified bots are checked by IP [S:cf-verified-bots]. `Content-Signal` lines in robots.txt are a Cloudflare proposal [S:content-signals]; record them, don't promise any engine obeys them.
+- Cloudflare can block AI crawlers by default and offers per-crawler controls [S:cf-ai-crawl-control]; verified bots are checked by IP [S:cf-verified-bots]. `Content-Signal` lines in robots.txt are a Cloudflare proposal with the keys `search`, `ai-input`, and `ai-train`, plus a `use` key Cloudflare is testing [S:content-signals] [S:cf-managed-robots]; record them, don't promise any engine obeys them. Cloudflare's managed robots.txt adds a block between `# BEGIN Cloudflare Managed content` and `# END Cloudflare Managed Content`, ahead of the origin's own rules, that disallows AI training crawlers; its Search and Agent policies can add blocks for those agents too. On a site with no robots.txt, Cloudflare serves its own [S:cf-managed-robots].
 
 ## When to Use
 - "Are we blocking GPTBot / ClaudeBot / Perplexity?", "is ChatGPT crawling us?"
@@ -42,13 +42,13 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 
 | Command | Does |
 |---|---|
-| `python3 $S/robots_ai.py --site https://HOST --paths / /pricing > aeo/robots.json` | RFC 9309 verdict per registry agent |
+| `python3 $S/robots_ai.py --site https://HOST --paths / /pricing > aeo/robots.json` | RFC 9309 verdict per registry agent; `cloudflare` (managed block, agents it disallows) and `content_signals` |
 | `python3 $S/ua_probe.py --url-file urls-priority.txt > aeo/ua_probe.json` | Browser vs each AI UA: OK, BLOCKED, DIFFERENT, INCONCLUSIVE, ERROR |
 | `python3 $S/fetch_ranges.py --out aeo/logs/ranges` | Vendor IP lists as `<Token>.json` plus `_manifest.json` |
 | `python3 $S/ai_bot_logs.py aeo/logs/raw/*.log* --format combined --ranges aeo/logs/ranges --priority urls-priority.txt --out aeo/logs/summary.json` | Verified hits per agent, status mix, never-fetched money pages, AI referrals |
 
 ## Procedure
-1. **Robots.** Run `robots_ai.py`. Done when every agent has a verdict for every money path. A robots.txt 5xx is P0 (`technical-audit`).
+1. **Robots.** Run `robots_ai.py`. Done when every agent has a verdict for every money path. A robots.txt 5xx is P0 (`technical-audit`). A block with `cloudflare_block: true` was added by Cloudflare: the change is made in the Cloudflare dashboard (AI Crawler and Agent access policies), not in the origin file, and the site owner often doesn't know it is there.
 2. **Label each block by `purpose`.** `training` blocks are a business choice. Blocks on `search`, `user-fetch`, or `search+ai` agents remove the site from those answers. `control-token` entries are robots-only signals. Done when each block reads "intentional? confirm with client".
 3. **CDN and WAF.** Run `ua_probe.py`, then read the CDN's own view (Cloudflare: AI Crawl Control; Security, Bots; Security Events filtered by those user agents). Done when every URL and agent has a probe verdict and a dashboard note or "dashboard not available".
 4. **Text without JavaScript.** Most AI crawlers do not run JavaScript. Run `technical-audit` `nojs_parity.py` on each money page with prices, limits, and integration names from `aeo/brand-facts.json` as `--must`.
@@ -69,4 +69,4 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 - Spot-check 3 verified GPTBot log lines: their IPs fall inside `aeo/logs/ranges/GPTBot.json`.
 
 ## Sources
-- [S:oai-bots] [S:anthropic-crawlers] [S:ietf-aipref-draft] [S:pplx-crawlers] [S:g-google-extended] [S:g-ai-features] [S:g-snippets] [S:g-common-crawlers] [S:g-verify-requests] [S:bing-crawlers] [S:xai-web-search] [S:xai-training-summary] [S:xai-consumer-faq] [S:cf-ai-crawl-control] [S:cf-verified-bots] [S:content-signals] [S:rfc9309] [S:apple-applebot] [S:meta-crawlers] [S:ccbot] [S:g-gsc-genai-control]
+- [S:oai-bots] [S:anthropic-crawlers] [S:ietf-aipref-draft] [S:pplx-crawlers] [S:g-google-extended] [S:g-ai-features] [S:g-snippets] [S:g-common-crawlers] [S:g-verify-requests] [S:bing-crawlers] [S:xai-web-search] [S:xai-training-summary] [S:xai-consumer-faq] [S:cf-ai-crawl-control] [S:cf-verified-bots] [S:content-signals] [S:rfc9309] [S:apple-applebot] [S:meta-crawlers] [S:ccbot] [S:g-gsc-genai-control] [S:cf-managed-robots]

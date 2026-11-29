@@ -5,6 +5,10 @@ Usage:
   python3 robots_ai.py --site https://example.com --paths / /pricing /docs/
   python3 robots_ai.py --robots-file robots.txt --paths / /pricing
 Prints JSON to stdout. Agents come from ../assets/ai_bots.json (see its checked_on).
+Also reports Cloudflare's managed robots.txt block ("cloudflare": blocked_in_block lists the agents
+it disallows at /, which are changed in the Cloudflare dashboard, not the origin file) and any
+Content-Signal lines ("content_signals"; keys outside search, ai-input, ai-train, use are "unknown").
+Content signals are preferences; no engine is known to be bound by them.
 """
 import argparse
 import json
@@ -23,8 +27,13 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 AGENTS = [(b["token"], b["operator"], b["purpose"], b["kind"]) for b in _registry.bots()]
 
 
+SIGNAL_KEYS = {"search", "ai-input", "ai-train", "use"}
+CF_BEGIN, CF_END = "# begin cloudflare managed content", "# end cloudflare managed content"
+CF_POLICY = "# as a condition of accessing this website, you agree to abide by the"
+
+
 def parse_robots(text):
-    """Return groups: [{"agents": [lowercase tokens], "rules": [(allow, pattern)]}]."""
+    """Return groups: [{"agents": [lowercase tokens], "rules": [(allow, pattern)], "signals": [raw values]}]."""
     groups, current, last_was_agent = [], None, False
     for raw in text.splitlines():
         line = raw.split("#", 1)[0].strip()
@@ -34,16 +43,49 @@ def parse_robots(text):
         field, value = field.strip().lower(), value.strip()
         if field == "user-agent":
             if current is None or not last_was_agent:
-                current = {"agents": [], "rules": []}
+                current = {"agents": [], "rules": [], "signals": []}
                 groups.append(current)
             current["agents"].append(value.lower())
             last_was_agent = True
-        elif field in ("allow", "disallow"):
+        elif field in ("allow", "disallow", "content-signal"):
             last_was_agent = False
             if current is None or (field == "disallow" and value == ""):
                 continue
-            current["rules"].append((field == "allow", value))
+            if field == "content-signal":
+                current["signals"].append(value)
+            else:
+                current["rules"].append((field == "allow", value))
     return groups
+
+
+def parse_signal(value):
+    """'[/path] key=value, key=value' -> path, signals, keys outside the published set."""
+    path = None
+    if value.startswith("/"):
+        path, _, value = value.partition(" ")
+    signals = {}
+    for part in value.split(","):
+        key, sep, val = part.partition("=")
+        if sep:
+            signals[key.strip().lower()] = val.strip().lower()
+    return {"path": path, "signals": signals, "unknown": [k for k in signals if k not in SIGNAL_KEYS]}
+
+
+def content_signals(groups):
+    return [dict(agents=g["agents"], **parse_signal(v)) for g in groups for v in g["signals"]]
+
+
+def cloudflare(text):
+    """Detect Cloudflare's managed robots.txt block and which registry agents it disallows at /."""
+    low = text.lower()
+    start = low.find(CF_BEGIN)
+    blocked = []
+    if start >= 0:
+        end = low.find(CF_END, start)
+        block = parse_robots(text[start:end if end >= 0 else len(text)])
+        blocked = sorted(tok for tok, *_ in AGENTS
+                         if select_rules(block, tok)[1] == "specific" and not is_allowed(block, tok, "/"))
+    return {"managed_block": start >= 0, "policy_text": CF_POLICY in low, "blocked_in_block": blocked}
 
 
 def select_rules(groups, token):
@@ -77,11 +119,13 @@ def is_allowed(groups, token, path):
 
 def evaluate(text, paths):
     groups = parse_robots(text)
+    cf_blocked = set(cloudflare(text)["blocked_in_block"])
     out = []
     for token, operator, purpose, kind in AGENTS:
         _, matched = select_rules(groups, token)
         out.append({"agent": token, "operator": operator, "purpose": purpose, "kind": kind,
-                    "group": matched, "allowed": {p: is_allowed(groups, token, p) for p in paths}})
+                    "group": matched, "allowed": {p: is_allowed(groups, token, p) for p in paths},
+                    "cloudflare_block": token in cf_blocked})
     return out
 
 
@@ -119,6 +163,7 @@ def main():
     else:
         ap.error("give --site or --robots-file")
     print(json.dumps({"robots_url": url, "status": status, "note": note,
+                      "cloudflare": cloudflare(text), "content_signals": content_signals(parse_robots(text)),
                       "results": evaluate(text, a.paths)}, indent=2))
 
 

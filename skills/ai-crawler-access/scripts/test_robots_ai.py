@@ -66,3 +66,51 @@ def test_evaluate_reports_group_kind():
     assert rows["ClaudeBot"]["group"] == "*"
     assert rows["GPTBot"]["allowed"] == {"/": False}
     assert rows["Google-Extended"]["kind"] == "token"
+
+
+CLOUDFLARE = """# As a condition of accessing this website, you agree to abide by the
+# following content signals:
+# BEGIN Cloudflare Managed content
+
+User-Agent: *
+Content-signal: search=yes, ai-train=no, use=reference
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+# END Cloudflare Managed Content
+User-agent: *
+Disallow: /lp
+Content-Signal: /blog/ ai-input=no, ai-retrieval=yes
+"""
+
+
+def test_cloudflare_managed_block():
+    cf = r.cloudflare(CLOUDFLARE)
+    assert cf == {"managed_block": True, "policy_text": True,
+                  "blocked_in_block": ["ClaudeBot", "GPTBot", "Google-Extended"]}
+    rows = {row["agent"]: row for row in r.evaluate(CLOUDFLARE, ["/", "/lp"])}
+    assert rows["GPTBot"]["cloudflare_block"] is True and rows["GPTBot"]["allowed"] == {"/": False, "/lp": False}
+    assert rows["OAI-SearchBot"]["cloudflare_block"] is False
+    assert rows["OAI-SearchBot"]["allowed"] == {"/": True, "/lp": False}
+
+
+def test_content_signals():
+    assert r.content_signals(r.parse_robots(CLOUDFLARE)) == [
+        {"agents": ["*"], "path": None, "signals": {"search": "yes", "ai-train": "no", "use": "reference"},
+         "unknown": []},
+        {"agents": ["*"], "path": "/blog/", "signals": {"ai-input": "no", "ai-retrieval": "yes"},
+         "unknown": ["ai-retrieval"]}]
+
+
+def test_no_cloudflare_or_signals():
+    assert r.cloudflare(ROBOTS) == {"managed_block": False, "policy_text": False, "blocked_in_block": []}
+    assert r.content_signals(r.parse_robots(ROBOTS)) == []
+    assert all(row["cloudflare_block"] is False for row in r.evaluate(ROBOTS, ["/"]))

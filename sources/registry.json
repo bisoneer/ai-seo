@@ -644,6 +644,16 @@
         "ai-search",
         "indexing"
       ]
+    },
+    {
+      "id": "cf-managed-robots",
+      "publisher": "Cloudflare",
+      "title": "robots.txt setting (managed robots.txt and Content Signals)",
+      "url": "https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/",
+      "kind": "official",
+      "topics": [
+        "ai-crawlers"
+      ]
     }
   ]
 }

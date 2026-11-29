@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 - 2026-11-29
+- `ai-crawler-access` `robots_ai.py` reports Cloudflare's managed robots.txt block (`cloudflare.blocked_in_block`, and `cloudflare_block` per agent), so blocks added at the CDN are fixed in the Cloudflare dashboard rather than the origin file. It also parses `Content-Signal` lines, including path-scoped ones, and flags keys outside the published set. Three new tests.
+- Source: Cloudflare's managed robots.txt documentation. Idea credit: zubair-trabzada/geo-seo-claude (NOTICE.md).
+
 ## 0.2.3 - 2026-11-29
 - Search Console's Generative AI performance report (AI Overviews and AI Mode impressions by page, country, date, and device; UI and export only) replaces the old "no separate AI filter" note in `search-console`, `search-program`, and `ai-answer-audit`.
 - New check in `technical-audit`, `ai-crawler-access`, and `search-program`: the Search Console setting Settings > Search generative AI (include, exclude, or inherit). An exclude removes a site from Google's AI features.
