@@ -1,0 +1,110 @@
+---
+name: search-program
+description: "Use when running SEO/AEO for a client. Plan and report."
+version: 0.1.0
+author: Justin Brock (jbrck)
+license: MIT
+platforms: [linux, macos]
+metadata:
+  hermes:
+    tags: [seo, aeo, program, prioritization, reporting, cadence]
+    related_skills: [technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo]
+  provenance:
+    - {repo: "coreyhaines31/marketingskills", path: "skills/seo-audit/SKILL.md", use: "idea of an audit priority order (crawl, technical, on-page, content, authority)"}
+    - {repo: "nowork-studio/notfair-plugin", path: "skills/seo-analysis/SKILL.md", use: "idea of loading prior audit history before a new pass"}
+---
+
+# Search Program
+
+Runs search and AI-answer visibility work for one client as a program, not a pile of audits. Owns intake, the engagement folder, the order work happens in, how findings are prioritized, the cadence, the report, and how this skill set stays current. Read-only toward the client's site: it recommends; it never edits robots.txt, redirects, canonicals, or a CMS without the user approving that specific change in chat.
+
+## When to Use
+- "Start SEO for <client>", "what should we work on first", "monthly SEO report"
+- Any request that touches more than one sibling skill
+- A cited source changed (see Keeping this set current)
+
+Don't use for: a single page review (`page-review`), a single robots question (`ai-crawler-access`).
+
+## Intake (before any audit)
+Get these from the user. Do not audit without the first three. Done when every line is filled or marked "unknown, asked on <date>".
+1. Property: the domain(s), the GSC property (`sc-domain:` or URL prefix), Bing Webmaster Tools access.
+2. Business model and the pages that make money: pricing, demo, signup, product, location, contact. These become `urls-priority.txt` (10 to 40 URLs).
+3. Goal for the next 90 days, in business terms (qualified leads, trials, calls), and who ships fixes (dev, CMS editor, nobody).
+4. Known changes: migrations, redesigns, CMS or CDN changes, tracking changes, with dates.
+5. Brand facts owner: who can confirm pricing, plan limits, integrations, legal name (`brand-facts`).
+6. Prior audits or reports, so findings are not repeated without status.
+
+## Engagement folder
+Work from one folder per client. Every sibling skill reads and writes here.
+```
+<engagement>/
+  urls-priority.txt          money pages, one URL per line
+  seo/gsc/                   search-console exports (JSON)
+  seo/crawl/                 technical-audit output (facts.json, url_check.json)
+  seo/content/               content-opportunities output
+  aeo/brand-facts.json       brand-facts source of truth
+  aeo/robots.json            ai-crawler-access output
+  aeo/logs/                  raw logs, ranges/, summary.json
+  aeo/prompts.json           ai-answer-audit prompt set
+  aeo/answers.jsonl          captured answers
+  report/YYYY-MM-report.md   from templates/report.md
+```
+
+## Order of work
+Crawl, render, index, rank, in that order. If a page cannot be crawled, rendered, or indexed, nothing downstream matters. Google says pages need no extra technical work to appear in AI Overviews or AI Mode beyond being indexed and eligible for a snippet [S:g-ai-features], so the same order serves AI answers.
+1. `technical-audit` and `ai-crawler-access` on `urls-priority.txt`. Blockers on money pages are P0.
+2. `search-console`: 28 days vs the previous 28 days, final data only. Index coverage for money pages.
+3. `content-opportunities`: striking distance (positions 5 to 20 with real impressions), cannibalization, decay.
+4. `brand-facts`, then `ai-answer-audit` for the category and brand prompts.
+5. `query-research` and `site-structure` only when the gaps above point at missing pages.
+
+## Prioritize
+Score every finding before it goes in a report. Sort by the score, not by the order found.
+- Impact: High = money page blocked, deindexed, or losing clicks; template issue across many URLs. Medium = ranking 5 to 20 page with real impressions. Low = pages that never convert.
+- Confidence: High = first-party data (GSC, logs, rendered page). Medium = direct observation (crawl, fetch, SERP checked). Low = third-party tool estimate or inference. Say which.
+- Effort: S = under a day, one owner. M = a sprint. L = needs a project.
+- Template fixes beat page fixes. One fix across 4,000 URLs beats 40 hand edits.
+- A developer ticket names the URL pattern, the current state, the required state, and how to verify. Done when a developer could ship it without a meeting.
+
+## Evidence rules
+- GSC average position is impression-weighted, not a rank. Query rows hide anonymized queries, so they never sum to page totals [S:g-gsc-searchanalytics]. The last 2 to 3 days are incomplete; use final data for trends.
+- AI Overviews and AI Mode traffic is inside the GSC Performance report, "Web" search type; there is no separate AI filter [S:g-ai-features].
+- AI answer results are sampled observations with prompts, engines, and dates attached, never a rank.
+- Before blaming or crediting a change, check tracking, then indexing and technical changes, then confirmed Google updates [S:g-search-updates] [S:g-status-dashboard], then SERP layout, then competitors [S:g-traffic-drops].
+- Unverified claims are labeled "unverified" with what would confirm them.
+
+## Cadence
+| When | What | Skill |
+|---|---|---|
+| Weekly | Money-page status and indexing spot check; robots.txt diff | `technical-audit`, `ai-crawler-access` |
+| Monthly | 28-day GSC report vs previous 28 days; striking distance list | `search-console`, `content-opportunities` |
+| Monthly | AI answer sample, same prompt set, 3 runs per engine | `ai-answer-audit` |
+| Quarterly | Full technical audit; brand facts drift; log review | `technical-audit`, `brand-facts`, `ai-crawler-access` |
+| Quarterly | Source refresh for this skill set | this skill |
+
+## Report
+Copy `templates/report.md` to `report/YYYY-MM-report.md`. Fill every section. Done when every headline number has been re-read from the evidence file it came from (a mismatch means the report is wrong, not the data) and the evidence-limits table names everything that could not be checked.
+
+## Earned mentions and original research
+AI answers and journalists cite specific, sourced numbers. When the answer audit shows competitors cited for facts the client could own, follow `references/earned-mentions.md`. No paid links, link exchanges, or scaled pages built to manipulate rankings [S:g-spam-policies].
+
+## Keeping this set current
+Every external claim in these skills cites a source id like `[S:g-ai-features]` that resolves in the repo's `sources/registry.json`.
+1. From the repo root run `python3 tools/check_sources.py`. Done when every source shows SAME or has been handled.
+2. For each CHANGED or MOVED id: re-read the page, then search the skills for `[S:<id>]` with `search_files` and fix any statement the page no longer supports. Record what changed in `CHANGELOG.md`.
+3. For each MANUAL id: read it in a browser (`browser_exec`) and compare with the skills that cite it.
+4. Run `python3 tools/check_sources.py --update`, then `python3 tools/validate_skills.py` and `pytest -q`. Commit and push to main.
+5. AI crawler tokens live only in `ai-crawler-access/assets/ai_bots.json`. Update `checked_on` there when the vendor pages were re-read.
+
+## Pitfalls
+- Third-party "authority" scores are vendor estimates, not Google metrics. Never present them as ground truth.
+- llms.txt is a proposal; no major AI search engine documents using it [S:llmstxt]. Don't sell it as a ranking lever.
+- "GEO ranking factors" from lab studies [S:geo-paper] are hypotheses for production engines, not proof.
+- Do not start net-new content while money pages have P0 blockers.
+
+## Verification
+- The report's priority table has impact, confidence, effort, owner on every row.
+- Each fix has a verification step and a date to check (GSC changes need 2 to 4 weeks of final data).
+
+## Sources
+- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper]
