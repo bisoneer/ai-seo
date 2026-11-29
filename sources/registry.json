@@ -602,6 +602,48 @@
       "topics": [
         "upstream"
       ]
+    },
+    {
+      "id": "g-ai-optimization-guide",
+      "publisher": "Google",
+      "title": "Optimizing your website for generative AI features on Google Search",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "kind": "official",
+      "topics": [
+        "ai-search"
+      ]
+    },
+    {
+      "id": "g-gen-ai-attribution",
+      "publisher": "Google",
+      "title": "Attribution and factuality in Search generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality",
+      "kind": "official",
+      "topics": [
+        "ai-search"
+      ]
+    },
+    {
+      "id": "g-gsc-genai-report",
+      "publisher": "Google",
+      "title": "Generative AI performance report (Search)",
+      "url": "https://support.google.com/webmasters/answer/16984139",
+      "kind": "official",
+      "topics": [
+        "measurement",
+        "ai-search"
+      ]
+    },
+    {
+      "id": "g-gsc-genai-control",
+      "publisher": "Google",
+      "title": "Search generative AI control",
+      "url": "https://support.google.com/webmasters/answer/16908024",
+      "kind": "official",
+      "topics": [
+        "ai-search",
+        "indexing"
+      ]
     }
   ]
 }

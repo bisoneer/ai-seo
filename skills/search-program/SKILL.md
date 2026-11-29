@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.0
+  version: 0.2.1
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass)
@@ -48,7 +48,7 @@ Work from one folder per client. Every sibling skill reads and writes here.
 ```
 
 ## Order of work
-Crawl, render, index, rank, in that order. If a page cannot be crawled, rendered, or indexed, nothing downstream matters. Google says pages need no extra technical work to appear in AI Overviews or AI Mode beyond being indexed and eligible for a snippet [S:g-ai-features], so the same order serves AI answers.
+Crawl, render, index, rank, in that order. If a page cannot be crawled, rendered, or indexed, nothing downstream matters. Google says pages need no extra technical work to appear in AI Overviews or AI Mode beyond being indexed and eligible for a snippet [S:g-ai-features], so the same order serves AI answers. One extra gate: the site must be included under Search Console Settings > Search generative AI, which is the default; an excluded site gets no AI Overviews or AI Mode links [S:g-gsc-genai-control].
 1. `technical-audit` and `ai-crawler-access` on `urls-priority.txt`. Blockers on money pages are P0.
 2. `search-console`: 28 days vs the previous 28 days, final data only. Index coverage for money pages.
 3. `content-opportunities`: striking distance (positions 5 to 20 with real impressions), cannibalization, decay.
@@ -65,7 +65,7 @@ Score every finding before it goes in a report. Sort by the score, not by the or
 
 ## Evidence rules
 - GSC average position is impression-weighted, not a rank. Query rows hide anonymized queries, so they never sum to page totals [S:g-gsc-searchanalytics]. The last 2 to 3 days are incomplete; use final data for trends.
-- AI Overviews and AI Mode traffic is inside the GSC Performance report, "Web" search type; there is no separate AI filter [S:g-ai-features].
+- AI Overviews and AI Mode traffic is inside the GSC Performance report, "Web" search type [S:g-ai-features]. Their impressions also have their own Generative AI performance report, by page, country, date, and device (no queries, no API) [S:g-gsc-genai-report]. Report those impressions next to clicks, never as traffic.
 - AI answer results are sampled observations with prompts, engines, and dates attached, never a rank.
 - Before blaming or crediting a change, check tracking, then indexing and technical changes, then confirmed Google updates [S:g-search-updates] [S:g-status-dashboard], then SERP layout, then competitors [S:g-traffic-drops].
 - Unverified claims are labeled "unverified" with what would confirm them.
@@ -95,7 +95,8 @@ Every external claim in these skills cites a source id like `[S:g-ai-features]` 
 
 ## Pitfalls
 - Third-party "authority" scores are vendor estimates, not Google metrics. Never present them as ground truth.
-- llms.txt is a proposal; no major AI search engine documents using it [S:llmstxt]. Don't sell it as a ranking lever.
+- llms.txt is a proposal; no major AI search engine documents using it [S:llmstxt], and Google says Google Search doesn't use it [S:g-ai-optimization-guide]. Don't sell it as a ranking lever.
+- Google lists things you can skip for its AI features: llms.txt and other "special" markup, chunking content into small pieces, rewriting content just for AI, seeking inauthentic mentions, and overfocusing on structured data. Pages made for each fan-out query mainly to manipulate rankings or AI responses break the scaled content abuse policy [S:g-ai-optimization-guide]. That covers Google only; other engines document their own behavior.
 - "GEO ranking factors" from lab studies [S:geo-paper] are hypotheses for production engines, not proof.
 - Do not start net-new content while money pages have P0 blockers.
 
@@ -104,4 +105,4 @@ Every external claim in these skills cites a source id like `[S:g-ai-features]` 
 - Each fix has a verification step and a date to check (GSC changes need 2 to 4 weeks of final data).
 
 ## Sources
-- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper]
+- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide]

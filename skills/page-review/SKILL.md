@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access and a real browser to check the live page and SERP.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.0
+  version: 0.2.1
   tags: seo, aeo, on-page, title, meta-description, content-quality, intent
   related_skills: search-program, technical-audit, structured-data, search-console, brand-facts
   provenance: nowork-studio/notfair-plugin:skills/seo-page/SKILL.md (idea of a single-page review that starts from the queries the page already gets); nowork-studio/notfair-plugin:skills/meta-tags-optimizer/SKILL.md (idea of writing title and description options against the live SERP); coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea of making key claims extractable as standalone sentences)
@@ -29,7 +29,7 @@ Don't use for: site-wide audits (`technical-audit`), schema writing (`structured
 1. **Indexable first.** Run `technical-audit` `url_check.py --urls <url>`. Done when status, canonical, and robots are clean or the blocker is the finding (stop there).
 2. **Intent.** From the SERP, write the dominant intent (know, compare, buy, do, go) and the formats that rank (lists, tools, product pages, guides). Done when the page's format matches or the mismatch is the first finding.
 3. **Title and description.** The title should describe this page, lead with the main topic, and avoid boilerplate repeated across pages; Google may rewrite titles that don't [S:g-title-links]. Meta descriptions are snippet candidates, not ranking inputs; Google often builds the snippet from page text [S:g-snippets]. Write 2 options each, sized for the SERP you saw. Done when each option names the page's specific offer.
-4. **Content against the SERP.** List what the top results cover that this page doesn't, and what this page has that they don't (first-hand data, product specifics, pricing). Use Google's people-first questions as the frame: original information, expertise, would a reader leave satisfied [S:g-helpful-content]. Done when each gap is a concrete edit (section to add, claim to support, outdated fact to fix).
+4. **Content against the SERP.** List what the top results cover that this page doesn't, and what this page has that they don't (first-hand data, product specifics, pricing). Use Google's people-first questions as the frame: original information, expertise, would a reader leave satisfied [S:g-helpful-content]. Google's AI features guide calls this non-commodity content: first-hand or expert takes beyond common knowledge, not a restatement of what already ranks [S:g-ai-optimization-guide]. Done when each gap is a concrete edit (section to add, claim to support, outdated fact to fix).
 5. **Make claims citable.** AI answers quote specific, self-contained statements. Put key facts (price, limits, who it's for, outcome numbers with dates) in plain sentences in the initial HTML, near the top, without needing surrounding context. Check them with `technical-audit` `nojs_parity.py --must`. Facts must match `aeo/brand-facts.json`.
 6. **Structure.** One H1 that matches the topic; H2s that follow the questions searchers ask (from `query-research`). Important content in text, not only in images or video [S:g-ai-features].
 7. **Internal links.** At least 2 relevant pages link to this one with descriptive anchors, and it links to the next step (pricing, demo) [S:g-links-crawlable].
@@ -46,4 +46,4 @@ Don't use for: site-wide audits (`technical-audit`), schema writing (`structured
 - After edits ship: `search-console` page-level clicks, impressions, and CTR for the target queries, 28 days before vs 28 days after, final data. Note any update in that window before crediting the edit.
 
 ## Sources
-- [S:g-title-links] [S:g-snippets] [S:g-helpful-content] [S:g-ai-features] [S:g-links-crawlable] [S:g-gen-ai-content] [S:g-seo-starter]
+- [S:g-title-links] [S:g-snippets] [S:g-helpful-content] [S:g-ai-features] [S:g-links-crawlable] [S:g-gen-ai-content] [S:g-seo-starter] [S:g-ai-optimization-guide]

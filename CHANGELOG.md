@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 - 2026-11-29
+- Search Console's Generative AI performance report (AI Overviews and AI Mode impressions by page, country, date, and device; UI and export only) replaces the old "no separate AI filter" note in `search-console`, `search-program`, and `ai-answer-audit`.
+- New check in `technical-audit`, `ai-crawler-access`, and `search-program`: the Search Console setting Settings > Search generative AI (include, exclude, or inherit). An exclude removes a site from Google's AI features.
+- `search-program` lists what Google says to skip for its AI features (llms.txt, chunking, rewriting for AI, inauthentic mentions, overfocusing on structured data) and the fan-out page warning; `page-review` adds Google's non-commodity content framing.
+- Sources: Google's AI features optimization guide, attribution and factuality page, Generative AI performance report, and Search generative AI control.
+
 ## 0.2.2 - 2026-11-28
 - Tool repos and plugins renamed to `screaming-frog-agent-skills`, `ahrefs-agent-skills`, `profound-agent-skills`, and `dataforseo-agent-skills`; README links and marketplace entries updated.
 

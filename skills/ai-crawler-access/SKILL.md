@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the scripts; web access; server access logs for the log check.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.0
+  version: 0.2.1
   tags: aeo, ai-crawlers, robots, cdn, logs, gptbot, claudebot, perplexitybot
   related_skills: search-program, technical-audit, ai-answer-audit, brand-facts
   provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder)
@@ -21,7 +21,7 @@ The only list of AI crawler tokens is `assets/ai_bots.json`. Every script reads 
 - OpenAI runs separate agents: `OAI-SearchBot` decides appearance in ChatGPT search, `GPTBot` is for training, and `ChatGPT-User` fetches on a user's request, where robots.txt may not apply. Robots changes for search take about 24 hours [S:oai-bots].
 - Anthropic: `ClaudeBot` (training), `Claude-SearchBot` (search), `Claude-User` (user requests). Block with robots.txt rules naming the bot; Anthropic says IP blocking is unreliable. Since 2026-10-30 it honors the IETF aipref "no AI training" signal, and rules naming ClaudeBot take priority over the general signal [S:anthropic-crawlers] [S:ietf-aipref-draft].
 - Perplexity: `PerplexityBot` surfaces sites in Perplexity search and is not used for foundation-model training. `Perplexity-User` serves user requests and generally ignores robots.txt [S:pplx-crawlers].
-- Google: AI Overviews and AI Mode use Googlebot. `Google-Extended` is a robots.txt token only, with no user agent of its own, and has no effect on Google Search [S:g-google-extended] [S:g-ai-features]. Limit what AI features show with `nosnippet`, `data-nosnippet`, `max-snippet`, or `noindex` [S:g-snippets].
+- Google: AI Overviews and AI Mode use Googlebot. `Google-Extended` is a robots.txt token only, with no user agent of its own, and has no effect on Google Search [S:g-google-extended] [S:g-ai-features]. Limit what AI features show with `nosnippet`, `data-nosnippet`, `max-snippet`, or `noindex` [S:g-snippets]. The Search Console setting Settings > Search generative AI removes a whole site from AI Overviews, AI Mode, and Discover generative features without touching other Search results; it doesn't affect training, which `Google-Extended` covers [S:g-gsc-genai-control]. Check it whenever Google AI visibility is zero.
 - Microsoft: Bingbot is the main crawler [S:bing-crawlers]. Bing pages render in a browser only; read them there.
 - xAI: its training-content summary names one crawler, the "xAI Web Crawler", used to collect public web pages for training (January 2024 to June 2026). It publishes no user agent string, robots.txt token, or IP ranges, and says only that it "respects opt-out signals" [S:xai-training-summary]. Grok also runs real-time web searches and returns citations, without saying whether it fetches pages itself or uses a third-party index [S:xai-consumer-faq] [S:xai-web-search]. Third-party lists name tokens such as GrokBot or xAI-SearchBot; none appear in xAI's docs. If they show up in logs, report them as unverified. Measure Grok visibility through answer sampling (`ai-answer-audit`).
 - Cloudflare can block AI crawlers by default and offers per-crawler controls [S:cf-ai-crawl-control]; verified bots are checked by IP [S:cf-verified-bots]. `Content-Signal` lines in robots.txt are a Cloudflare proposal [S:content-signals]; record them, don't promise any engine obeys them.
@@ -69,4 +69,4 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 - Spot-check 3 verified GPTBot log lines: their IPs fall inside `aeo/logs/ranges/GPTBot.json`.
 
 ## Sources
-- [S:oai-bots] [S:anthropic-crawlers] [S:ietf-aipref-draft] [S:pplx-crawlers] [S:g-google-extended] [S:g-ai-features] [S:g-snippets] [S:g-common-crawlers] [S:g-verify-requests] [S:bing-crawlers] [S:xai-web-search] [S:xai-training-summary] [S:xai-consumer-faq] [S:cf-ai-crawl-control] [S:cf-verified-bots] [S:content-signals] [S:rfc9309] [S:apple-applebot] [S:meta-crawlers] [S:ccbot]
+- [S:oai-bots] [S:anthropic-crawlers] [S:ietf-aipref-draft] [S:pplx-crawlers] [S:g-google-extended] [S:g-ai-features] [S:g-snippets] [S:g-common-crawlers] [S:g-verify-requests] [S:bing-crawlers] [S:xai-web-search] [S:xai-training-summary] [S:xai-consumer-faq] [S:cf-ai-crawl-control] [S:cf-verified-bots] [S:content-signals] [S:rfc9309] [S:apple-applebot] [S:meta-crawlers] [S:ccbot] [S:g-gsc-genai-control]
