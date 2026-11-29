@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access and a real browser to check the live page and SERP.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: seo, aeo, on-page, title, meta-description, content-quality, intent
   related_skills: search-program, technical-audit, structured-data, search-console, brand-facts
   provenance: nowork-studio/notfair-plugin:skills/seo-page/SKILL.md (idea of a single-page review that starts from the queries the page already gets); nowork-studio/notfair-plugin:skills/meta-tags-optimizer/SKILL.md (idea of writing title and description options against the live SERP); coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea of making key claims extractable as standalone sentences)
@@ -37,7 +37,7 @@ Don't use for: site-wide audits (`technical-audit`), schema writing (`structured
 9. **Deliver** a table: element, current, proposed, why (with the SERP or source evidence). Done when every row is something an editor can paste.
 
 ## Pitfalls
-- No keyword density targets, exact word counts, or "LSI keywords". They are folklore.
+- No keyword density targets, exact word counts, or "LSI keywords". They are folklore; Google says there is no ideal page length and no need to break content into small pieces [S:g-ai-optimization-guide].
 - AI-generated text is not a problem by itself; content made mainly to manipulate rankings is [S:g-gen-ai-content]. Never propose scaled page variants.
 - Don't change a title that already wins clicks (high CTR for its position) without a reason.
 - `dateModified` changes without content changes are not "freshness".

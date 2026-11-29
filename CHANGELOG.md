@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 - 2026-11-29
+- README: new "How these skills are built" section (citations and the source registry, change checks, folklore and spam policy handling, skill structure, script and CI rules, idea credits).
+- `page-review`: the folklore pitfall now cites Google's statement that there is no ideal page length or need to chunk content.
+
 ## 0.2.4 - 2026-11-29
 - `ai-crawler-access` `robots_ai.py` reports Cloudflare's managed robots.txt block (`cloudflare.blocked_in_block`, and `cloudflare_block` per agent), so blocks added at the CDN are fixed in the Cloudflare dashboard rather than the origin file. It also parses `Content-Signal` lines, including path-scoped ones, and flags keys outside the published set. Three new tests.
 - Source: Cloudflare's managed robots.txt documentation. Idea credit: zubair-trabzada/geo-seo-claude (NOTICE.md).

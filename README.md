@@ -33,6 +33,15 @@ Each vendor tool has its own repo, so you install only the tools you pay for. Th
 
 Scripts are Python 3 standard library only. Each script has offline tests next to it.
 
+## How these skills are built
+
+- Every claim about how a search engine, AI system, or vendor behaves cites the page it came from: `[S:<id>]` in the skill, resolved in `sources/registry.json` with the date the page was last checked.
+- `tools/check_sources.py` re-fetches every source and flags pages that changed or moved, so the skills are re-read when the documentation they rest on changes.
+- Common SEO and AEO folklore (keyword density targets, ideal word counts, LSI keywords, llms.txt or special markup as a ranking lever) is called out in the skills, citing the search engine's own statement where one exists. Tactics that risk a spam policy are flagged with the policy.
+- Each skill states when to use it, its steps (with a done condition wherever one can be checked), its pitfalls, and how to verify the result. Fixes are written for templates where possible, and as developer handoffs: URL pattern, current state, required state, how to check.
+- Scripts are Python 3 standard library only, take any credentials from environment variables, and have offline tests next to them. CI runs the validator (`tools/validate_skills.py`) and the tests on every push.
+- Ideas taken from other projects are credited per skill in `metadata.provenance` and in [NOTICE.md](NOTICE.md).
+
 ## Install
 
 The skills follow the open [Agent Skills](https://agentskills.io/specification) format, one `skills/<name>/SKILL.md` folder each, and the repo root is an [Agent Plugins](https://agent-plugins.org/) 1.0.0 package (`plugin.json`), so any agent that reads either format can use them. Nothing here is tied to one agent.
