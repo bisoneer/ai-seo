@@ -1,0 +1,65 @@
+---
+name: search-console
+description: "Use when pulling GSC or Bing Webmaster data. Read it right."
+version: 0.1.0
+author: Justin Brock (jbrck)
+license: MIT
+platforms: [linux, macos]
+metadata:
+  hermes:
+    tags: [seo, google-search-console, bing-webmaster-tools, url-inspection, indexnow, measurement]
+    related_skills: [search-program, content-opportunities, technical-audit]
+  provenance:
+    - {repo: "nowork-studio/notfair-plugin", path: "skills/seo-analysis/SKILL.md", use: "idea of pairing Search Analytics pulls with URL Inspection on top pages"}
+---
+
+# Search Console
+
+Pulls first-party search data from Google Search Console and Bing Webmaster Tools and reads it without the usual mistakes. Every pull states the property, date range, filters, data state, and comparison period. Read-only: never submits removals, sitemaps, or indexing requests without the user approving that action in chat.
+
+## When to Use
+- "Pull GSC data", "why did clicks drop", "is this page indexed", "what queries does this page get"
+- Monthly reporting in `search-program`
+
+Don't use for: deciding what to fix from the data (`content-opportunities`), crawling the site (`technical-audit`).
+
+## Prerequisites
+- GSC: the user's account has access to the property. A short-lived OAuth access token with the `webmasters.readonly` scope in `GSC_ACCESS_TOKEN` (from the user's OAuth client, a connector, or `gcloud auth print-access-token` with the right scopes). Never write the token to a file or a message.
+- No API access: ask the user for Performance report exports (Queries, Pages, Dates) and Page indexing exports, and work from those.
+- Bing: Webmaster Tools exports (Search Performance, Site Explorer, URL Inspection), or the user reads the screens with you.
+
+## How to Run
+Set `S=<skill_dir>/scripts` from `skill_view`; run from the engagement folder with `terminal`.
+
+| Command | Does |
+|---|---|
+| `python3 $S/gsc_query.py query --site sc-domain:HOST --start A --end B --dimensions query page > seo/gsc/query-page.json` | Search Analytics rows, paged, final data |
+| `python3 $S/gsc_query.py query ... --dimensions page --striking 5 20 100` | Adds `striking_distance` (positions 5 to 20, 100+ impressions) |
+| `python3 $S/gsc_query.py query ... --dimensions query --page-contains /pricing` | Queries for one page or section |
+| `python3 $S/gsc_query.py inspect --site sc-domain:HOST --url-file urls-priority.txt > seo/gsc/inspect.json` | URL Inspection verdict, coverage, canonicals, last crawl |
+
+## Procedure
+1. **Pick the window.** Default: last 28 complete days of final data vs the previous 28. Year over year when the business is seasonal. Done when both windows are written in the output file name and report.
+2. **Pull.** Page level (`--dimensions page`) for totals by page, query+page for diagnosis. The API returns at most 25,000 rows per request; the script pages with `startRow` [S:g-gsc-searchanalytics]. Done when the JSON exists for both windows.
+3. **Read with the limits in mind.**
+   - Average position is impression-weighted across every query and SERP feature. Filter to a page and a query before reading it as a position.
+   - Anonymized queries are dropped from query rows, so query totals never match page totals.
+   - Recent days are incomplete. `--fresh` includes them; never call a trend on them.
+   - AI Overviews and AI Mode appearances are counted in the "Web" search type with everything else [S:g-ai-features]. No API field separates them.
+   - Impressions with no clicks can mean a SERP feature, an AI Overview, a low rank, or a weak snippet. Check the live SERP before recommending anything.
+4. **Inspect money pages.** Run `inspect` on `urls-priority.txt`. The API has per-property daily quotas [S:g-gsc-limits], so inspect money pages and samples, not whole sites [S:g-gsc-url-inspection]. Flag `canonical_mismatch`, any verdict other than PASS, and old `last_crawl` dates.
+5. **Diagnose drops** in this order: tracking, indexing and technical changes, confirmed updates [S:g-search-updates], SERP layout and AI features, competitors [S:g-traffic-drops]. Done when each step has a note, even "checked, nothing found".
+6. **Bing.** Compare Bing clicks and indexed counts with Google for money pages. Bing's index is used beyond bing.com (Microsoft Copilot, for one), so Bing-only indexing gaps are real findings. Bing's guidelines [S:bing-guidelines] render only in a browser; read them there before quoting them. IndexNow lets a site notify participating engines of changed URLs [S:indexnow]; recommend it, don't submit without approval.
+
+## Pitfalls
+- A GSC property can be domain (`sc-domain:example.com`) or URL prefix (`https://www.example.com/`); data differs. Name which.
+- Do not compare a 28-day window with a calendar month.
+- `gsc_query.py` sleeps 1 second between inspections. Don't parallelize; respect quota.
+- Exports from the UI cap at 1,000 rows. Say so when working from exports.
+
+## Verification
+- `terminal(command="cd $S && pytest -q")` passes.
+- The output JSON records `site`, `start`, `end`, `dimensions`, `data_state`, and filter; the report quotes them.
+
+## Sources
+- [S:g-gsc-searchanalytics] [S:g-gsc-url-inspection] [S:g-ai-features] [S:g-search-updates] [S:g-traffic-drops] [S:bing-guidelines] [S:bing-wmt-docs] [S:indexnow]
