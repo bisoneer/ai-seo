@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2 - 2026-11-28
+- Tool repos and plugins renamed to `screaming-frog-agent-skills`, `ahrefs-agent-skills`, `profound-agent-skills`, and `dataforseo-agent-skills`; README links and marketplace entries updated.
+
 ## 0.2.1 - 2026-11-28
 - Tool repos renamed to `jbrck/screaming-frog`, `jbrck/ahrefs`, `jbrck/profound`, and `jbrck/dataforseo`; README links and marketplace entries updated.
 

@@ -26,10 +26,10 @@ Each vendor tool has its own repo, so you install only the tools you pay for. Th
 
 | Skill | Use it when |
 |---|---|
-| [`screaming-frog`](https://github.com/jbrck/screaming-frog) | Crawling a site with Screaming Frog SEO Spider (CLI or MCP) and triaging the export |
-| [`ahrefs`](https://github.com/jbrck/ahrefs) | Pulling Ahrefs keywords, backlinks, SERPs, or Brand Radar data, with a unit estimate first |
-| [`profound`](https://github.com/jbrck/profound) | Pulling Profound AI visibility, citation, and sentiment reports |
-| [`dataforseo`](https://github.com/jbrck/dataforseo) | Pulling DataForSEO SERPs, keyword data, or LLM answers within a budget |
+| [`screaming-frog`](https://github.com/jbrck/screaming-frog-agent-skills) | Crawling a site with Screaming Frog SEO Spider (CLI or MCP) and triaging the export |
+| [`ahrefs`](https://github.com/jbrck/ahrefs-agent-skills) | Pulling Ahrefs keywords, backlinks, SERPs, or Brand Radar data, with a unit estimate first |
+| [`profound`](https://github.com/jbrck/profound-agent-skills) | Pulling Profound AI visibility, citation, and sentiment reports |
+| [`dataforseo`](https://github.com/jbrck/dataforseo-agent-skills) | Pulling DataForSEO SERPs, keyword data, or LLM answers within a budget |
 
 Scripts are Python 3 standard library only. Each script has offline tests next to it.
 
@@ -44,10 +44,10 @@ Claude Code, from the `aeo-seo` marketplace:
 ```
 /plugin marketplace add jbrck/aeo-seo
 /plugin install aeo-seo@aeo-seo
-/plugin install screaming-frog@aeo-seo
-/plugin install ahrefs@aeo-seo
-/plugin install profound@aeo-seo
-/plugin install dataforseo@aeo-seo
+/plugin install screaming-frog-agent-skills@aeo-seo
+/plugin install ahrefs-agent-skills@aeo-seo
+/plugin install profound-agent-skills@aeo-seo
+/plugin install dataforseo-agent-skills@aeo-seo
 ```
 
 Hermes Agent:
