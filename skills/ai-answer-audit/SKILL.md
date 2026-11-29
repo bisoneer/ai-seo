@@ -6,31 +6,9 @@ compatibility: Python 3 (standard library) for the script; a real browser or AI 
 metadata:
   author: Justin Brock (jbrck)
   version: 0.2.0
-  hermes:
-    tags:
-    - aeo
-    - ai-visibility
-    - chatgpt
-    - perplexity
-    - claude
-    - gemini
-    - grok
-    - ai-overviews
-    - citations
-    related_skills:
-    - search-program
-    - brand-facts
-    - ai-crawler-access
-    - query-research
-    - dataforseo
-    - profound
-  provenance:
-  - repo: coreyhaines31/marketingskills
-    path: skills/ai-seo/SKILL.md
-    use: the retrieved, cited, mentioned, recommended visibility ladder
-  - repo: nowork-studio/notfair-plugin
-    path: skills/geo-optimizer/SKILL.md
-    use: idea of tracking a fixed prompt set across AI engines
+  tags: aeo, ai-visibility, chatgpt, perplexity, claude, gemini, grok, ai-overviews, citations
+  related_skills: search-program, brand-facts, ai-crawler-access, query-research, dataforseo, profound
+  provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder); nowork-studio/notfair-plugin:skills/geo-optimizer/SKILL.md (idea of tracking a fixed prompt set across AI engines)
 ---
 
 # AI Answer Audit

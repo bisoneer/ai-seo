@@ -6,26 +6,9 @@ compatibility: Python 3 (standard library) for the script; a Search Console expo
 metadata:
   author: Justin Brock (jbrck)
   version: 0.2.0
-  hermes:
-    tags:
-    - seo
-    - content
-    - striking-distance
-    - cannibalization
-    - content-decay
-    - pruning
-    related_skills:
-    - search-program
-    - search-console
-    - page-review
-    - query-research
-    - site-structure
-    - ahrefs
-    - dataforseo
-  provenance:
-  - repo: nowork-studio/notfair-plugin
-    path: skills/content-planner/SKILL.md
-    use: idea of a content plan driven by Search Console data
+  tags: seo, content, striking-distance, cannibalization, content-decay, pruning
+  related_skills: search-program, search-console, page-review, query-research, site-structure, ahrefs, dataforseo
+  provenance: nowork-studio/notfair-plugin:skills/content-planner/SKILL.md (idea of a content plan driven by Search Console data)
 ---
 
 # Content Opportunities

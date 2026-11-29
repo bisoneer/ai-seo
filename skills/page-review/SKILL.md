@@ -6,31 +6,9 @@ compatibility: Needs web access and a real browser to check the live page and SE
 metadata:
   author: Justin Brock (jbrck)
   version: 0.2.0
-  hermes:
-    tags:
-    - seo
-    - aeo
-    - on-page
-    - title
-    - meta-description
-    - content-quality
-    - intent
-    related_skills:
-    - search-program
-    - technical-audit
-    - structured-data
-    - search-console
-    - brand-facts
-  provenance:
-  - repo: nowork-studio/notfair-plugin
-    path: skills/seo-page/SKILL.md
-    use: idea of a single-page review that starts from the queries the page already gets
-  - repo: nowork-studio/notfair-plugin
-    path: skills/meta-tags-optimizer/SKILL.md
-    use: idea of writing title and description options against the live SERP
-  - repo: coreyhaines31/marketingskills
-    path: skills/ai-seo/SKILL.md
-    use: idea of making key claims extractable as standalone sentences
+  tags: seo, aeo, on-page, title, meta-description, content-quality, intent
+  related_skills: search-program, technical-audit, structured-data, search-console, brand-facts
+  provenance: nowork-studio/notfair-plugin:skills/seo-page/SKILL.md (idea of a single-page review that starts from the queries the page already gets); nowork-studio/notfair-plugin:skills/meta-tags-optimizer/SKILL.md (idea of writing title and description options against the live SERP); coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea of making key claims extractable as standalone sentences)
 ---
 
 # Page Review

@@ -6,23 +6,9 @@ compatibility: Python 3 (standard library) for the script; web access and a real
 metadata:
   author: Justin Brock (jbrck)
   version: 0.2.0
-  hermes:
-    tags:
-    - aeo
-    - entity
-    - brand
-    - pricing
-    - consistency
-    - knowledge-panel
-    related_skills:
-    - search-program
-    - ai-answer-audit
-    - structured-data
-    - page-review
-  provenance:
-  - repo: coreyhaines31/marketingskills
-    path: skills/ai-seo/SKILL.md
-    use: idea that consistent brand facts across the web shape AI answers
+  tags: aeo, entity, brand, pricing, consistency, knowledge-panel
+  related_skills: search-program, ai-answer-audit, structured-data, page-review
+  provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea that consistent brand facts across the web shape AI answers)
 ---
 
 # Brand Facts

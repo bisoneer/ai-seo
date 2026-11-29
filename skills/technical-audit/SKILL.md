@@ -6,33 +6,9 @@ compatibility: Python 3 (standard library) for the scripts; curl; a real browser
 metadata:
   author: Justin Brock (jbrck)
   version: 0.2.0
-  hermes:
-    tags:
-    - seo
-    - technical
-    - crawl
-    - indexing
-    - canonical
-    - sitemap
-    - rendering
-    - core-web-vitals
-    related_skills:
-    - search-program
-    - ai-crawler-access
-    - search-console
-    - structured-data
-    - site-structure
-    - screaming-frog
-  provenance:
-  - repo: coreyhaines31/marketingskills
-    path: skills/seo-audit/SKILL.md
-    use: checklist coverage ideas for crawlability, indexation, and speed
-  - repo: nowork-studio/notfair-plugin
-    path: skills/sitemap-audit/SKILL.md
-    use: idea of checking sitemap hosts and listed-URL status
-  - repo: nowork-studio/notfair-plugin
-    path: skills/broken-link-checker/SKILL.md
-    use: idea of reporting links to dead internal URLs
+  tags: seo, technical, crawl, indexing, canonical, sitemap, rendering, core-web-vitals
+  related_skills: search-program, ai-crawler-access, search-console, structured-data, site-structure, screaming-frog
+  provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (checklist coverage ideas for crawlability, indexation, and speed); nowork-studio/notfair-plugin:skills/sitemap-audit/SKILL.md (idea of checking sitemap hosts and listed-URL status); nowork-studio/notfair-plugin:skills/broken-link-checker/SKILL.md (idea of reporting links to dead internal URLs)
 ---
 
 # Technical Audit

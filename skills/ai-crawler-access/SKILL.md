@@ -6,25 +6,9 @@ compatibility: Python 3 (standard library) for the scripts; web access; server a
 metadata:
   author: Justin Brock (jbrck)
   version: 0.2.0
-  hermes:
-    tags:
-    - aeo
-    - ai-crawlers
-    - robots
-    - cdn
-    - logs
-    - gptbot
-    - claudebot
-    - perplexitybot
-    related_skills:
-    - search-program
-    - technical-audit
-    - ai-answer-audit
-    - brand-facts
-  provenance:
-  - repo: coreyhaines31/marketingskills
-    path: skills/ai-seo/SKILL.md
-    use: the retrieved, cited, mentioned, recommended visibility ladder
+  tags: aeo, ai-crawlers, robots, cdn, logs, gptbot, claudebot, perplexitybot
+  related_skills: search-program, technical-audit, ai-answer-audit, brand-facts
+  provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder)
 ---
 
 # AI Crawler Access

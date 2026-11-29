@@ -13,10 +13,7 @@ compatibility: "Python 3 standard library."
 metadata:
   author: Justin Brock (jbrck)
   version: "0.1.0"
-  provenance:
-    - repo: example/upstream
-      path: skills/x/SKILL.md
-      use: section order
+  provenance: "example/upstream:skills/x/SKILL.md (section order)"
 ---
 
 # Demo
@@ -195,3 +192,15 @@ def test_frontmatter_block_style_only(tmp_path):
     skill = GOOD.replace("  author: Justin Brock (jbrck)\n", "  author: Justin Brock (jbrck)\n  tags: [seo, aeo]\n")
     errs, _ = v.validate(make_repo(tmp_path, skill=skill))
     assert "demo-skill: frontmatter uses flow style ([...] or {...}); strict Agent Skills parsers reject it" in errs
+
+
+def test_metadata_values_are_strings(tmp_path):
+    skill = GOOD.replace('  version: "0.1.0"\n', '  version: "0.1.0"\n  hermes:\n    tags: seo\n')
+    errs, _ = v.validate(make_repo(tmp_path, skill=skill))
+    assert "demo-skill: metadata must map string keys to string values (Agent Skills spec)" in errs
+
+
+def test_provenance_string_format(tmp_path):
+    skill = GOOD.replace('"example/upstream:skills/x/SKILL.md (section order)"', '"example/upstream section order"')
+    errs, _ = v.validate(make_repo(tmp_path, skill=skill))
+    assert "demo-skill: provenance entries must read 'owner/repo:path (idea used)', separated by '; '" in errs

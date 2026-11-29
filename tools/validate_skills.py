@@ -15,7 +15,9 @@ Checks:
     skill works in any agent
   - body has a "## Sources" heading and at least one [S:<id>] citation; every id exists in
     sources/registry.json
-  - metadata.provenance entries ({repo, path, use}) name a repo that NOTICE.md credits
+  - metadata maps string keys to string values (Agent Skills spec)
+  - metadata.provenance reads 'owner/repo:path (idea used)'; entries separated by '; '; each repo
+    is credited in NOTICE.md
   - a skill with scripts/*.py has at least one scripts/test_*.py
   - README.md lists every skill as `name`; skill names are unique across categories
   - no em dashes in SKILL.md, README.md, NOTICE.md
@@ -33,6 +35,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CITE = re.compile(r"\[S:([a-z0-9][a-z0-9-]*)\]")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+PROVENANCE = re.compile(r"^([\w.-]+/[\w.-]+):(\S+) \((.+)\)$")
 AUTHOR = "Justin Brock (jbrck)"
 PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 PLUGIN_FIELDS = {"$schema", "name", "version", "description", "author", "homepage", "repository", "license",
@@ -117,11 +120,14 @@ def check_skill(skill_md, ids, notice):
         errs.append(f"{name}: no [S:<id>] citations")
     for cid in sorted(cited - ids):
         errs.append(f"{name}: unknown source id [S:{cid}]")
-    for p in (meta.get("provenance") or []):
-        if not isinstance(p, dict) or not {"repo", "path", "use"} <= set(p):
-            errs.append(f"{name}: provenance entries need repo, path, use")
-        elif p["repo"] not in notice:
-            errs.append(f"{name}: provenance repo {p['repo']} not credited in NOTICE.md")
+    if not all(isinstance(k, str) and isinstance(val, str) for k, val in meta.items()):
+        errs.append(f"{name}: metadata must map string keys to string values (Agent Skills spec)")
+    for entry in [e for e in str(meta.get("provenance") or "").split("; ") if e]:
+        m = PROVENANCE.match(entry)
+        if not m:
+            errs.append(f"{name}: provenance entries must read 'owner/repo:path (idea used)', separated by '; '")
+        elif m.group(1) not in notice:
+            errs.append(f"{name}: provenance repo {m.group(1)} not credited in NOTICE.md")
     scripts = skill_md.parent / "scripts"
     if scripts.is_dir():
         code = [f for f in scripts.glob("*.py") if not f.name.startswith("test_")]

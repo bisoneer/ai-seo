@@ -6,26 +6,9 @@ compatibility: Needs web access to read the live page.
 metadata:
   author: Justin Brock (jbrck)
   version: 0.2.0
-  hermes:
-    tags:
-    - seo
-    - aeo
-    - schema-org
-    - json-ld
-    - rich-results
-    - entity
-    related_skills:
-    - search-program
-    - technical-audit
-    - page-review
-    - brand-facts
-  provenance:
-  - repo: coreyhaines31/marketingskills
-    path: skills/schema/SKILL.md
-    use: idea of choosing schema types per page type
-  - repo: nowork-studio/notfair-plugin
-    path: skills/schema-markup-generator/SKILL.md
-    use: idea of generating JSON-LD from the page's visible facts
+  tags: seo, aeo, schema-org, json-ld, rich-results, entity
+  related_skills: search-program, technical-audit, page-review, brand-facts
+  provenance: coreyhaines31/marketingskills:skills/schema/SKILL.md (idea of choosing schema types per page type); nowork-studio/notfair-plugin:skills/schema-markup-generator/SKILL.md (idea of generating JSON-LD from the page's visible facts)
 ---
 
 # Structured Data

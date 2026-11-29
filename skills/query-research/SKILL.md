@@ -6,30 +6,9 @@ compatibility: Python 3 (standard library) for the script; web access.
 metadata:
   author: Justin Brock (jbrck)
   version: 0.2.0
-  hermes:
-    tags:
-    - seo
-    - aeo
-    - keyword-research
-    - buyer-questions
-    - autocomplete
-    - intent
-    - competitors
-    related_skills:
-    - search-program
-    - search-console
-    - content-opportunities
-    - site-structure
-    - ai-answer-audit
-    - ahrefs
-    - dataforseo
-  provenance:
-  - repo: nowork-studio/notfair-plugin
-    path: skills/keyword-research/SKILL.md
-    use: idea of clustering queries by intent and mapping clusters to pages
-  - repo: nowork-studio/notfair-plugin
-    path: skills/competitor-pages/SKILL.md
-    use: idea of a competitor page gap check for a target query
+  tags: seo, aeo, keyword-research, buyer-questions, autocomplete, intent, competitors
+  related_skills: search-program, search-console, content-opportunities, site-structure, ai-answer-audit, ahrefs, dataforseo
+  provenance: nowork-studio/notfair-plugin:skills/keyword-research/SKILL.md (idea of clustering queries by intent and mapping clusters to pages); nowork-studio/notfair-plugin:skills/competitor-pages/SKILL.md (idea of a competitor page gap check for a target query)
 ---
 
 # Query Research

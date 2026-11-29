@@ -6,22 +6,9 @@ compatibility: Python 3 (standard library); a Google Search Console OAuth token 
 metadata:
   author: Justin Brock (jbrck)
   version: 0.2.0
-  hermes:
-    tags:
-    - seo
-    - google-search-console
-    - bing-webmaster-tools
-    - url-inspection
-    - indexnow
-    - measurement
-    related_skills:
-    - search-program
-    - content-opportunities
-    - technical-audit
-  provenance:
-  - repo: nowork-studio/notfair-plugin
-    path: skills/seo-analysis/SKILL.md
-    use: idea of pairing Search Analytics pulls with URL Inspection on top pages
+  tags: seo, google-search-console, bing-webmaster-tools, url-inspection, indexnow, measurement
+  related_skills: search-program, content-opportunities, technical-audit
+  provenance: nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of pairing Search Analytics pulls with URL Inspection on top pages)
 ---
 
 # Search Console
