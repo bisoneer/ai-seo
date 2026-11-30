@@ -5,10 +5,10 @@ license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo
-  provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass)
+  provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass); wespreadjam/openaeo:skills/openaeo/SKILL.md (measuring AI referrals in analytics and a "how did you hear about us" option)
 ---
 
 # Search Program
@@ -82,6 +82,14 @@ Score every finding before it goes in a report. Sort by the score, not by the or
 ## Report
 Copy `templates/report.md` to `report/YYYY-MM-report.md`. Fill every section. Done when every headline number has been re-read from the evidence file it came from (a mismatch means the report is wrong, not the data) and the evidence-limits table names everything that could not be checked.
 
+## AI referral traffic
+- Google Analytics has a default `AI Assistant` channel for visits from assistants such as ChatGPT, Gemini, DeepSeek, Copilot, and Grok. GA4 sets the medium to `ai-assistant` when the referrer is on Google's list. The channel excludes AI Overviews and AI Mode, which count as Organic Search [S:ga4-default-channels]; for those, use Search Console's Generative AI report.
+- Report AI Assistant sessions and key events by landing page and source, next to the answer audit for the same month. Done when the report names which AI sources send visits and whether any convert.
+- Visits that arrive with no referral source are counted as `(direct) / (none)` [S:ga4-direct], so an AI app click that passes no referrer is not in the AI Assistant channel. Treat the channel as a floor, not a total.
+- Add an "AI assistant (ChatGPT, Gemini, Perplexity, and so on)" option to the "How did you hear about us?" field on demo and signup forms. It is self-reported, but it catches visits that analytics cannot attribute.
+- No GA4: `ai-crawler-access` `ai_bot_logs.py` reports `ai_referrals` and `ai_referral_pages` from server logs.
+- A custom channel group is only needed for engines Google's list misses. Match exact referrer domains and place the channel above Referral. Google's own example regex begins with `^.*ai|`, which matches any source containing "ai" (mail providers included), so don't copy it [S:ga4-custom-channels].
+
 ## Earned mentions and original research
 AI answers and journalists cite specific, sourced numbers. When the answer audit shows competitors cited for facts the client could own, follow `references/earned-mentions.md`. No paid links, link exchanges, or scaled pages built to manipulate rankings [S:g-spam-policies].
 
@@ -105,4 +113,4 @@ Every external claim in these skills cites a source id like `[S:g-ai-features]` 
 - Each fix has a verification step and a date to check (GSC changes need 2 to 4 weeks of final data).
 
 ## Sources
-- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide]
+- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide] [S:ga4-default-channels] [S:ga4-custom-channels] [S:ga4-direct]

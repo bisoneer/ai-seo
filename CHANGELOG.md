@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.7 - 2026-11-30
+- `search-program` new section, AI referral traffic: Google Analytics' default `AI Assistant` channel (medium `ai-assistant`; AI Overviews and AI Mode excluded and counted as Organic Search), reporting AI Assistant sessions and key events by landing page, `(direct) / (none)` as the reason the channel is a floor, a "how did you hear about us" option, server log fallback, and a warning not to copy Google's broad example regex for custom channel groups.
+- No referral script: GA4 classifies AI assistants itself, and `ai_bot_logs.py` already covers logs. ChatGPT's `utm_source` tagging is left out because OpenAI's documentation for it could not be found.
+- Sources: Google Analytics default channel group, custom channel groups, and (direct) / (none) help pages. Idea credit: wespreadjam/openaeo.
+
 ## 0.2.6 - 2026-11-30
 - `ai-crawler-access`: `Google-Extended` corrected. Per Google it controls training and grounding outside Search (Gemini apps, Gemini API on Vertex AI), not training alone, so blocking it also drops a site from Gemini app grounding. It still has no effect on Search, AI Overviews, or AI Mode. The bot registry note matches.
 - `ai-crawler-access` `robots_ai.py` takes `--site` and `--robots-file` more than once and reports each host, because robots.txt applies per host, protocol, and port. One host keeps the old output. Two new tests.

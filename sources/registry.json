@@ -654,6 +654,38 @@
       "topics": [
         "ai-crawlers"
       ]
+    },
+    {
+      "id": "ga4-default-channels",
+      "publisher": "Google",
+      "title": "Default channel group (Google Analytics)",
+      "url": "https://support.google.com/analytics/answer/9756891",
+      "kind": "official",
+      "topics": [
+        "measurement",
+        "ai-search"
+      ]
+    },
+    {
+      "id": "ga4-custom-channels",
+      "publisher": "Google",
+      "title": "Custom channel groups (Google Analytics)",
+      "url": "https://support.google.com/analytics/answer/13051316",
+      "kind": "official",
+      "topics": [
+        "measurement",
+        "ai-search"
+      ]
+    },
+    {
+      "id": "ga4-direct",
+      "publisher": "Google",
+      "title": "Understand (direct) / (none) traffic (Google Analytics)",
+      "url": "https://support.google.com/analytics/answer/15258820",
+      "kind": "official",
+      "topics": [
+        "measurement"
+      ]
     }
   ]
 }
