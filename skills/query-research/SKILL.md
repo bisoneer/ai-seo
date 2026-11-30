@@ -5,13 +5,15 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.0
+  version: 0.2.1
   tags: seo, aeo, keyword-research, buyer-questions, autocomplete, intent, competitors
   related_skills: search-program, search-console, content-opportunities, site-structure, ai-answer-audit, ahrefs, dataforseo
   provenance: nowork-studio/notfair-plugin:skills/keyword-research/SKILL.md (idea of clustering queries by intent and mapping clusters to pages); nowork-studio/notfair-plugin:skills/competitor-pages/SKILL.md (idea of a competitor page gap check for a target query)
 ---
 
 # Query Research
+
+**In plain terms:** Finds the questions your customers actually ask, from your own search data and your sales and support notes, and matches each one to the page that should answer it.
 
 Finds the queries and buyer questions worth targeting, with demand evidence, intent, and the page each one maps to. Evidence comes first-party first (GSC, sales and support notes), then public autocomplete, then third-party tools labeled as estimates.
 

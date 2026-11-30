@@ -5,13 +5,15 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; a real browser or AI vendor API keys to sample answers.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.2
+  version: 0.2.3
   tags: aeo, ai-visibility, chatgpt, perplexity, claude, gemini, grok, ai-overviews, citations
   related_skills: search-program, brand-facts, ai-crawler-access, query-research, dataforseo, profound
   provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder); nowork-studio/notfair-plugin:skills/geo-optimizer/SKILL.md (idea of tracking a fixed prompt set across AI engines); wespreadjam/openaeo:skills/openaeo/SKILL.md (sampling from a clean folder, app vs API spot checks, buyer-word prompts, open ground, untracked competitors, same-name confusion, paste pack)
 ---
 
 # AI Answer Audit
+
+**In plain terms:** Asks ChatGPT, Gemini, Perplexity, Claude, and Google's AI the questions your buyers ask, saves the answers, and scores how often you are mentioned, linked to, and actually recommended compared with competitors.
 
 Samples what AI answer engines say for a fixed set of buyer prompts and scores mentions, own-domain citations, recommendations, competitors, and wrong facts. Results are sampled observations with prompts, engines, methods, and dates attached. They vary run to run and are never reported as a rank.
 

@@ -5,13 +5,15 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; a Search Console export.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.0
+  version: 0.2.1
   tags: seo, content, striking-distance, cannibalization, content-decay, pruning
   related_skills: search-program, search-console, page-review, query-research, site-structure, ahrefs, dataforseo
   provenance: nowork-studio/notfair-plugin:skills/content-planner/SKILL.md (idea of a content plan driven by Search Console data)
 ---
 
 # Content Opportunities
+
+**In plain terms:** Finds the existing pages closest to paying off (already showing up near the bottom of page 1 or on page 2 of Google) and which pages to improve, combine, or remove before anyone writes new ones.
 
 Turns Search Console data into a ranked list of existing pages to improve, merge, or prune, before anyone writes net-new content. Pages already ranking 5 to 20 with real impressions are the cheapest wins.
 

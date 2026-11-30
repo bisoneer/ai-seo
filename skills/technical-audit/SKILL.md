@@ -5,13 +5,15 @@ license: MIT
 compatibility: Python 3 (standard library) for the scripts; curl; a real browser for rendered text; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: seo, technical, crawl, indexing, canonical, sitemap, rendering, core-web-vitals
   related_skills: search-program, ai-crawler-access, search-console, structured-data, site-structure, screaming-frog
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (checklist coverage ideas for crawlability, indexation, and speed); nowork-studio/notfair-plugin:skills/sitemap-audit/SKILL.md (idea of checking sitemap hosts and listed-URL status); nowork-studio/notfair-plugin:skills/broken-link-checker/SKILL.md (idea of reporting links to dead internal URLs)
 ---
 
 # Technical Audit
+
+**In plain terms:** Finds problems that stop Google from finding, loading, or listing your pages, such as broken links, pages accidentally hidden from search, redirects that go nowhere, and pages that only show their content after code runs in the browser.
 
 Finds what stops pages from being crawled, rendered, or indexed, starting with money pages. Produces evidence files and a triaged list, not a dump of crawler warnings. Read-only: never changes the site.
 

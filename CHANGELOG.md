@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.8 - 2026-11-30
+- README opens with a plain-English section: what the project does, who it is for, what you need, and what each skill does in everyday words. Each technical section starts with a one-line summary. Every `SKILL.md` has an "In plain terms" line under its title.
+
 ## 0.2.7 - 2026-11-30
 - `search-program` new section, AI referral traffic: Google Analytics' default `AI Assistant` channel (medium `ai-assistant`; AI Overviews and AI Mode excluded and counted as Organic Search), reporting AI Assistant sessions and key events by landing page, `(direct) / (none)` as the reason the channel is a floor, a "how did you hear about us" option, server log fallback, and a warning not to copy Google's broad example regex for custom channel groups.
 - No referral script: GA4 classifies AI assistants itself, and `ai_bot_logs.py` already covers logs. ChatGPT's `utm_source` tagging is left out because OpenAI's documentation for it could not be found.

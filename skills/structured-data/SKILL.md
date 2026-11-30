@@ -5,13 +5,15 @@ license: MIT
 compatibility: Needs web access to read the live page.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.0
+  version: 0.2.1
   tags: seo, aeo, schema-org, json-ld, rich-results, entity
   related_skills: search-program, technical-audit, page-review, brand-facts
   provenance: coreyhaines31/marketingskills:skills/schema/SKILL.md (idea of choosing schema types per page type); nowork-studio/notfair-plugin:skills/schema-markup-generator/SKILL.md (idea of generating JSON-LD from the page's visible facts)
 ---
 
 # Structured Data
+
+**In plain terms:** Adds or fixes structured data: labels hidden in a page's code that tell Google exactly what the page is about, such as a product and its price, a business and its address, or an article and its author.
 
 Chooses, writes, and checks JSON-LD so it makes pages eligible for supported search features and states the brand's entity facts clearly. Markup must describe what the visible page says; it is never a place for claims the page doesn't make.
 

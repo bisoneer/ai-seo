@@ -5,13 +5,15 @@ license: MIT
 compatibility: Needs web access to read the live site.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.0
+  version: 0.2.1
   tags: seo, information-architecture, internal-linking, urls, navigation, migrations
   related_skills: search-program, technical-audit, query-research, content-opportunities
   provenance: coreyhaines31/marketingskills:skills/site-architecture/SKILL.md (idea of designing page hierarchy and hub pages from query clusters)
 ---
 
 # Site Structure
+
+**In plain terms:** Plans how your pages are organized and linked to each other, so customers and Google can reach your most important pages in a few clicks.
 
 Plans URL structure, hubs, navigation, and internal links so money pages are easy to reach for crawlers and people. Uses the link graph from `technical-audit` as the current state.
 

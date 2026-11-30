@@ -5,13 +5,15 @@ license: MIT
 compatibility: Python 3 (standard library) for the scripts; web access; server access logs for the log check.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.3
+  version: 0.2.4
   tags: aeo, ai-crawlers, robots, cdn, logs, gptbot, claudebot, perplexitybot
   related_skills: search-program, technical-audit, ai-answer-audit, brand-facts
   provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder); zubair-trabzada/geo-seo-claude:scripts/fetch_page.py (detecting Cloudflare's managed robots.txt block); wespreadjam/openaeo:skills/openaeo/references/site-checks.md (checking robots.txt on every host, not only www)
 ---
 
 # AI Crawler Access
+
+**In plain terms:** Checks whether the robots that AI companies send to read websites (for ChatGPT, Claude, Perplexity, and others) are allowed in, whether your security settings block them by accident, and whether they actually visit.
 
 Answers, for each money page: can the AI systems that matter fetch it, does the CDN let them through, do they actually come (logs), and which blocks are intentional. Read-only: reports; never edits robots.txt or CDN rules.
 

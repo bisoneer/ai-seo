@@ -5,13 +5,15 @@ license: MIT
 compatibility: Needs web access and a real browser to check the live page and SERP.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.2
+  version: 0.2.3
   tags: seo, aeo, on-page, title, meta-description, content-quality, intent
   related_skills: search-program, technical-audit, structured-data, search-console, brand-facts
   provenance: nowork-studio/notfair-plugin:skills/seo-page/SKILL.md (idea of a single-page review that starts from the queries the page already gets); nowork-studio/notfair-plugin:skills/meta-tags-optimizer/SKILL.md (idea of writing title and description options against the live SERP); coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea of making key claims extractable as standalone sentences)
 ---
 
 # Page Review
+
+**In plain terms:** Looks at one page next to the pages Google and AI answers prefer right now, and lists the specific edits that would make it the better answer.
 
 Reviews one URL against the queries it should win, in Google and in AI answers, and returns specific edits. The page is judged against what currently ranks and what AI answers currently cite, not against a checklist score.
 

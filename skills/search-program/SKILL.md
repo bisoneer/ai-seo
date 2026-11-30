@@ -5,13 +5,15 @@ license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.2
+  version: 0.2.3
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass); wespreadjam/openaeo:skills/openaeo/SKILL.md (measuring AI referrals in analytics and a "how did you hear about us" option)
 ---
 
 # Search Program
+
+**In plain terms:** The project manager. It decides what to check first, what matters most for the business, how often to re-check, and writes the monthly report. Start here.
 
 Runs search and AI-answer visibility work for one client as a program, not a pile of audits. Owns intake, the engagement folder, the order work happens in, how findings are prioritized, the cadence, the report, and how this skill set stays current. Read-only toward the client's site: it recommends; it never edits robots.txt, redirects, canonicals, or a CMS without the user approving that specific change in chat.
 

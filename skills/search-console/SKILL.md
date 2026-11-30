@@ -5,13 +5,15 @@ license: MIT
 compatibility: Python 3 (standard library); a Google Search Console OAuth token in GSC_ACCESS_TOKEN; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: seo, google-search-console, bing-webmaster-tools, url-inspection, indexnow, measurement
   related_skills: search-program, content-opportunities, technical-audit
   provenance: nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of pairing Search Analytics pulls with URL Inspection on top pages)
 ---
 
 # Search Console
+
+**In plain terms:** Pulls your own numbers from Google Search Console and Bing Webmaster Tools, the free dashboards that show what people searched to find you and which of your pages are listed, and reads them without the common mistakes.
 
 Pulls first-party search data from Google Search Console and Bing Webmaster Tools and reads it without the usual mistakes. Every pull states the property, date range, filters, data state, and comparison period. Read-only: never submits removals, sitemaps, or indexing requests without the user approving that action in chat.
 

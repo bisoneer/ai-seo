@@ -5,13 +5,15 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; web access and a real browser for JavaScript pages.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: aeo, entity, brand, pricing, consistency, knowledge-panel
   related_skills: search-program, ai-answer-audit, structured-data, page-review
   provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea that consistent brand facts across the web shape AI answers); wespreadjam/openaeo:skills/openaeo/SKILL.md (listing same-name companies so their mentions are not counted)
 ---
 
 # Brand Facts
+
+**In plain terms:** Keeps one checked list of facts about the company (prices, plans, features, what it does) and finds places that say something different: your own site, review sites like G2 and Capterra, directories, and AI answers.
 
 Keeps one verified source of truth for what the company is and sells, then finds stale or conflicting copies on the client's pages, third-party profiles, and captured AI answers. AI answers are built from retrieved web pages, so an old price on a directory listing can become the answer.
 
