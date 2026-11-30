@@ -5,10 +5,10 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; a real browser or AI vendor API keys to sample answers.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: aeo, ai-visibility, chatgpt, perplexity, claude, gemini, grok, ai-overviews, citations
   related_skills: search-program, brand-facts, ai-crawler-access, query-research, dataforseo, profound
-  provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder); nowork-studio/notfair-plugin:skills/geo-optimizer/SKILL.md (idea of tracking a fixed prompt set across AI engines)
+  provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder); nowork-studio/notfair-plugin:skills/geo-optimizer/SKILL.md (idea of tracking a fixed prompt set across AI engines); wespreadjam/openaeo:skills/openaeo/SKILL.md (sampling from a clean folder, app vs API spot checks, buyer-word prompts, open ground, untracked competitors, same-name confusion, paste pack)
 ---
 
 # AI Answer Audit
@@ -24,10 +24,15 @@ Don't use for: crawler access (`ai-crawler-access`), fixing facts (`brand-facts`
 ## Inputs
 - `aeo/brand-facts.json` (verified) from `brand-facts`.
 - `aeo/prompts.json`: copy `templates/prompts.template.json`; fill from `query-research`. 8 to 30 prompts across category, problem, comparison, alternative, pricing, brand, integration, trust. Version it (`"version": "YYYY-MM"`); never edit a version after sampling starts.
-- `aeo/answers.jsonl`: one line per captured answer, shape in `templates/answers.template.jsonl`. Optional `"recommended": true|false` is a human judgment.
+  - `category` prompts use the words of buyers who already know the category ("best email API for startups"). `problem` prompts describe the pain in the buyer's own words with no product or category words ("my password reset emails land in spam"). Write both for the same need: a brand that shows up for one and not the other has a vocabulary gap, often the main finding.
+  - Discovery prompts never name the brand. A prompt tagged `brand`, or any prompt whose text names the brand, is scored as branded and kept out of the headline; the scorer warns when a discovery prompt names it.
+- `aeo/answers.jsonl`: one line per captured answer, shape in `templates/answers.template.jsonl`. Optional human judgments: `"recommended": true|false`, or better, `"recommended_brands": [...]`, every brand the answer presents as a good choice in its order (`[]` when it recommends no vendor). `recommended_brands` also sets `recommended`.
+- `not_us` in `brand-facts.json`: other companies sharing the brand's name, with words only they use. Brand mentions in a sentence holding one of those markers are not counted.
 
 ## Methods (record one per answer)
 - `browser`: the consumer app, logged out or a clean profile, in a real browser. Closest to what buyers see. Captures text and cited links.
+- Every run starts clean: a new chat, logged out or a clean profile, memory and custom instructions off. When an agent samples a model it runs as a fresh process from an empty temporary folder with no project instructions, memory, or brand files loaded (in Claude Code: `claude -p` from a `mktemp -d` folder). A subagent of the working session inherits its instructions and memory and can name the brand; record those runs as `method: agent-subagent` and report them apart as possibly contaminated.
+- Paste pack, for no API budget (records method `browser`). `paste_pack.py pack` prints every prompt ready to paste into each app; save each answer with its sources as `aeo/pasted/<engine>/<prompt_id>.md` (`<prompt_id>__2.md` for run 2), then `paste_pack.py collect` writes the `answers.jsonl` lines.
 - `api`: vendor APIs with web search enabled: OpenAI's web search tool [S:oai-web-search-tool], Anthropic's web search tool [S:anthropic-web-search-tool], xAI's web search tool for Grok, which returns citations [S:xai-web-search] [S:xai-citations]. API answers differ from the consumer apps; never mix methods in one rate.
 - `api` through DataForSEO: `dataforseo` samples ChatGPT, Claude, Gemini, and Perplexity at volume and converts the answers to this file's format with engine `<engine>-api`. Vendor panels such as `profound` or Ahrefs Brand Radar are separate measurements; report them beside these rates, never inside them.
 - Google AI Overviews and AI Mode: capture in a browser. Their traffic is inside GSC "Web" totals [S:g-ai-features], and their impressions by page are in the Generative AI performance report [S:g-gsc-genai-report]. That report has no queries, so the prompts and the answer text still come from the SERP. Google picks links from ranked results plus related "fan-out" searches, then links pages that corroborate the answer [S:g-gen-ai-attribution].
@@ -36,24 +41,37 @@ Don't use for: crawler access (`ai-crawler-access`), fixing facts (`brand-facts`
 ## How to Run
 Set `S` to this skill's `scripts` folder and run these from the engagement folder in a shell.
 
-`python3 $S/score_answers.py --answers aeo/answers.jsonl --facts aeo/brand-facts.json --prompts aeo/prompts.json --export-texts aeo/facts/captured/answers`
+| Command | Does |
+|---|---|
+| `python3 $S/score_answers.py --answers aeo/answers.jsonl --facts aeo/brand-facts.json --prompts aeo/prompts.json --export-texts aeo/facts/captured/answers` | Scores every answer |
+| `python3 $S/score_answers.py ... --compare chatgpt chatgpt-api` | Adds `compare`: per prompt, the brands each engine label named and whether they differ |
+| `python3 $S/paste_pack.py pack --prompts aeo/prompts.json --engines chatgpt gemini perplexity copilot > aeo/paste-pack.md` | Prompts ready to paste, discovery first |
+| `python3 $S/paste_pack.py collect --dir aeo/pasted --captured-on YYYY-MM-DD >> aeo/answers.jsonl` | Saved answers to `answers.jsonl` lines; every URL in a file becomes a cited URL |
 
-Output per prompt and engine: `mention_rate`, `own_citation_rate`, `recommendation_rate` (`not judged` when no human judgment was recorded), competitors named, cited domains; plus totals per engine.
+Score output:
+- `headline`: discovery prompts only (branded prompts excluded): `mention_rate`, `own_citation_rate`, `recommendation_rate`.
+- `by_intent`: the same rates per intent, so category vs problem shows the vocabulary gap.
+- `recommendations` (from `recommended_brands`, discovery prompts only): `open_ground` (answers that recommend no vendor), `share_of_voice` (each brand's share of all recommendations), `first_place`, and `untracked_competitors` (brands recommended in 2 or more answers that aren't in `competitors`).
+- `cells`: per prompt and engine, with `branded`, `open_ground`, competitors, `brands_named`, and cited domains. `by_engine` totals. `warnings` for discovery prompts that name the brand.
 
 ## Procedure
 1. **Prompts.** Done when `aeo/prompts.json` has ids, intents, and a version.
-2. **Sample.** For each prompt, each engine, 3 runs, fresh session each run. Save verbatim text and every cited URL. Done when `answers.jsonl` has `prompts x engines x 3` lines, each with `method` and `captured_on`.
-3. **Judge.** For each answer, set `recommended` true only when the answer names the brand as a suggested choice, not just mentions it.
-4. **Score.** Run `score_answers.py`. Done when the JSON exists and every rate is `k/n`.
-5. **Wrong facts.** Run `brand-facts` `facts_drift.py --text-dir aeo/facts/captured/answers`. Each STALE answer points at a stale source; find it among the cited URLs.
-6. **Ladder.** Report each prompt cluster on the ladder: retrieved (from `ai-crawler-access` logs), cited, mentioned, recommended. The lowest broken rung is the work: not retrieved = access or indexing; retrieved but not cited = page content and citability (`page-review`); cited but not recommended = third-party mentions, reviews, and comparisons (`search-program` earned mentions).
-7. **Compare** only with the same prompt version, engines, method, and run count.
+2. **Sample.** For each prompt, each engine, 3 runs, clean session each run (see Methods). Save verbatim text and every cited URL. Done when `answers.jsonl` has `prompts x engines x 3` lines, each with `method` and `captured_on`.
+3. **App vs API check.** When the bulk of sampling runs through an API, also run 5 discovery prompts in the consumer app and label the engines apart (`chatgpt` and `chatgpt-api`). Run `--compare`. Done when the report states how many of the 5 differ; if most differ, the API rates describe the API, not what buyers see.
+4. **Judge.** For each answer, fill `recommended_brands` with every brand presented as a good choice, in order, or `[]`. A brand only mentioned, or mentioned to be dismissed, is not recommended. Done when every discovery answer has the field.
+5. **Score.** Run `score_answers.py`. Done when the JSON exists, every rate is `k/n`, and `warnings` is empty or each warning is resolved (rewrite the prompt in the next version, or retag it `brand`).
+6. **Read it.** Open ground prompts, where the answer recommends no vendor, have no incumbent to displace. Target them first with a page or third-party mention that answers the prompt directly, then re-sample to see whether anything moved. Add each `untracked_competitors` brand to `competitors` in `brand-facts.json` for the next version. A gap between `category` and `problem` rates goes to `query-research` and `page-review`: the site needs pages in the buyer's own words.
+7. **Wrong facts.** Run `brand-facts` `facts_drift.py --text-dir aeo/facts/captured/answers`. Each STALE answer points at a stale source; find it among the cited URLs.
+8. **Ladder.** Report each prompt cluster on the ladder: retrieved (from `ai-crawler-access` logs), cited, mentioned, recommended. The lowest broken rung is the work: not retrieved = access or indexing; retrieved but not cited = page content and citability (`page-review`); cited but not recommended = third-party mentions, reviews, and comparisons (`search-program` earned mentions).
+9. **Compare** only with the same prompt version, engines, method, and run count.
 
 ## Pitfalls
 - 3 runs is a small sample. Report `k/n`, never percentages alone, and don't call a change from 1/3 to 2/3 a trend.
 - Personalization, location, and logged-in history change answers. Record how each run was made.
 - Prompt-tracking tool scores are vendor estimates with unknown prompts. Treat them as direction only.
 - Never fabricate an answer or fill a missing run. A blocked engine is reported as blocked.
+- Share of voice counts recommendations in the sampled answers only. It is not market share and shifts with the prompt set.
+- `paste_pack.py collect` takes every URL in a saved file as a citation. Paste the answer and its own sources only, nothing else.
 
 ## Verification
 - `cd $S && pytest -q` passes.

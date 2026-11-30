@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Score captured AI answers: brand mention rate, own-domain citation rate, competitors, cited URLs.
+"""Score captured AI answers: brand mention rate, own-domain citation rate, recommendations, competitors.
 
 Usage:
   python3 score_answers.py --answers answers.jsonl --facts brand-facts.json [--prompts prompts.json]
-      [--export-texts DIR]
+      [--export-texts DIR] [--compare ENGINE_A ENGINE_B]
 answers.jsonl lines: {"prompt_id","engine","method","run","captured_on","text","cited_urls":[...]}
-Rates are k/n sampled observations, not ranks.
+  optional human judgments: "recommended": true|false, or "recommended_brands": ["Globex", "Acme"]
+  (every brand the answer presents as a good choice, in its order; [] when it recommends none).
+
+Prompts tagged "brand", or whose text names the brand, are branded: reported per prompt and per intent,
+but kept out of "headline" and "recommendations". A brand mention in a sentence holding one of the
+brand-facts "not_us" markers is not counted. Rates are k/n sampled observations, not ranks.
 """
 import argparse
 import collections
@@ -13,6 +18,9 @@ import json
 import pathlib
 import re
 import urllib.parse
+
+DISCOVERY = {"category", "problem", "comparison", "alternative", "integration"}
+TOTAL_KEYS = ("runs", "mentioned", "own_cited", "recommended", "judged")
 
 
 def domain(url):
@@ -24,50 +32,136 @@ def is_own(dom, own):
     return any(dom == o or dom.endswith("." + o) for o in own)
 
 
-def mentions(text, names):
-    low = text.lower()
-    return [n for n in names if re.search(r"(?<!\w)" + re.escape(n.lower()) + r"(?!\w)", low)]
+def _has(low, name):
+    return re.search(r"(?<!\w)" + re.escape(name.lower()) + r"(?!\w)", low) is not None
+
+
+def mentions(text, names, not_us=None):
+    """Names found in text. A sentence holding a not_us marker does not count."""
+    markers = [m for other in (not_us or []) for m in other.get("markers", [])]
+    sentences = [x.lower() for x in re.split(r"(?<=[.!?])\s+|\n+", text) if x.strip()]
+    keep = [x for x in sentences if not any(_has(x, m) for m in markers)]
+    return [n for n in names if any(_has(x, n) for x in keep)]
+
+
+def _rate(k, n):
+    return f"{k}/{n}"
+
+
+def _summary(t):
+    runs = t.get("runs", 0)
+    return {"runs": runs, "mention_rate": _rate(t.get("mentioned", 0), runs),
+            "own_citation_rate": _rate(t.get("own_cited", 0), runs),
+            "recommendation_rate": _rate(t["recommended"], t["judged"]) if t.get("judged") else "not judged"}
+
+
+def _add(total, c):
+    for k in TOTAL_KEYS:
+        total[k] = total.get(k, 0) + c[k]
 
 
 def score(answers, facts, prompts=None):
     prompts = prompts or {}
-    aliases = facts.get("aliases") or [facts["brand"]]
+    brand = facts["brand"]
+    aliases = facts.get("aliases") or [brand]
     own = {d.lower().removeprefix("www.") for d in facts.get("own_domains", [])}
     comps = facts.get("competitors", [])
+    not_us = facts.get("not_us", [])
+    canon = {c.lower(): c for c in comps}
+    canon.update({x.lower(): brand for x in aliases + [brand]})
+
+    def is_branded(pid):
+        meta = prompts.get(pid, {})
+        return meta.get("intent") == "brand" or bool(mentions(meta.get("prompt", ""), aliases))
+
     cells, cited = {}, collections.Counter()
+    sov, first, untracked = collections.Counter(), collections.Counter(), collections.Counter()
+    judged_lists = open_ground = 0
     for a in answers:
-        key = (a["prompt_id"], a["engine"])
-        c = cells.setdefault(key, {"runs": 0, "mentioned": 0, "own_cited": 0, "recommended": 0, "judged": 0,
-                                   "competitors": collections.Counter(), "domains": collections.Counter()})
+        pid = a["prompt_id"]
+        c = cells.setdefault((pid, a["engine"]), {k: 0 for k in TOTAL_KEYS + ("listed", "open")} | {
+            "competitors": collections.Counter(), "domains": collections.Counter(), "named": set()})
         text, urls = a.get("text", ""), a.get("cited_urls", [])
         doms = {domain(u) for u in urls}
+        own_hit = bool(mentions(text, aliases, not_us))
+        rivals = mentions(text, comps)
         c["runs"] += 1
-        c["mentioned"] += bool(mentions(text, aliases))
+        c["mentioned"] += own_hit
         c["own_cited"] += any(is_own(d, own) for d in doms)
-        c["competitors"].update(mentions(text, comps))
-        if isinstance(a.get("recommended"), bool):  # human judgement, optional
+        c["competitors"].update(rivals)
+        c["named"].update(rivals + ([brand] if own_hit else []))
+        recs = a.get("recommended_brands")
+        names = None
+        if isinstance(recs, list):
+            names = list(dict.fromkeys(canon.get(str(b).strip().lower(), str(b).strip()) for b in recs))
+        verdict = a.get("recommended")
+        if not isinstance(verdict, bool) and names is not None:
+            verdict = brand in names
+        if isinstance(verdict, bool):  # human judgment, optional
             c["judged"] += 1
-            c["recommended"] += a["recommended"]
+            c["recommended"] += verdict
+        if names is not None:
+            c["listed"] += 1
+            c["open"] += not names
+            if not is_branded(pid):
+                judged_lists += 1
+                open_ground += not names
+                sov.update(names)
+                if names:
+                    first[names[0]] += 1
+                untracked.update(n for n in names if n.lower() not in canon)
         c["domains"].update(doms)
         cited.update(urls)
-    rows, engines = [], {}
+
+    rows, engines, intents, headline, warnings = [], {}, {}, {}, []
     for (pid, eng), c in cells.items():
         meta = prompts.get(pid, {})
+        intent = meta.get("intent") or "untagged"
+        branded = is_branded(pid)
+        msg = f"{pid}: {intent} prompt names the brand; it is scored as branded"
+        if branded and intent in DISCOVERY and msg not in warnings:
+            warnings.append(msg)
         rows.append({"prompt_id": pid, "prompt": meta.get("prompt", ""), "intent": meta.get("intent", ""),
-                     "engine": eng, "runs": c["runs"], "mention_rate": f'{c["mentioned"]}/{c["runs"]}',
-                     "own_citation_rate": f'{c["own_cited"]}/{c["runs"]}',
-                     "recommendation_rate": (f'{c["recommended"]}/{c["judged"]}' if c["judged"]
-                                             else "not judged"),
+                     "branded": branded, "engine": eng, **_summary(c),
+                     "open_ground": _rate(c["open"], c["listed"]) if c["listed"] else "not judged",
                      "competitors": dict(c["competitors"].most_common()),
+                     "brands_named": sorted(c["named"]),
                      "top_domains": c["domains"].most_common(5)})
-        e = engines.setdefault(eng, [0, 0, 0])
-        e[0] += c["runs"]
-        e[1] += c["mentioned"]
-        e[2] += c["own_cited"]
-    by_engine = {eng: {"runs": n, "mention_rate": f"{m}/{n}", "own_citation_rate": f"{o}/{n}"}
-                 for eng, (n, m, o) in engines.items()}
+        _add(engines.setdefault(eng, {}), c)
+        _add(intents.setdefault(intent, {}), c)
+        if not branded:
+            _add(headline, c)
+
+    total = sum(sov.values())
+    recommendations: dict = {"answers_judged": judged_lists}
+    if judged_lists:
+        recommendations.update({
+            "open_ground": _rate(open_ground, judged_lists),
+            "share_of_voice": {b: _rate(n, total) for b, n in sov.most_common()},
+            "first_place": dict(first.most_common()),
+            "untracked_competitors": {b: n for b, n in untracked.most_common() if n >= 2}})
+    by_engine = {eng: {k: v for k, v in _summary(t).items() if k != "recommendation_rate"}
+                 for eng, t in engines.items()}
     top = [{"url": u, "count": n, "own": is_own(domain(u), own)} for u, n in cited.most_common(50)]
-    return {"cells": rows, "by_engine": by_engine, "top_cited_urls": top}
+    return {"headline": {"scope": "discovery prompts only", **_summary(headline)},
+            "by_intent": {i: _summary(t) for i, t in intents.items()},
+            "recommendations": recommendations, "warnings": warnings,
+            "cells": rows, "by_engine": by_engine, "top_cited_urls": top}
+
+
+def compare(cells, engine_a, engine_b):
+    """App vs API spot check: per prompt sampled on both engines, mention rate and tracked brands named."""
+    by = collections.defaultdict(dict)
+    for row in cells:
+        if row["engine"] in (engine_a, engine_b):
+            by[row["prompt_id"]][row["engine"]] = row
+    out = []
+    for pid, pair in by.items():
+        if len(pair) == 2:
+            sides = {e: {"mention_rate": pair[e]["mention_rate"], "brands": pair[e]["brands_named"]}
+                     for e in (engine_a, engine_b)}
+            out.append({"prompt_id": pid, **sides, "differs": sides[engine_a]["brands"] != sides[engine_b]["brands"]})
+    return out
 
 
 def export_texts(answers, directory):
@@ -84,19 +178,21 @@ def main():
     ap.add_argument("--facts", required=True)
     ap.add_argument("--prompts")
     ap.add_argument("--export-texts")
+    ap.add_argument("--compare", nargs=2, metavar=("ENGINE_A", "ENGINE_B"),
+                    help="app vs API spot check on the same prompts, e.g. chatgpt chatgpt-api")
     a = ap.parse_args()
     answers = [json.loads(l) for l in open(a.answers, encoding="utf-8") if l.strip()]
     facts = json.loads(pathlib.Path(a.facts).read_text(encoding="utf-8"))
-    prompts = {}
+    prompts, result_version = {}, ""
     if a.prompts:
         data = json.loads(pathlib.Path(a.prompts).read_text(encoding="utf-8"))
         prompts = {p["id"]: p for p in data.get("prompts", [])}
         result_version = data.get("version", "")
-    else:
-        result_version = ""
     if a.export_texts:
         export_texts(answers, a.export_texts)
     result = score(answers, facts, prompts)
+    if a.compare:
+        result["compare"] = compare(result["cells"], *a.compare)
     result["prompt_version"] = result_version
     result["answers"] = len(answers)
     print(json.dumps(result, indent=2))

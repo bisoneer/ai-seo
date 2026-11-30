@@ -114,3 +114,28 @@ def test_no_cloudflare_or_signals():
     assert r.cloudflare(ROBOTS) == {"managed_block": False, "policy_text": False, "blocked_in_block": []}
     assert r.content_signals(r.parse_robots(ROBOTS)) == []
     assert all(row["cloudflare_block"] is False for row in r.evaluate(ROBOTS, ["/"]))
+
+
+def _run(*args):
+    import json
+    import subprocess
+    out = subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "robots_ai.py"), *args],
+                         capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+def test_one_host_keeps_flat_output(tmp_path):
+    f = tmp_path / "robots.txt"
+    f.write_text(ROBOTS, encoding="utf-8")
+    out = _run("--robots-file", str(f))
+    assert "results" in out and "hosts" not in out
+
+
+def test_several_hosts_report_each(tmp_path):
+    a, b = tmp_path / "www.txt", tmp_path / "docs.txt"
+    a.write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    b.write_text("User-agent: GPTBot\nDisallow: /\n", encoding="utf-8")
+    out = _run("--robots-file", str(a), "--robots-file", str(b))
+    assert [h["robots_url"] for h in out["hosts"]] == [str(a), str(b)]
+    gpt = [next(r for r in h["results"] if r["agent"] == "GPTBot")["allowed"]["/"] for h in out["hosts"]]
+    assert gpt == [True, False]

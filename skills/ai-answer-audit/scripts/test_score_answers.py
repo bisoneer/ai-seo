@@ -42,3 +42,70 @@ def test_recommendation_rate_counts_only_judged_runs():
     cells = {c["engine"]: c for c in s.score(ans, FACTS)["cells"]}
     assert cells["perplexity"]["recommendation_rate"] == "1/2"
     assert cells["chatgpt"]["recommendation_rate"] == "not judged"
+
+
+PROMPTS = {"cat-1": {"id": "cat-1", "intent": "category", "prompt": "Best tools for X?"},
+           "prob-1": {"id": "prob-1", "intent": "problem", "prompt": "My emails land in spam, what do I do?"},
+           "price-1": {"id": "price-1", "intent": "pricing", "prompt": "How much does Acme cost?"},
+           "brand-1": {"id": "brand-1", "intent": "brand", "prompt": "What is it?"},
+           "alt-1": {"id": "alt-1", "intent": "alternative", "prompt": "Alternatives to Acme?"}}
+JUDGED = [
+    {"prompt_id": "cat-1", "engine": "chatgpt", "run": 1, "text": "Globex, then Acme.", "cited_urls": [],
+     "recommended_brands": ["Globex", "acme"]},
+    {"prompt_id": "cat-1", "engine": "chatgpt", "run": 2, "text": "Try Hooli or Globex.", "cited_urls": [],
+     "recommended_brands": ["Hooli", "Globex"]},
+    {"prompt_id": "prob-1", "engine": "chatgpt", "run": 1, "text": "Check your SPF records.", "cited_urls": [],
+     "recommended_brands": []},
+    {"prompt_id": "prob-1", "engine": "chatgpt", "run": 2, "text": "Hooli fixes this.", "cited_urls": [],
+     "recommended_brands": ["Hooli"]},
+    {"prompt_id": "price-1", "engine": "chatgpt", "run": 1, "text": "Acme costs $49.", "cited_urls": [],
+     "recommended_brands": ["Acme"]},
+    {"prompt_id": "brand-1", "engine": "chatgpt", "run": 1, "text": "Acme is an email API.", "cited_urls": []},
+]
+
+
+def test_branded_prompts_stay_out_of_headline():
+    r = s.score(JUDGED, FACTS, PROMPTS)
+    branded = {c["prompt_id"]: c["branded"] for c in r["cells"]}
+    assert branded == {"cat-1": False, "prob-1": False, "price-1": True, "brand-1": True}
+    assert r["headline"] == {"scope": "discovery prompts only", "runs": 4, "mention_rate": "1/4",
+                             "own_citation_rate": "0/4", "recommendation_rate": "1/4"}
+
+
+def test_by_intent_shows_category_vs_problem_gap():
+    by = s.score(JUDGED, FACTS, PROMPTS)["by_intent"]
+    assert by["category"]["mention_rate"] == "1/2" and by["problem"]["mention_rate"] == "0/2"
+    assert by["brand"]["runs"] == 1
+
+
+def test_discovery_prompt_naming_brand_is_warned():
+    warn = s.score([dict(JUDGED[0], prompt_id="alt-1")], FACTS, PROMPTS)["warnings"]
+    assert warn == ["alt-1: alternative prompt names the brand; it is scored as branded"]
+
+
+def test_recommended_brands_set_recommendation_open_ground_and_untracked():
+    r = s.score(JUDGED, FACTS, PROMPTS)
+    cells = {c["prompt_id"]: c for c in r["cells"]}
+    assert cells["cat-1"]["recommendation_rate"] == "1/2"
+    assert cells["prob-1"]["open_ground"] == "1/2" and cells["cat-1"]["open_ground"] == "0/2"
+    rec = r["recommendations"]
+    assert rec["answers_judged"] == 4 and rec["open_ground"] == "1/4"
+    assert rec["share_of_voice"] == {"Globex": "2/5", "Hooli": "2/5", "Acme": "1/5"}
+    assert rec["first_place"] == {"Globex": 1, "Hooli": 2}
+    assert rec["untracked_competitors"] == {"Hooli": 2}
+
+
+def test_not_us_markers_drop_same_name_mentions():
+    facts = dict(FACTS, not_us=[{"name": "Acme Corporation (anvils)", "markers": ["anvil", "road runner"]}])
+    ans = [{"prompt_id": "p1", "engine": "x", "run": 1, "text": "Acme sells the anvil. Globex is best.",
+            "cited_urls": []},
+           {"prompt_id": "p1", "engine": "x", "run": 2, "text": "Acme sells anvils too.\nAcme.io sends email.",
+            "cited_urls": []}]
+    assert s.score(ans, facts)["cells"][0]["mention_rate"] == "1/2"
+
+
+def test_compare_engines():
+    ans = [dict(ANS[0], engine="chatgpt"), dict(ANS[0], engine="chatgpt-api", text="Globex only.")]
+    rows = s.compare(s.score(ans, FACTS)["cells"], "chatgpt", "chatgpt-api")
+    assert rows == [{"prompt_id": "p1", "chatgpt": {"mention_rate": "1/1", "brands": ["Acme", "Globex", "Initech"]},
+                     "chatgpt-api": {"mention_rate": "0/1", "brands": ["Globex"]}, "differs": True}]

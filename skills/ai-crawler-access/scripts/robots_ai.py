@@ -142,29 +142,40 @@ def fetch_robots(site, timeout=20):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--site")
-    ap.add_argument("--robots-file")
+    ap.add_argument("--site", action="append", default=[],
+                    help="repeat for each host (www, blog, docs): robots.txt applies per host")
+    ap.add_argument("--robots-file", action="append", default=[])
     ap.add_argument("--paths", nargs="*", default=["/"])
     a = ap.parse_args()
-    note = ""
-    if a.robots_file:
-        url, status, text = a.robots_file, 200, open(a.robots_file, encoding="utf-8", errors="replace").read()
-    elif a.site:
+    if not a.site and not a.robots_file:
+        ap.error("give --site or --robots-file")
+    reports, failed = [], False
+    for path in a.robots_file:
+        text = open(path, encoding="utf-8", errors="replace").read()
+        reports.append(report(path, 200, "", text, a.paths))
+    for site in a.site:
         try:
-            url, status, text = fetch_robots(a.site)
+            url, status, text = fetch_robots(site)
         except Exception as e:  # network failure is a finding, not a crash
-            print(json.dumps({"error": f"{type(e).__name__}: {e}"}))
-            sys.exit(2)
+            reports.append({"site": site, "error": f"{type(e).__name__}: {e}"})
+            failed = True
+            continue
+        note = ""
         if 400 <= status < 500:
             note, text = "robots.txt unavailable (4xx): crawlers treat the site as allow-all", ""
         elif status >= 500:
             note, text = "robots.txt server error (5xx): RFC 9309 crawlers treat the site as fully disallowed", \
                 "User-agent: *\nDisallow: /\n"
-    else:
-        ap.error("give --site or --robots-file")
-    print(json.dumps({"robots_url": url, "status": status, "note": note,
-                      "cloudflare": cloudflare(text), "content_signals": content_signals(parse_robots(text)),
-                      "results": evaluate(text, a.paths)}, indent=2))
+        reports.append(report(url, status, note, text, a.paths))
+    print(json.dumps(reports[0] if len(reports) == 1 else {"hosts": reports}, indent=2))
+    if failed:
+        sys.exit(2)
+
+
+def report(url, status, note, text, paths):
+    return {"robots_url": url, "status": status, "note": note,
+            "cloudflare": cloudflare(text), "content_signals": content_signals(parse_robots(text)),
+            "results": evaluate(text, paths)}
 
 
 if __name__ == "__main__":

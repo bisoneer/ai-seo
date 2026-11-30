@@ -1,1 +1,1 @@
-{"prompt_id": "cat-1", "engine": "perplexity", "method": "browser", "run": 1, "captured_on": "YYYY-MM-DD", "text": "verbatim answer text", "cited_urls": ["https://example.com/page"]}
+{"prompt_id": "cat-1", "engine": "perplexity", "method": "browser", "run": 1, "captured_on": "YYYY-MM-DD", "text": "verbatim answer text", "cited_urls": ["https://example.com/page"], "recommended_brands": ["Globex", "Acme"]}

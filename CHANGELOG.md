@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.6 - 2026-11-30
+- `ai-crawler-access`: `Google-Extended` corrected. Per Google it controls training and grounding outside Search (Gemini apps, Gemini API on Vertex AI), not training alone, so blocking it also drops a site from Gemini app grounding. It still has no effect on Search, AI Overviews, or AI Mode. The bot registry note matches.
+- `ai-crawler-access` `robots_ai.py` takes `--site` and `--robots-file` more than once and reports each host, because robots.txt applies per host, protocol, and port. One host keeps the old output. Two new tests.
+- `ai-answer-audit` `score_answers.py`: branded prompts (tagged `brand` or naming the brand) are kept out of a new `headline`; `by_intent` shows the category vs problem gap; warnings for discovery prompts that name the brand. Optional `recommended_brands` per answer gives `open_ground`, `share_of_voice`, `first_place`, and `untracked_competitors`. Brand mentions next to a `not_us` marker are not counted. `--compare` puts app and API answers side by side. Old answers files score as before. Six new tests.
+- `ai-answer-audit` new `paste_pack.py`: prints a paste pack of prompts for the consumer apps and turns saved answers into `answers.jsonl` lines. Two new tests.
+- `ai-answer-audit` procedure: clean sampling (a fresh process from an empty folder; subagent runs labeled as possibly contaminated), a 5-prompt app vs API check, buyer-word `problem` prompts, and how to act on open ground and untracked competitors.
+- Idea credit: wespreadjam/openaeo (NOTICE.md).
+
 ## 0.2.5 - 2026-11-29
 - README: new "How these skills are built" section (citations and the source registry, change checks, folklore and spam policy handling, skill structure, script and CI rules, idea credits).
 - `page-review`: the folklore pitfall now cites Google's statement that there is no ideal page length or need to chunk content.

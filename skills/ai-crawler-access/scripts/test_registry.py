@@ -40,6 +40,7 @@ def test_ranges_are_https():
 def test_google_extended_is_not_a_search_blocker():
     ge = next(b for b in reg.bots() if b["token"] == "Google-Extended")
     assert ge["kind"] == "token" and "no effect on Google Search" in ge["note"]
+    assert "grounding outside Search" in ge["note"]
 
 
 def test_scripts_read_the_registry():

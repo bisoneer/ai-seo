@@ -5,10 +5,10 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; web access and a real browser for JavaScript pages.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.0
+  version: 0.2.1
   tags: aeo, entity, brand, pricing, consistency, knowledge-panel
   related_skills: search-program, ai-answer-audit, structured-data, page-review
-  provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea that consistent brand facts across the web shape AI answers)
+  provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea that consistent brand facts across the web shape AI answers); wespreadjam/openaeo:skills/openaeo/SKILL.md (listing same-name companies so their mentions are not counted)
 ---
 
 # Brand Facts
@@ -37,7 +37,7 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 Findings: `STALE` (an old value is present), `MISSING_ON_SOURCE` (the fact's own source page lacks every current value), `CONFUSION` (the brand is named next to another entity's markers). Exit 1 when anything is found; that is a result, not a crash.
 
 ## Procedure
-1. **Build the facts file.** Fill `canonical` (legal name, one-liner, category, founded, HQ, website), `facts` (prices, plan limits, integrations, certifications, each with `current`, `stale`, `source_url`, `verified_by`, `verified_on`), `competitors`, `not_us`. Done when no value reads `NEEDS CLIENT INPUT`.
+1. **Build the facts file.** Fill `canonical` (legal name, one-liner, category, founded, HQ, website), `facts` (prices, plan limits, integrations, certifications, each with `current`, `stale`, `source_url`, `verified_by`, `verified_on`), `competitors`, `not_us` (other companies with the same or a similar name, each with `markers`: words only they use; `ai-answer-audit` also drops brand mentions next to these markers). Done when no value reads `NEEDS CLIENT INPUT`.
 2. **Own pages first.** Run the `--from-facts-file` scan. Every STALE or MISSING_ON_SOURCE on the client's own site is fixed before anything off-site.
 3. **Off-site.** Capture profiles, run `--text-dir`. Done when each finding names the profile, the stale value, and who can edit it (client login, support request, nobody).
 4. **Entity clarity.** The home and about pages state the one-liner in plain text; `Organization` markup with `sameAs` links to the real profiles (`structured-data`); Google Business Profile matches for local businesses [S:g-business-details]. For `CONFUSION`, add disambiguating text (category, location, founding year) on the about page.

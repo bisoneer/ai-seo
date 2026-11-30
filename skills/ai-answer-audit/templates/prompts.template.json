@@ -3,7 +3,7 @@
   "brand": "Acme",
   "prompts": [
     {"id": "cat-1", "intent": "category", "prompt": "What are the best [category] tools for [audience]?"},
-    {"id": "prob-1", "intent": "problem", "prompt": "How do I [job the product does] without [common pain]?"},
+    {"id": "prob-1", "intent": "problem", "prompt": "[The pain in the buyer's own words, with no product or category words]"},
     {"id": "cmp-1", "intent": "comparison", "prompt": "[Competitor A] vs [Competitor B] for [use case]"},
     {"id": "alt-1", "intent": "alternative", "prompt": "What are good alternatives to [Competitor A]?"},
     {"id": "price-1", "intent": "pricing", "prompt": "How much does Acme cost?"},
