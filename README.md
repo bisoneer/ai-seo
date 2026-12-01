@@ -15,7 +15,7 @@ Words you will see:
 ## What's in this repo
 
 - [`skills/`](skills/): my skills. Each one is written from Google's, Bing's, and the AI companies' own documentation, and I test them before I call them ready. The table below says what each one does.
-- [`reference/`](reference/README.md): other people's SEO skills, SEO tools an assistant can drive, the standards and formats these skills follow, and the research I read, with the core ideas I like from each.
+- [`reference/`](reference/README.md): other people's SEO skills, SEO tools an assistant can drive, the standards and formats these skills follow, and the research I read, with the core ideas I like from each. [`reference/corrections.md`](reference/corrections.md) lists common SEO and AI search misconceptions I ran into, with what the documentation actually says.
 - Tool add-ons: one repo per SEO tool, named `<tool>-agent-skills`, listed [below](#tool-add-ons).
 
 ## What each skill does

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.3 - 2026-12-01
+- New `reference/corrections.md`: common SEO and AI search misconceptions I ran into while researching other projects (word count floors, passage lengths, GEO lift numbers, title length rules, structured data and llms.txt for AI, training versus search bots, Google-Extended, JavaScript, crawl budget, and routine disavow), each with what the official documentation says, a citation, and what my skills do instead. Footnotes point to the exact lines in each project at the version I read.
+
 ## 0.3.2 - 2026-12-01
 - Every skill now has a "Where the ideas came from" section that credits, in plain words, the people whose projects gave me an idea, and says I wrote the skill from scratch from the official documentation. The validator checks that each project in `metadata.provenance` is linked there.
 - The reference page lists "Core ideas I like" for each project instead of what was taken, drops the "Where it shows up" column, and has an "On my list to look at" table.

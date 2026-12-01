@@ -2,7 +2,7 @@
 
 ## What this is, in plain English
 
-These are the other SEO skill sets, tools, standards, and papers I read while building ai-seo, and the core ideas I like from each. If you want to know where an idea came from, start here.
+These are the other SEO skill sets, tools, standards, and papers I read while building ai-seo, and the core ideas I like from each. If you want to know where an idea came from, start here. For advice I ran into that the official documentation contradicts, see [Corrections](corrections.md).
 
 Nothing in this folder is a skill, and nothing here is copied. Each entry is my own short description with a link to the original. Every project that gave me an idea for a skill is MIT licensed and credited in [NOTICE.md](../NOTICE.md) with the exact version I read.
 
