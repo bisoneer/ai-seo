@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 - 2026-12-01
+- Repo, plugin, and marketplace renamed from `aeo-seo` to `ai-seo`. GitHub redirects the old URL. If you installed the plugin, reinstall it: `/plugin marketplace add jbrck/ai-seo` then `/plugin install ai-seo@ai-seo` in Claude Code, or `hermes plugins install jbrck/ai-seo`. Skill names are unchanged.
+
 ## 0.2.17 - 2026-12-01
 Google's 2026-12-01 Search Console and AI search announcements (checked against Google's blog and help pages, prompted by a Marie Haynes post).
 - `search-console` 0.2.5: the Generative AI performance report now has clicks and CTR, not only impressions. The Insights report's new Generative AI features card shows query groups with an impression share band; the skill now reads it and treats a core topic in a low band, or missing, as a lead. Asks about platform properties (YouTube, Instagram, TikTok, X) and property groups.

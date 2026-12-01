@@ -1,13 +1,13 @@
 {
-  "name": "aeo-seo",
-  "version": "0.2.17",
+  "name": "ai-seo",
+  "version": "0.3.0",
   "description": "Cited, tested SEO and AI answer visibility (AEO) skills: technical audits, AI crawler access, Search Console, page reviews, structured data, query research, site structure, brand facts, and AI answer audits.",
   "author": {
     "name": "Justin Brock",
     "url": "https://github.com/jbrck"
   },
-  "homepage": "https://github.com/jbrck/aeo-seo",
-  "repository": "https://github.com/jbrck/aeo-seo",
+  "homepage": "https://github.com/jbrck/ai-seo",
+  "repository": "https://github.com/jbrck/ai-seo",
   "license": "MIT",
   "keywords": [
     "seo",

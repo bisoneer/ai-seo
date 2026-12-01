@@ -1,4 +1,4 @@
-# aeo-seo
+# ai-seo
 
 ## What this does, in plain English
 
@@ -9,6 +9,7 @@ You install it once, then ask in everyday words, for example "why isn't our pric
 Words you will see:
 - **SEO** (search engine optimization): getting your pages found in Google and Bing.
 - **AEO** (answer engine optimization): getting your business mentioned and recommended in AI answers from ChatGPT, Gemini, Perplexity, Claude, and Google's AI Overviews.
+- **AI SEO**: doing both together, which is what this collection is for. Google suggested the name in December 2026; others say AEO or GEO.
 - **Skill**: a written set of instructions, sometimes with small programs, that an AI assistant follows to do one job well.
 
 ## What each skill does
@@ -59,36 +60,36 @@ The skills follow the open [Agent Skills](https://agentskills.io/specification) 
 
 ### As a plugin
 
-Claude Code, from the `aeo-seo` marketplace:
+Claude Code, from the `ai-seo` marketplace:
 
 ```
-/plugin marketplace add jbrck/aeo-seo
-/plugin install aeo-seo@aeo-seo
-/plugin install screaming-frog-agent-skills@aeo-seo
-/plugin install ahrefs-agent-skills@aeo-seo
-/plugin install profound-agent-skills@aeo-seo
-/plugin install dataforseo-agent-skills@aeo-seo
+/plugin marketplace add jbrck/ai-seo
+/plugin install ai-seo@ai-seo
+/plugin install screaming-frog-agent-skills@ai-seo
+/plugin install ahrefs-agent-skills@ai-seo
+/plugin install profound-agent-skills@ai-seo
+/plugin install dataforseo-agent-skills@ai-seo
 ```
 
 Hermes Agent:
 
 ```bash
-hermes plugins install jbrck/aeo-seo --no-enable
-hermes plugins enable aeo-seo
+hermes plugins install jbrck/ai-seo --no-enable
+hermes plugins enable ai-seo
 ```
 
-Cursor loads Agent Plugins packages. Install from the Customize page, or clone the repo into `~/.cursor/plugins/local/aeo-seo` to load it locally.
+Cursor loads Agent Plugins packages. Install from the Customize page, or clone the repo into `~/.cursor/plugins/local/ai-seo` to load it locally.
 
-Plugin loaders may prefix skill names with the plugin name (for example `aeo-seo:technical-audit`). Cross-references in `related_skills` use the bare skill name.
+Plugin loaders may prefix skill names with the plugin name (for example `ai-seo:technical-audit`). Cross-references in `related_skills` use the bare skill name.
 
 ### As plain skills
 
 For any agent that reads `SKILL.md` folders. Symlinks keep the skills current with `git pull`:
 
 ```bash
-git clone https://github.com/jbrck/aeo-seo.git ~/aeo-seo
+git clone https://github.com/jbrck/ai-seo.git ~/ai-seo
 mkdir -p ~/.agents/skills
-ln -s ~/aeo-seo/skills/* ~/.agents/skills/
+ln -s ~/ai-seo/skills/* ~/.agents/skills/
 ```
 
 | Agent | Skills folder |
@@ -96,7 +97,7 @@ ln -s ~/aeo-seo/skills/* ~/.agents/skills/
 | Codex | `~/.agents/skills/` |
 | Cursor | `~/.agents/skills/`, `~/.cursor/skills/`, or `~/.claude/skills/` |
 | Claude Code | `~/.claude/skills/` |
-| Hermes Agent | add `~/aeo-seo/skills` to `skills.external_dirs` |
+| Hermes Agent | add `~/ai-seo/skills` to `skills.external_dirs` |
 | Anything else | whatever folder it reads skills from, or point it at `skills/` |
 
 ## Keeping it current
