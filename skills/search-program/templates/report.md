@@ -26,6 +26,11 @@ Prompts: [file and version] | Engines: [list] | Runs: [n per engine] | Captured:
 |---|---|---|---|---|
 | [ ] | [k/n] | [k/n] | [k/n or not judged] | [ ] |
 
+ChatGPT Business Hub (OpenAI's own counts, [date range]; blank = not reported, not zero)
+| Mentions | Website clicks | Top discovery topics |
+|---|---|---|
+| [n or not reported] | [n or not reported] | [ ] |
+
 ## Priority table
 | Finding | Impact | Confidence | Effort | Owner |
 |---|---|---|---|---|

@@ -686,6 +686,28 @@
       "topics": [
         "measurement"
       ]
+    },
+    {
+      "id": "oai-business-hub",
+      "publisher": "OpenAI",
+      "title": "Setting up your business on ChatGPT (Business Hub)",
+      "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt",
+      "kind": "official",
+      "topics": [
+        "ai-search",
+        "entity",
+        "measurement"
+      ]
+    },
+    {
+      "id": "g-ranking-systems",
+      "publisher": "Google",
+      "title": "A guide to Google Search ranking systems",
+      "url": "https://developers.google.com/search/docs/appearance/ranking-systems-guide",
+      "kind": "official",
+      "topics": [
+        "ranking"
+      ]
     }
   ]
 }

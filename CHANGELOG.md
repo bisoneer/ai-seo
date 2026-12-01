@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.9 - 2026-11-30
+- `brand-facts` 0.2.3: claim and maintain the ChatGPT business profile in Business Hub (verification methods, agency access, claiming does not change visibility). Source: OpenAI Help Center article 20001635.
+- `search-program` 0.2.4: monthly ChatGPT Business Hub insights (mentions, website clicks, discovery topics) reported beside the answer audit; OpenAI's mention definition differs; blank is not zero. Retired Google systems (Panda, Penguin, helpful content) and bought links added to pitfalls. Report template gains a Business Hub table.
+- `ai-answer-audit` 0.2.4: Business Hub counts noted as a separate first-party measurement.
+- Sources: `oai-business-hub`, `g-ranking-systems`.
+
 ## 0.2.8 - 2026-11-30
 - README opens with a plain-English section: what the project does, who it is for, what you need, and what each skill does in everyday words. Each technical section starts with a one-line summary. Every `SKILL.md` has an "In plain terms" line under its title.
 

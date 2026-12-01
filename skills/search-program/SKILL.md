@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.3
+  version: 0.2.4
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass); wespreadjam/openaeo:skills/openaeo/SKILL.md (measuring AI referrals in analytics and a "how did you hear about us" option)
@@ -32,6 +32,7 @@ Get these from the user. Do not audit without the first three. Done when every l
 4. Known changes: migrations, redesigns, CMS or CDN changes, tracking changes, with dates.
 5. Brand facts owner: who can confirm pricing, plan limits, integrations, legal name (`brand-facts`).
 6. Prior audits or reports, so findings are not repeated without status.
+7. Who can claim or already manages the ChatGPT business profile in Business Hub, and whether the team can be added as an admin (`brand-facts`).
 
 ## Engagement folder
 Work from one folder per client. Every sibling skill reads and writes here.
@@ -46,6 +47,7 @@ Work from one folder per client. Every sibling skill reads and writes here.
   aeo/logs/                  raw logs, ranges/, summary.json
   aeo/prompts.json           ai-answer-audit prompt set
   aeo/answers.jsonl          captured answers
+  aeo/business-hub/          ChatGPT Business Hub insights, one file per month
   report/YYYY-MM-report.md   from templates/report.md
 ```
 
@@ -78,6 +80,7 @@ Score every finding before it goes in a report. Sort by the score, not by the or
 | Weekly | Money-page status and indexing spot check; robots.txt diff | `technical-audit`, `ai-crawler-access` |
 | Monthly | 28-day GSC report vs previous 28 days; striking distance list | `search-console`, `content-opportunities` |
 | Monthly | AI answer sample, same prompt set, 3 runs per engine | `ai-answer-audit` |
+| Monthly | ChatGPT Business Hub 28-day insights | this skill |
 | Quarterly | Full technical audit; brand facts drift; log review | `technical-audit`, `brand-facts`, `ai-crawler-access` |
 | Quarterly | Source refresh for this skill set | this skill |
 
@@ -91,6 +94,13 @@ Copy `templates/report.md` to `report/YYYY-MM-report.md`. Fill every section. Do
 - Add an "AI assistant (ChatGPT, Gemini, Perplexity, and so on)" option to the "How did you hear about us?" field on demo and signup forms. It is self-reported, but it catches visits that analytics cannot attribute.
 - No GA4: `ai-crawler-access` `ai_bot_logs.py` reports `ai_referrals` and `ai_referral_pages` from server logs.
 - A custom channel group is only needed for engines Google's list misses. Match exact referrer domains and place the channel above Referral. Google's own example regex begins with `^.*ai|`, which matches any source containing "ai" (mail providers included), so don't copy it [S:ga4-custom-channels].
+
+## ChatGPT Business Hub insights
+Once the ChatGPT business profile is claimed (`brand-facts`), Business Hub shows OpenAI's own counts for the business over 7 or 28 days: mentions, website clicks, and discovery topics (themes of answers that mentioned or cited it) [S:oai-business-hub].
+- Record the 28-day figures, the date range, and the topics in `aeo/business-hub/YYYY-MM.json` each month, and report them beside the answer audit and the AI Assistant channel. Never add them together: each counts something different.
+- OpenAI's "mention" is not the answer audit's. For an online business it counts only when ChatGPT references the website, and the brand name alone doesn't count. For a local business it counts when ChatGPT shows that location as a result [S:oai-business-hub]. The answer audit counts the brand name in sampled text.
+- A blank figure can mean activity under the reporting threshold, data still being collected, or reporting unavailable. Report it as "not reported", never as zero [S:oai-business-hub].
+- Discovery topics are grouped themes, not prompts. Use them to suggest new prompts for `ai-answer-audit` and pages for `query-research`, not as search volume.
 
 ## Earned mentions and original research
 AI answers and journalists cite specific, sourced numbers. When the answer audit shows competitors cited for facts the client could own, follow `references/earned-mentions.md`. No paid links, link exchanges, or scaled pages built to manipulate rankings [S:g-spam-policies].
@@ -107,6 +117,8 @@ Every external claim in these skills cites a source id like `[S:g-ai-features]` 
 - Third-party "authority" scores are vendor estimates, not Google metrics. Never present them as ground truth.
 - llms.txt is a proposal; no major AI search engine documents using it [S:llmstxt], and Google says Google Search doesn't use it [S:g-ai-optimization-guide]. Don't sell it as a ranking lever.
 - Google lists things you can skip for its AI features: llms.txt and other "special" markup, chunking content into small pieces, rewriting content just for AI, seeking inauthentic mentions, and overfocusing on structured data. Pages made for each fan-out query mainly to manipulate rankings or AI responses break the scaled content abuse policy [S:g-ai-optimization-guide]. That covers Google only; other engines document their own behavior.
+- Advice aimed at "the Panda update", "Penguin", or "the Helpful Content Update" is out of date. Google lists all three as retired: each became part of its core ranking systems (Panda in 2015, Penguin in 2016, helpful content in March 2024) [S:g-ranking-systems].
+- Buying links that pass ranking credit breaks Google's link spam policy, whatever a vendor says the city or niche "needs" [S:g-spam-policies]. A Domain Rating or Domain Authority target is a vendor score, not a Google threshold.
 - "GEO ranking factors" from lab studies [S:geo-paper] are hypotheses for production engines, not proof.
 - Do not start net-new content while money pages have P0 blockers.
 
@@ -115,4 +127,4 @@ Every external claim in these skills cites a source id like `[S:g-ai-features]` 
 - Each fix has a verification step and a date to check (GSC changes need 2 to 4 weeks of final data).
 
 ## Sources
-- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide] [S:ga4-default-channels] [S:ga4-custom-channels] [S:ga4-direct]
+- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide] [S:ga4-default-channels] [S:ga4-custom-channels] [S:ga4-direct] [S:oai-business-hub] [S:g-ranking-systems]
