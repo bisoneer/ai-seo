@@ -24,6 +24,7 @@ Facts about search engines and AI crawlers come from the publishers' own documen
 | Path | What it is |
 |---|---|
 | `skills/` | 11 skills, one folder each |
+| `reference/` | Other people's skills, tools, standards, and research we read, with what we took from each |
 | `plugin.json` | Agent Plugins 1.0.0 manifest |
 | `.claude-plugin/` | Claude Code plugin manifest and the `ai-seo` marketplace |
 | `sources/registry.json` | Every cited source, with the date it was last checked |

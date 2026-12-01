@@ -12,6 +12,12 @@ Words you will see:
 - **AI SEO**: doing both together, which is what this collection is for. Google suggested the name in December 2026; others say AEO or GEO.
 - **Skill**: a written set of instructions, sometimes with small programs, that an AI assistant follows to do one job well.
 
+## What's in this repo
+
+- [`skills/`](skills/): our skills. Each one is written from Google's, Bing's, and the AI companies' own documentation, and we test them before we call them ready. The table below says what each one does.
+- [`reference/`](reference/README.md): other people's SEO skills, SEO tools an assistant can drive, the standards and formats these skills follow, and the research we read, with what we took from each.
+- Tool add-ons: one repo per SEO tool, named `<tool>-agent-skills`, listed [below](#tool-add-ons).
+
 ## What each skill does
 
 | Skill | What it does |
@@ -28,9 +34,9 @@ Words you will see:
 | [`brand-facts`](skills/brand-facts/SKILL.md) | Keeps one checked list of facts about the company (prices, plans, features, what it does) and finds places that say something different: your own site, review sites like G2 and Capterra, directories, and AI answers. |
 | [`ai-answer-audit`](skills/ai-answer-audit/SKILL.md) | Asks ChatGPT, Gemini, Perplexity, Claude, and Google's AI the questions your buyers ask, saves the answers, and scores how often you are mentioned, linked to, and actually recommended compared with competitors. It also lists the websites those answers rely on, so you know which articles, review sites, and Reddit threads to get onto, and can show how answers change from country to country and for different kinds of buyers. After a fix, it re-asks the same questions and shows what changed, and it finds pages AI still sends people to that no longer exist. |
 
-### Add-ons for paid tools (separate repos)
+## Tool add-ons
 
-Each paid tool has its own repo, so you only install the tools you use. They collect data from the tool and save it where the skills above can read it.
+Each tool has its own repo, named `<tool>-agent-skills`, so you only install the tools you use. They collect data from the tool and save it where the skills above can read it.
 
 | Skill | What it does |
 |---|---|
@@ -38,6 +44,7 @@ Each paid tool has its own repo, so you only install the tools you use. They col
 | [`ahrefs`](https://github.com/jbrck/ahrefs-agent-skills/blob/main/skills/ahrefs/SKILL.md) | Pulls data from Ahrefs, a paid service that estimates which websites link to yours and what people search for, and keeps track of how much each request costs. |
 | [`profound`](https://github.com/jbrck/profound-agent-skills/blob/main/skills/profound/SKILL.md) | Pulls reports from Profound, a paid service that asks AI assistants a fixed set of questions on a schedule and tracks how often they mention and recommend your brand. |
 | [`dataforseo`](https://github.com/jbrck/dataforseo-agent-skills/blob/main/skills/dataforseo/SKILL.md) | Pulls Google results, search volumes, and AI assistant answers from DataForSEO, a pay-per-use data service, and stops before it spends more than the budget you set. |
+| [Semrush (planned)](https://github.com/jbrck/semrush-agent-skills) | Not built yet. Will pull keyword, ranking, and link data from Semrush, a paid SEO data service, and save it where the skills above can read it. |
 
 The small programs (scripts) in each skill need only Python 3, which most computers already have, and each one has its own tests.
 

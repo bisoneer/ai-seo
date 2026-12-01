@@ -4,13 +4,13 @@
 
 These are the other SEO skill sets, tools, standards, and papers we read while building ai-seo, and what we took from each. If you want to know where an idea came from, start here.
 
-Nothing in this folder is a skill, and nothing here is copied. Each entry is our own short description with a link to the original. Every project listed under "Other people's skills" is MIT licensed, and each is credited in [NOTICE.md](../NOTICE.md) with the exact commit we read.
+Nothing in this folder is a skill, and nothing here is copied. Each entry is our own short description with a link to the original. Every project we took ideas from is MIT licensed and credited in [NOTICE.md](../NOTICE.md) with the exact commit we read.
 
 Last checked: 2026-12-01. When we find another SEO or AI answer skill or tool worth knowing about, it goes here.
 
 ## Other people's skills
 
-Skill sets other people wrote for Claude Code and similar AI assistants. We read each one, rebuilt the ideas we liked from the search engines' own documentation, and wrote down in each skill's `metadata.provenance` exactly which idea came from where.
+Skill sets other people wrote for Claude Code and similar AI assistants. When we took an idea from one, we rebuilt it from the search engines' own documentation and wrote down in that skill's `metadata.provenance` exactly where it came from.
 
 | Project | What it is | What we took | Where it shows up |
 |---|---|---|---|
@@ -21,6 +21,12 @@ Skill sets other people wrote for Claude Code and similar AI assistants. We read
 | [wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) | A free, open source skill and set of write-ups on getting a product recommended in AI answers, using only free tools. | Checking robots.txt on every subdomain, not just www. Leaving out companies with the same name. Measuring visits from AI tools in analytics, plus a "how did you hear about us" option. Rules for asking AI tools questions fairly. | [`ai-answer-audit`](../skills/ai-answer-audit/SKILL.md), [`ai-crawler-access`](../skills/ai-crawler-access/SKILL.md), [`brand-facts`](../skills/brand-facts/SKILL.md), [`search-program`](../skills/search-program/SKILL.md) |
 | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | An SEO skill for Claude Code focused on AI search. | Spotting when Cloudflare quietly adds rules to a site's robots.txt that block AI crawlers. | [`ai-crawler-access`](../skills/ai-crawler-access/SKILL.md) |
 
+### Read about, nothing taken yet
+
+| Project | What it is | Notes |
+|---|---|---|
+| [iannuttall/seo](https://github.com/iannuttall/seo) (SEO Skill) | Ian Nuttall's open source (Apache 2.0) SEO and AI answer skill for Claude Code, Codex, ChatGPT, and Cursor, with a command line tool and a Search Console MCP server. It works from your own Search Console, analytics, Bing, and crawl data, plus Google update dates and what AI answers say. Keyword, competitor, backlink, and AI answer research runs on its hosted data account with paid plans ([seoskill.dev](https://seoskill.dev/tools/reverse-engineer-seo)), or on your own DataForSEO or Ahrefs key. | Its "reverse engineer" report looks at any site: when its Google traffic grew, which kinds of pages bring it, how much is brand searches, where its links and AI Overview citations come from, and ideas you could copy. Each idea ends with a prompt that checks it against your own pages, and it suggests comparing Search Console clicks 28 days after a page goes live. We haven't tried it yet. |
+
 ## Tools
 
 SEO apps an AI assistant can drive for you. These are full programs, not skills. We've read about them but haven't taken anything from them yet. Our own tool add-ons are listed in the [main README](../README.md#tool-add-ons).
@@ -29,7 +35,6 @@ SEO apps an AI assistant can drive for you. These are full programs, not skills.
 |---|---|---|
 | [OpenSEO](https://github.com/every-app/open-seo) | A free, open source SEO app (MIT) you can run yourself or use hosted. It does keyword research, rank tracking, backlinks, site audits, and AI visibility, using DataForSEO for its data. | It comes with its own agent skills and an MCP server, so an assistant can use it directly. Running your own copy needs a DataForSEO key and either a Cloudflare account or Docker. We haven't set one up. |
 | [Graphed AI SEO Tool](https://github.com/graphed-inc/marketing-skills/tree/main/skills/ai-seo-tool) | An SEO app that a coding agent installs into your Graphed account. It covers keywords, rankings, competitors, backlinks, and AI mentions, and can show Search Console and Google Analytics data next to them. | Paid lookups are billed through Graphed, and every one is saved in the app's database. It has an MCP server too. We haven't tried it. |
-| [SEO Skill](https://seoskill.dev/tools/reverse-engineer-seo) | A hosted service with paid plans, by Ian Nuttall, that gives Claude Code, Codex, Cursor, and other agents an SEO skill, a command line tool, and an MCP server. It reads your Search Console and Google Analytics data, and runs keyword, competitor, backlink, and AI answer research on its own data account, or on your DataForSEO or Ahrefs key. | Its "reverse engineer" report looks at any site: when its Google traffic grew, which kinds of pages bring it, how much is brand searches, where its links and AI Overview citations come from, and ideas you could copy. Its suggested prompt has the agent say what the research will cost before spending anything. Each idea ends with a prompt that checks it against your own pages, and it suggests comparing Search Console clicks 28 days after a page goes live. We haven't tried it. |
 
 ## Standards and formats
 
