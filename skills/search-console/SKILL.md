@@ -13,7 +13,7 @@ metadata:
 
 # Search Console
 
-**In plain terms:** Pulls your own numbers from Google Search Console and Bing Webmaster Tools, the free dashboards that show what people searched to find you and which of your pages are listed, and reads them without the common mistakes. It can separate searches for your brand name from everyone else's.
+**In plain terms:** Pulls your own numbers from Google Search Console and Bing Webmaster Tools, the free dashboards that show what people searched to find you and which of your pages are listed, and reads them without the common mistakes. It can separate searches for your brand name from everyone else's, and pull Bing's numbers directly once you add a Bing key.
 
 Pulls first-party search data from Google Search Console and Bing Webmaster Tools and reads it without the usual mistakes. Every pull states the property, date range, filters, data state, and comparison period. Read-only: never submits removals, sitemaps, or indexing requests without the user approving that action in chat.
 

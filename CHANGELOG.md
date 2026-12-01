@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.15 - 2026-12-01
+Ideas from AgriciDaniel/claude-seo (MIT), rebuilt as stdlib scripts from Microsoft's and Google's API documentation; see NOTICE.md.
+- `search-console` 0.2.4: new `bing_wmt.py` reads Bing Webmaster Tools with an API key in `BING_WEBMASTER_API_KEY`: sites, daily traffic, queries and pages (summed over `--since`, position weighted by impressions, `--striking`), queries for one page and pages for one query, URL info for money pages, crawl stats, crawl issues, and inbound link counts. Read-only calls only, and the key is never printed.
+- `technical-audit` 0.2.5:
+  - New `crux_vitals.py` reads real-user Core Web Vitals from the CrUX API with a key in `CRUX_API_KEY`. `current` rates LCP, INP, and CLS at the 75th percentile against Google's thresholds, with the good, middle, and poor shares. `history` gives up to 40 weekly periods; `--fix-date` compares periods before and after a fix and leaves out the ones that overlap it.
+  - New `page_drift.py` snapshots each money page's status, final URL, canonical, robots, title, description, H1, JSON-LD types, word count, and internal links, then compares later snapshots and grades each change critical, high, medium, or info. `compare` exits 1 on anything critical.
+  - New Baseline step; the Performance step uses `crux_vitals.py`.
+- `search-program` 0.2.7: the weekly money-page check runs `page_drift.py compare`.
+- Sources: added `bing-wmt-api-access`, `bing-wmt-api-methods`, `crux-api`, `crux-history-api`.
+
 ## 0.2.14 - 2026-11-30
 Ideas from graphed-inc/marketing-skills `skills/ai-search` (MIT), rebuilt as scripts; see NOTICE.md.
 - `ai-answer-audit` 0.2.7:

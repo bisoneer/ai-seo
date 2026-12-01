@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.6
+  version: 0.2.7
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass); wespreadjam/openaeo:skills/openaeo/SKILL.md (measuring AI referrals in analytics and a "how did you hear about us" option)
@@ -78,7 +78,7 @@ Score every finding before it goes in a report. Sort by the score, not by the or
 ## Cadence
 | When | What | Skill |
 |---|---|---|
-| Weekly | Money-page status and indexing spot check; robots.txt diff | `technical-audit`, `ai-crawler-access` |
+| Weekly | Money-page status and indexing spot check (`page_drift.py compare` against the baseline); robots.txt diff | `technical-audit`, `ai-crawler-access` |
 | Weekly | Confirmed Google updates and Search Central posts (`scripts/google_updates.py recent`); cited-source check (`tools/check_sources.py`) | this skill |
 | Monthly | 28-day GSC report vs previous 28 days; striking distance list | `search-console`, `content-opportunities` |
 | Monthly | AI answer sample, same prompt set, 3 runs per engine | `ai-answer-audit` |
