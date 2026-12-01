@@ -72,3 +72,20 @@ def test_summarize_inspection():
     assert s["verdict"] == "NEUTRAL" and s["canonical_mismatch"] is True
     assert s["indexing_state"] == "BLOCKED_BY_META_TAG"
     json.dumps(s)
+
+
+def test_build_body_branded_countries_devices_and_type():
+    body = g.build_body("a", "b", ["query"], page_contains="/blog", search_type="webMultimodal",
+                        branded="NON_BRANDED", countries=["usa", "GBR"], devices=["mobile"])
+    assert body["type"] == "webMultimodal"
+    assert body["dimensionFilterGroups"] == [{
+        "filters": [{"dimension": "page", "operator": "contains", "expression": "/blog"},
+                    {"dimension": "brandedClassification", "operator": "equals", "expression": "NON_BRANDED"}],
+        "filterLists": [{"dimension": "country", "expressions": ["USA", "GBR"]},
+                        {"dimension": "device", "expressions": ["MOBILE"]}]}]
+
+
+def test_build_body_lists_only():
+    body = g.build_body("a", "b", ["page"], countries=["DEU", "AUT", "CHE"])
+    assert body["dimensionFilterGroups"] == [{"filterLists": [{"dimension": "country",
+                                                               "expressions": ["DEU", "AUT", "CHE"]}]}]

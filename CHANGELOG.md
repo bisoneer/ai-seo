@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.12 - 2026-11-30
+- `search-program` 0.2.6: new `google_updates.py` reads Google's Search Status Dashboard and Search Central blog feeds. `recent` lists what changed this week; `window` lists every update or outage overlapping a traffic change. New Google updates section, weekly cadence for updates and the source check, and Google's guidance to wait a full week after a core update completes before comparing.
+- `search-console` 0.2.3: `gsc_query.py` adds `--branded`, `--countries`, `--devices`, and `--type` (including `webMultimodal`), from the Search Analytics API update of 2026-11-16.
+- Sources: added `g-core-updates` and `g-search-central-blog`.
+
 ## 0.2.11 - 2026-11-30
 - `ai-answer-audit` 0.2.6: new `prompt_matrix.py` (`expand` writes one prompts file per country with every prompt in each persona's words, refusing persona text that names the brand; `estimate` gives calls and cost before spending). `score_answers.py` and `citation_census.py` take several prompts files and report `by_region` and `by_persona`. `paste_pack.py` warns when a pack is for another country. New template `variants.template.json` and a Countries and personas step.
 - Pairs with `dataforseo-agent-skills` 0.4.2, which records the country on every answer.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library); a Google Search Console OAuth token in GSC_ACCESS_TOKEN; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.2
+  version: 0.2.3
   tags: seo, google-search-console, bing-webmaster-tools, url-inspection, indexnow, measurement
   related_skills: search-program, content-opportunities, technical-audit
   provenance: nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of pairing Search Analytics pulls with URL Inspection on top pages)
@@ -13,7 +13,7 @@ metadata:
 
 # Search Console
 
-**In plain terms:** Pulls your own numbers from Google Search Console and Bing Webmaster Tools, the free dashboards that show what people searched to find you and which of your pages are listed, and reads them without the common mistakes.
+**In plain terms:** Pulls your own numbers from Google Search Console and Bing Webmaster Tools, the free dashboards that show what people searched to find you and which of your pages are listed, and reads them without the common mistakes. It can separate searches for your brand name from everyone else's.
 
 Pulls first-party search data from Google Search Console and Bing Webmaster Tools and reads it without the usual mistakes. Every pull states the property, date range, filters, data state, and comparison period. Read-only: never submits removals, sitemaps, or indexing requests without the user approving that action in chat.
 
@@ -37,6 +37,10 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 | `python3 $S/gsc_query.py query --site sc-domain:HOST --start A --end B --dimensions query page > seo/gsc/query-page.json` | Search Analytics rows, paged, final data |
 | `python3 $S/gsc_query.py query ... --dimensions page --striking 5 20 100` | Adds `striking_distance` (positions 5 to 20, 100+ impressions) |
 | `python3 $S/gsc_query.py query ... --dimensions query --page-contains /pricing` | Queries for one page or section |
+| `python3 $S/gsc_query.py query ... --dimensions page --branded NON_BRANDED` | Non-branded demand only, by Google's own branded classification [S:g-gsc-searchanalytics] |
+| `python3 $S/gsc_query.py query ... --dimensions date brandedClassification` | Branded vs non-branded trend in one pull |
+| `python3 $S/gsc_query.py query ... --countries DEU AUT CHE --devices MOBILE` | Several countries or devices in one request (3-letter country codes) |
+| `python3 $S/gsc_query.py query ... --type webMultimodal --dimensions page` | Google Lens, Circle to Search, and image upload traffic |
 | `python3 $S/gsc_query.py inspect --site sc-domain:HOST --url-file urls-priority.txt > seo/gsc/inspect.json` | URL Inspection verdict, coverage, canonicals, last crawl |
 
 ## Procedure
@@ -55,6 +59,7 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 ## Pitfalls
 - A GSC property can be domain (`sc-domain:example.com`) or URL prefix (`https://www.example.com/`); data differs. Name which.
 - Do not compare a 28-day window with a calendar month.
+- `--branded` returns no rows for properties Google hasn't classified (too little volume, or not a top-level property), and has no data before 2026-02-21. No rows means "not available", not "no branded traffic" [S:g-gsc-searchanalytics].
 - `gsc_query.py` sleeps 1 second between inspections. Don't parallelize; respect quota.
 - Exports from the UI cap at 1,000 rows. Say so when working from exports.
 

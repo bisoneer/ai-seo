@@ -15,10 +15,10 @@ Words you will see:
 
 | Skill | What it does |
 |---|---|
-| [`search-program`](skills/search-program/SKILL.md) | The project manager. It decides what to check first, what matters most for the business, how often to re-check, and writes the monthly report. Start here. |
+| [`search-program`](skills/search-program/SKILL.md) | The project manager. It decides what to check first, what matters most for the business, how often to re-check, and writes the monthly report. It also checks every week whether Google has announced an update, so a traffic change isn't blamed on the wrong thing. Start here. |
 | [`technical-audit`](skills/technical-audit/SKILL.md) | Finds problems that stop Google from finding, loading, or listing your pages, such as broken links, pages accidentally hidden from search, redirects that go nowhere, and pages that only show their content after code runs in the browser. |
 | [`ai-crawler-access`](skills/ai-crawler-access/SKILL.md) | Checks whether the robots that AI companies send to read websites (for ChatGPT, Claude, Perplexity, and others) are allowed in, whether your security settings block them by accident, and whether they actually visit. |
-| [`search-console`](skills/search-console/SKILL.md) | Pulls your own numbers from Google Search Console and Bing Webmaster Tools, the free dashboards that show what people searched to find you and which of your pages are listed, and reads them without the common mistakes. |
+| [`search-console`](skills/search-console/SKILL.md) | Pulls your own numbers from Google Search Console and Bing Webmaster Tools, the free dashboards that show what people searched to find you and which of your pages are listed, and reads them without the common mistakes. It can separate searches for your brand name from everyone else's. |
 | [`page-review`](skills/page-review/SKILL.md) | Looks at one page next to the pages Google and AI answers prefer right now, and lists the specific edits that would make it the better answer. |
 | [`structured-data`](skills/structured-data/SKILL.md) | Adds or fixes structured data: labels hidden in a page's code that tell Google exactly what the page is about, such as a product and its price, a business and its address, or an article and its author. |
 | [`query-research`](skills/query-research/SKILL.md) | Finds the questions your customers actually ask, from your own search data and your sales and support notes, and matches each one to the page that should answer it. |

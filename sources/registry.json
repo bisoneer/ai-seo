@@ -718,6 +718,26 @@
       "topics": [
         "content"
       ]
+    },
+    {
+      "id": "g-core-updates",
+      "publisher": "Google",
+      "title": "Google Search's core updates and your website",
+      "url": "https://developers.google.com/search/docs/appearance/core-updates",
+      "kind": "official",
+      "topics": [
+        "measurement"
+      ]
+    },
+    {
+      "id": "g-search-central-blog",
+      "publisher": "Google",
+      "title": "Google Search Central Blog",
+      "url": "https://developers.google.com/search/blog",
+      "kind": "official",
+      "topics": [
+        "measurement"
+      ]
     }
   ]
 }

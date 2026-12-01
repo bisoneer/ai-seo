@@ -4,10 +4,14 @@
 Usage:
   GSC_ACCESS_TOKEN=... python3 gsc_query.py query --site sc-domain:example.com \
       --start 2026-10-01 --end 2026-10-28 --dimensions query page [--page-contains /pricing] \
+      [--type web] [--branded BRANDED|NON_BRANDED] [--countries USA GBR] [--devices MOBILE] \
       [--max-rows 100000] [--fresh] [--striking 5 20 100] > gsc.json
   GSC_ACCESS_TOKEN=... python3 gsc_query.py inspect --site sc-domain:example.com --url-file urls.txt
 The token needs the webmasters.readonly scope. Get it however the user's setup allows
 (OAuth client, connector, gcloud); this script never stores it.
+--branded uses Google's own branded classification (eligible properties only; otherwise no rows; data
+from 2026-02-21; can't be combined with a query filter). Group by it with --dimensions brandedClassification.
+--countries takes 3-letter codes. --type webMultimodal is Lens, Circle to Search, and image uploads.
 Defaults: search type web, finalized data only (--fresh adds incomplete recent days),
 25,000 rows per request, paged with startRow. Rows hide anonymized queries, so query totals
 never sum to page totals.
@@ -23,16 +27,28 @@ import urllib.request
 API = "https://www.googleapis.com/webmasters/v3"
 INSPECT = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
 MAX_ROWS_PER_REQUEST = 25000
+TYPES = ("web", "image", "video", "news", "googleNews", "discover", "webMultimodal")
 
 
 def build_body(start, end, dimensions, row_limit=MAX_ROWS_PER_REQUEST, start_row=0, page_contains=None,
-               fresh=False, search_type="web"):
+               fresh=False, search_type="web", branded=None, countries=None, devices=None):
     body = {"startDate": start, "endDate": end, "dimensions": list(dimensions), "type": search_type,
             "rowLimit": min(int(row_limit), MAX_ROWS_PER_REQUEST), "startRow": start_row,
             "dataState": "all" if fresh else "final"}
+    filters, lists = [], []
     if page_contains:
-        body["dimensionFilterGroups"] = [{"filters": [
-            {"dimension": "page", "operator": "contains", "expression": page_contains}]}]
+        filters.append({"dimension": "page", "operator": "contains", "expression": page_contains})
+    if branded:
+        filters.append({"dimension": "brandedClassification", "operator": "equals", "expression": branded})
+    if countries:
+        lists.append({"dimension": "country", "expressions": [c.upper() for c in countries]})
+    if devices:
+        lists.append({"dimension": "device", "expressions": [d.upper() for d in devices]})
+    if filters or lists:
+        group = {"filters": filters} if filters else {}
+        if lists:
+            group["filterLists"] = lists
+        body["dimensionFilterGroups"] = [group]
     return body
 
 
@@ -89,6 +105,10 @@ def main():
     q.add_argument("--end", required=True)
     q.add_argument("--dimensions", nargs="+", default=["query", "page"])
     q.add_argument("--page-contains")
+    q.add_argument("--type", default="web", choices=TYPES)
+    q.add_argument("--branded", choices=("BRANDED", "NON_BRANDED"))
+    q.add_argument("--countries", nargs="+", metavar="ISO3")
+    q.add_argument("--devices", nargs="+", choices=("DESKTOP", "MOBILE", "TABLET"))
     q.add_argument("--max-rows", type=int, default=100000)
     q.add_argument("--fresh", action="store_true")
     q.add_argument("--striking", nargs=3, type=float, metavar=("LO", "HI", "MIN_IMPR"))
@@ -100,10 +120,12 @@ def main():
     if not token:
         sys.exit("GSC_ACCESS_TOKEN is not set")
     if a.cmd == "query":
-        body = build_body(a.start, a.end, a.dimensions, page_contains=a.page_contains, fresh=a.fresh)
+        body = build_body(a.start, a.end, a.dimensions, page_contains=a.page_contains, fresh=a.fresh,
+                          search_type=a.type, branded=a.branded, countries=a.countries, devices=a.devices)
         rows = paginate(lambda b: post(query_url(a.site), b, token), body, a.max_rows)
         out = {"site": a.site, "start": a.start, "end": a.end, "dimensions": a.dimensions,
-               "data_state": body["dataState"], "page_contains": a.page_contains, "rows": rows}
+               "type": a.type, "data_state": body["dataState"], "page_contains": a.page_contains,
+               "branded": a.branded, "countries": a.countries, "devices": a.devices, "rows": rows}
         if a.striking:
             lo, hi, mi = a.striking
             out["striking_distance"] = striking_distance(rows, a.dimensions, lo, hi, mi)

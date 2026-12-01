@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.5
+  version: 0.2.6
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass); wespreadjam/openaeo:skills/openaeo/SKILL.md (measuring AI referrals in analytics and a "how did you hear about us" option)
@@ -13,7 +13,7 @@ metadata:
 
 # Search Program
 
-**In plain terms:** The project manager. It decides what to check first, what matters most for the business, how often to re-check, and writes the monthly report. Start here.
+**In plain terms:** The project manager. It decides what to check first, what matters most for the business, how often to re-check, and writes the monthly report. It also checks every week whether Google has announced an update, so a traffic change isn't blamed on the wrong thing. Start here.
 
 Runs search and AI-answer visibility work for one client as a program, not a pile of audits. Owns intake, the engagement folder, the order work happens in, how findings are prioritized, the cadence, the report, and how this skill set stays current. Read-only toward the client's site: it recommends; it never edits robots.txt, redirects, canonicals, or a CMS without the user approving that specific change in chat.
 
@@ -71,18 +71,19 @@ Score every finding before it goes in a report. Sort by the score, not by the or
 - GSC average position is impression-weighted, not a rank. Query rows hide anonymized queries, so they never sum to page totals [S:g-gsc-searchanalytics]. The last 2 to 3 days are incomplete; use final data for trends.
 - AI Overviews and AI Mode traffic is inside the GSC Performance report, "Web" search type [S:g-ai-features]. Their impressions also have their own Generative AI performance report, by page, country, date, and device (no queries, no API) [S:g-gsc-genai-report]. Report those impressions next to clicks, never as traffic.
 - AI answer results are sampled observations with prompts, engines, and dates attached, never a rank.
-- Before blaming or crediting a change, check tracking, then indexing and technical changes, then confirmed Google updates [S:g-search-updates] [S:g-status-dashboard], then SERP layout, then competitors [S:g-traffic-drops].
+- Before blaming or crediting a change, check tracking, then indexing and technical changes, then confirmed Google updates [S:g-search-updates] [S:g-status-dashboard], then SERP layout, then competitors [S:g-traffic-drops]. For the update check run `python3 scripts/google_updates.py window --start <first day of the change> --end <last day>`; it lists every dashboard incident (core, spam, and other ranking updates, plus crawling, indexing, and serving problems) that overlaps those dates. An overlap is a candidate cause, not proof: compare the affected pages and queries with what the update targets before saying so.
+- After a core update, wait at least a full week after the dashboard marks it complete, then compare that week with a week before the update began [S:g-core-updates]. Judging mid-rollout reads noise as a result.
 - Unverified claims are labeled "unverified" with what would confirm them.
 
 ## Cadence
 | When | What | Skill |
 |---|---|---|
 | Weekly | Money-page status and indexing spot check; robots.txt diff | `technical-audit`, `ai-crawler-access` |
+| Weekly | Confirmed Google updates and Search Central posts (`scripts/google_updates.py recent`); cited-source check (`tools/check_sources.py`) | this skill |
 | Monthly | 28-day GSC report vs previous 28 days; striking distance list | `search-console`, `content-opportunities` |
 | Monthly | AI answer sample, same prompt set, 3 runs per engine | `ai-answer-audit` |
 | Monthly | ChatGPT Business Hub 28-day insights | this skill |
 | Quarterly | Full technical audit; brand facts drift; log review | `technical-audit`, `brand-facts`, `ai-crawler-access` |
-| Quarterly | Source refresh for this skill set | this skill |
 
 ## Report
 Copy `templates/report.md` to `report/YYYY-MM-report.md`. Fill every section. Done when every headline number has been re-read from the evidence file it came from (a mismatch means the report is wrong, not the data) and the evidence-limits table names everything that could not be checked.
@@ -105,9 +106,17 @@ Once the ChatGPT business profile is claimed (`brand-facts`), Business Hub shows
 ## Earned mentions and original research
 AI answers and journalists cite specific, sourced numbers. When the answer audit shows competitors cited for facts the client could own, or the citation census lists pages that leave the client out, follow `references/earned-mentions.md` (original research, and getting onto the lists AI quotes). No paid links, link exchanges, or scaled pages built to manipulate rankings [S:g-spam-policies].
 
+## Google updates
+`scripts/google_updates.py` reads Google's own feeds: the Search Status Dashboard incident list [S:g-status-dashboard] and the Search Central blog [S:g-search-central-blog]. No third-party "algorithm weather" tools; they estimate volatility and can't confirm an update.
+| Command | Output |
+|---|---|
+| `python3 scripts/google_updates.py recent --days 8` | Incidents started or updated, and blog posts published, in the last 8 days |
+| `python3 scripts/google_updates.py window --start 2026-11-01 --end 2026-11-30` | Every incident overlapping a date range, with begin, end, and status (`ongoing` until Google marks it done) |
+For each new item, write one line for the client: what Google announced, whether it is finished, which of the client's pages or reports it could touch, and when to look (after the rollout completes). A blog post that changes a documented behavior (a new API field, a crawler control) is a source change: handle it as in Keeping this set current.
+
 ## Keeping this set current
 Every external claim in these skills cites a source id like `[S:g-ai-features]` that resolves in the repo's `sources/registry.json`.
-1. From the repo root run `python3 tools/check_sources.py`. Done when every source shows SAME or has been handled.
+1. Weekly, from the repo root, run `python3 tools/check_sources.py`. Done when every source shows SAME or has been handled.
 2. For each CHANGED or MOVED id: re-read the page, then search the skills for `[S:<id>]` with `search_files` and fix any statement the page no longer supports. Record what changed in `CHANGELOG.md`.
 3. For each MANUAL id: read it in a real browser and compare with the skills that cite it.
 4. Run `python3 tools/check_sources.py --update`, then `python3 tools/validate_skills.py` and `pytest -q`. Commit and push to main.
@@ -127,4 +136,4 @@ Every external claim in these skills cites a source id like `[S:g-ai-features]` 
 - Each fix has a verification step and a date to check (GSC changes need 2 to 4 weeks of final data).
 
 ## Sources
-- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide] [S:ga4-default-channels] [S:ga4-custom-channels] [S:ga4-direct] [S:oai-business-hub] [S:g-ranking-systems]
+- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide] [S:ga4-default-channels] [S:ga4-custom-channels] [S:ga4-direct] [S:oai-business-hub] [S:g-ranking-systems] [S:g-core-updates] [S:g-search-central-blog]
