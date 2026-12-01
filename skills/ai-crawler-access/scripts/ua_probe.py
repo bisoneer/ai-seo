@@ -14,6 +14,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import zlib
 
 import _registry
 
@@ -23,6 +24,16 @@ AI_UAS = {b["token"]: b["ua"] for b in _registry.bots() if b.get("ua")}
 STRONG = ("just a moment...", "cf-chl", "challenge-platform", "attention required! | cloudflare",
           "px-captcha", "_incapsula_", "datadome")
 WEAK = ("captcha", "access denied", "request blocked", "forbidden")
+
+
+def _gunzip(data):
+    """Some servers send gzip even when it wasn't requested; decode it (a truncated stream is fine)."""
+    if data[:2] == b"\x1f\x8b":
+        try:
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(data)
+        except zlib.error:
+            return data
+    return data
 
 
 def detect_challenge(status, headers, body):
@@ -50,9 +61,9 @@ def fetch(url, ua, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "text/html,*/*"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            status, hdrs, body = resp.status, resp.headers, resp.read(2_000_000)
+            status, hdrs, body = resp.status, resp.headers, _gunzip(resp.read(2_000_000))
     except urllib.error.HTTPError as e:
-        status, hdrs, body = e.code, e.headers, (e.read(2_000_000) if e.fp else b"")
+        status, hdrs, body = e.code, e.headers, (_gunzip(e.read(2_000_000)) if e.fp else b"")
     except Exception as e:  # network errors are data here
         return {"error": f"{type(e).__name__}: {e}", "status": None, "bytes": 0, "challenge": False, "headers": {}}
     headers = {k.lower(): v for k, v in hdrs.items()}

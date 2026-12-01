@@ -19,11 +19,22 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zlib
 from html.parser import HTMLParser
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 SKIP_TEXT = {"script", "style", "noscript", "svg", "template", "head"}
+
+
+def _gunzip(data):
+    """Some servers send gzip even when it wasn't requested; decode it (a truncated stream is fine)."""
+    if data[:2] == b"\x1f\x8b":
+        try:
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(data)
+        except zlib.error:
+            return data
+    return data
 
 
 class _Parser(HTMLParser):
@@ -161,7 +172,7 @@ def fetch(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.status, resp.geturl(), resp.read().decode("utf-8", errors="replace")
+            return resp.status, resp.geturl(), _gunzip(resp.read()).decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
         return exc.code, url, ""
 

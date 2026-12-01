@@ -21,6 +21,7 @@ import json
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+import zlib
 
 INCIDENTS_URL = "https://status.search.google.com/incidents.json"
 BLOG_URL = "https://developers.google.com/static/search/blog/feed.xml"
@@ -28,10 +29,20 @@ DASHBOARD = "https://status.search.google.com"
 UA = "aeo-seo google_updates.py (+https://github.com/jbrck/aeo-seo)"
 
 
+def _gunzip(data):
+    """Some servers send gzip even when it wasn't requested; decode it (a truncated stream is fine)."""
+    if data[:2] == b"\x1f\x8b":
+        try:
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(data)
+        except zlib.error:
+            return data
+    return data
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8")
+        return _gunzip(r.read()).decode("utf-8")
 
 
 def day(value):

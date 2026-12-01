@@ -9,7 +9,11 @@
       "kind": "official",
       "topics": [
         "policy"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/essentials",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:0879f9694b8fd22e",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-technical-reqs",
@@ -19,7 +23,11 @@
       "kind": "official",
       "topics": [
         "technical"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/essentials/technical",
+      "last_updated": "2025-12-18",
+      "fingerprint": "sha256:72d301007f16f28a",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-spam-policies",
@@ -30,7 +38,11 @@
       "topics": [
         "policy",
         "content"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "last_updated": "2026-11-23",
+      "fingerprint": "sha256:31f4d429d6edcdaa",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-seo-starter",
@@ -40,7 +52,11 @@
       "kind": "official",
       "topics": [
         "on-page"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:9bea099d24365112",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-helpful-content",
@@ -50,7 +66,11 @@
       "kind": "official",
       "topics": [
         "content"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "last_updated": "2026-10-05",
+      "fingerprint": "sha256:17e695f4ee0a9374",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-gen-ai-content",
@@ -61,7 +81,11 @@
       "topics": [
         "content",
         "policy"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "last_updated": "2026-10-01",
+      "fingerprint": "sha256:fce6231145093d7f",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-ai-features",
@@ -71,7 +95,11 @@
       "kind": "official",
       "topics": [
         "ai-search"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/ai-features",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:99b9b01031a2a4b4",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-robots-spec",
@@ -81,7 +109,11 @@
       "kind": "official",
       "topics": [
         "crawl"
-      ]
+      ],
+      "final_url": "https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec",
+      "last_updated": "2026-10-23",
+      "fingerprint": "sha256:fed84c2d166f9069",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-common-crawlers",
@@ -92,7 +124,11 @@
       "topics": [
         "crawl",
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "last_updated": "2026-11-24",
+      "fingerprint": "sha256:7680ea03746ae787",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-google-extended",
@@ -102,7 +138,11 @@
       "kind": "official",
       "topics": [
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://developers.google.com/crawling/docs/google-extended",
+      "last_updated": "2026-11-24",
+      "fingerprint": "sha256:d9d4d6f3fa652a71",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-verify-requests",
@@ -113,7 +153,11 @@
       "topics": [
         "crawl",
         "logs"
-      ]
+      ],
+      "final_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+      "last_updated": "2026-11-23",
+      "fingerprint": "sha256:5e66db69bc20c6f1",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-js-seo",
@@ -123,7 +167,11 @@
       "kind": "official",
       "topics": [
         "rendering"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      "last_updated": "2026-03-04",
+      "fingerprint": "sha256:0ccc4b7f944f5f32",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-canonical",
@@ -133,7 +181,11 @@
       "kind": "official",
       "topics": [
         "indexing"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+      "last_updated": "2026-07-10",
+      "fingerprint": "sha256:07b91aae02f8ed15",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-block-indexing",
@@ -143,7 +195,11 @@
       "kind": "official",
       "topics": [
         "indexing"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:b0a2633c87b3ef8a",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-sitemaps",
@@ -153,7 +209,11 @@
       "kind": "official",
       "topics": [
         "indexing"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "last_updated": "2026-11-27",
+      "fingerprint": "sha256:7dca160959f89549",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-links-crawlable",
@@ -163,7 +223,11 @@
       "kind": "official",
       "topics": [
         "architecture"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:64bb671ff562553e",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-hreflang",
@@ -173,7 +237,11 @@
       "kind": "official",
       "topics": [
         "international"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      "last_updated": "2026-09-21",
+      "fingerprint": "sha256:b69038c1ff90fe43",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-title-links",
@@ -183,7 +251,11 @@
       "kind": "official",
       "topics": [
         "on-page"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/title-link",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:c7cbcc7c8d6e9bdf",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-snippets",
@@ -194,7 +266,11 @@
       "topics": [
         "on-page",
         "ai-search"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/snippet",
+      "last_updated": "2026-04-20",
+      "fingerprint": "sha256:48637feabf5cd97b",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-sd-policies",
@@ -204,7 +280,11 @@
       "kind": "official",
       "topics": [
         "structured-data"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+      "last_updated": "2026-07-10",
+      "fingerprint": "sha256:5739cf3f8db25fe0",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-sd-gallery",
@@ -214,7 +294,11 @@
       "kind": "official",
       "topics": [
         "structured-data"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/structured-data/search-gallery",
+      "last_updated": "2026-10-16",
+      "fingerprint": "sha256:41de3a5e1880ddb5",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-business-details",
@@ -224,7 +308,11 @@
       "kind": "official",
       "topics": [
         "entity"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/establish-business-details",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:fdfe2bce64f4ed87",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-page-experience",
@@ -234,7 +322,11 @@
       "kind": "official",
       "topics": [
         "performance"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/page-experience",
+      "last_updated": "2026-09-22",
+      "fingerprint": "sha256:ed7145d82d984a80",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-cwv",
@@ -244,7 +336,11 @@
       "kind": "official",
       "topics": [
         "performance"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/core-web-vitals",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:db9818b5fb41d0aa",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "webdev-vitals",
@@ -254,7 +350,11 @@
       "kind": "official",
       "topics": [
         "performance"
-      ]
+      ],
+      "final_url": "https://web.dev/articles/vitals",
+      "last_updated": "2024-10-31",
+      "fingerprint": "sha256:c0c2e9612b7a4874",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-traffic-drops",
@@ -264,7 +364,11 @@
       "kind": "official",
       "topics": [
         "measurement"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:96265012fcbeac49",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-search-updates",
@@ -274,7 +378,11 @@
       "kind": "official",
       "topics": [
         "changes"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/updates",
+      "last_updated": "2026-11-27",
+      "fingerprint": "sha256:85d44d1a6e7e8f79",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-status-dashboard",
@@ -297,7 +405,11 @@
       "kind": "official",
       "topics": [
         "measurement"
-      ]
+      ],
+      "final_url": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+      "last_updated": "2026-11-16",
+      "fingerprint": "sha256:2c8885f7a92e5dd7",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-gsc-url-inspection",
@@ -308,7 +420,11 @@
       "topics": [
         "measurement",
         "indexing"
-      ]
+      ],
+      "final_url": "https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect",
+      "last_updated": "2024-07-23",
+      "fingerprint": "sha256:b05db3be9bc6bf91",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-gsc-limits",
@@ -318,7 +434,11 @@
       "kind": "official",
       "topics": [
         "measurement"
-      ]
+      ],
+      "final_url": "https://developers.google.com/webmaster-tools/limits",
+      "last_updated": "2025-08-28",
+      "fingerprint": "sha256:2a9f6f1a1f24c23c",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "oai-bots",
@@ -328,7 +448,11 @@
       "kind": "official",
       "topics": [
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://developers.openai.com/api/docs/bots",
+      "last_updated": null,
+      "fingerprint": "sha256:637909c27c8d3a31",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "oai-chatgpt-search",
@@ -338,7 +462,11 @@
       "kind": "official",
       "topics": [
         "ai-search"
-      ]
+      ],
+      "final_url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+      "last_updated": null,
+      "fingerprint": "sha256:587159952cb585d4",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "oai-web-search-tool",
@@ -348,7 +476,11 @@
       "kind": "official",
       "topics": [
         "ai-sampling"
-      ]
+      ],
+      "final_url": "https://developers.openai.com/api/docs/guides/tools-web-search",
+      "last_updated": null,
+      "fingerprint": "sha256:2c9ecd63e910bcf1",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "anthropic-crawlers",
@@ -358,7 +490,11 @@
       "kind": "official",
       "topics": [
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "last_updated": "2026-11-04",
+      "fingerprint": "sha256:0e9a3b67099a5155",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "anthropic-web-search-tool",
@@ -368,7 +504,11 @@
       "kind": "official",
       "topics": [
         "ai-sampling"
-      ]
+      ],
+      "final_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+      "last_updated": null,
+      "fingerprint": "sha256:8d666553c5d26c13",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "pplx-crawlers",
@@ -378,7 +518,11 @@
       "kind": "official",
       "topics": [
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "last_updated": "2026-11-12",
+      "fingerprint": "sha256:7662a46c13d21ffc",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "xai-web-search",
@@ -389,7 +533,11 @@
       "topics": [
         "ai-search",
         "ai-sampling"
-      ]
+      ],
+      "final_url": "https://docs.grok.com/developers/tools/web-search",
+      "last_updated": "2026-11-30",
+      "fingerprint": "sha256:9d6fa4b8348cba83",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "xai-citations",
@@ -399,7 +547,11 @@
       "kind": "official",
       "topics": [
         "ai-sampling"
-      ]
+      ],
+      "final_url": "https://docs.grok.com/developers/tools/citations",
+      "last_updated": "2026-11-30",
+      "fingerprint": "sha256:98f66e199334bafd",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "xai-training-summary",
@@ -410,7 +562,11 @@
       "topics": [
         "ai-crawlers"
       ],
-      "note": "PDF. Section 2.3 names the xAI Web Crawler. A newer model summary may replace this URL; search x.ai for the latest."
+      "note": "PDF. Section 2.3 names the xAI Web Crawler. A newer model summary may replace this URL; search x.ai for the latest.",
+      "final_url": "https://media.x.ai/v1/website/public-summary-of-training-content-for-grok-4.5_8jul2026.docx-fc25014a.pdf",
+      "last_updated": null,
+      "fingerprint": "sha256:bd6f81f8c97ed31b",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "xai-consumer-faq",
@@ -420,7 +576,11 @@
       "kind": "official",
       "topics": [
         "ai-search"
-      ]
+      ],
+      "final_url": "https://spacexsi.com/legal/faq",
+      "last_updated": null,
+      "fingerprint": "sha256:bea909c41c1f32b9",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "bing-guidelines",
@@ -456,7 +616,11 @@
       "kind": "official",
       "topics": [
         "measurement"
-      ]
+      ],
+      "final_url": "https://learn.microsoft.com/en-us/bingwebmaster/",
+      "last_updated": null,
+      "fingerprint": "sha256:1261fb008f1a09ff",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "indexnow",
@@ -466,7 +630,11 @@
       "kind": "official",
       "topics": [
         "indexing"
-      ]
+      ],
+      "final_url": "https://www.indexnow.org/documentation",
+      "last_updated": null,
+      "fingerprint": "sha256:8ef0f6e0627b70fa",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "apple-applebot",
@@ -476,7 +644,11 @@
       "kind": "official",
       "topics": [
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://support.apple.com/en-us/119829",
+      "last_updated": null,
+      "fingerprint": "sha256:fb94a135e246131d",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "meta-crawlers",
@@ -498,7 +670,11 @@
       "kind": "official",
       "topics": [
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://commoncrawl.org/ccbot",
+      "last_updated": null,
+      "fingerprint": "sha256:4c7ed3ee0eef4173",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "cf-ai-crawl-control",
@@ -509,7 +685,11 @@
       "topics": [
         "ai-crawlers",
         "cdn"
-      ]
+      ],
+      "final_url": "https://developers.cloudflare.com/ai-crawl-control/",
+      "last_updated": "2026-08-14",
+      "fingerprint": "sha256:92838556b1d217aa",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "cf-verified-bots",
@@ -519,7 +699,11 @@
       "kind": "official",
       "topics": [
         "cdn"
-      ]
+      ],
+      "final_url": "https://developers.cloudflare.com/bots/concepts/bot/verified-bots/",
+      "last_updated": "2026-11-12",
+      "fingerprint": "sha256:8435baed9ef7b261",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "content-signals",
@@ -529,7 +713,11 @@
       "kind": "proposal",
       "topics": [
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://contentsignals.org/",
+      "last_updated": null,
+      "fingerprint": "sha256:ce9782c1eecc18a5",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "rfc9309",
@@ -539,7 +727,11 @@
       "kind": "standard",
       "topics": [
         "crawl"
-      ]
+      ],
+      "final_url": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "last_updated": null,
+      "fingerprint": "sha256:79a63786a77914ff",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "ietf-aipref-draft",
@@ -549,7 +741,11 @@
       "kind": "proposal",
       "topics": [
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/",
+      "last_updated": null,
+      "fingerprint": "sha256:a04e48d79de06594",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "schema-org",
@@ -559,7 +755,11 @@
       "kind": "standard",
       "topics": [
         "structured-data"
-      ]
+      ],
+      "final_url": "https://schema.org/docs/releases.html",
+      "last_updated": null,
+      "fingerprint": "sha256:caadd247aade0097",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "llmstxt",
@@ -570,7 +770,11 @@
       "topics": [
         "ai-search"
       ],
-      "note": "Proposal. No major AI search engine documents using it."
+      "note": "Proposal. No major AI search engine documents using it.",
+      "final_url": "https://llmstxt.org/",
+      "last_updated": null,
+      "fingerprint": "sha256:6d6266176f97502a",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "geo-paper",
@@ -581,7 +785,11 @@
       "topics": [
         "ai-search"
       ],
-      "note": "Lab benchmark study, not production engines."
+      "note": "Lab benchmark study, not production engines.",
+      "final_url": "https://arxiv.org/abs/2311.09735",
+      "last_updated": null,
+      "fingerprint": "sha256:b49cf7fd3a8be121",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "up-marketingskills",
@@ -591,7 +799,11 @@
       "kind": "upstream",
       "topics": [
         "upstream"
-      ]
+      ],
+      "final_url": "https://github.com/coreyhaines31/marketingskills",
+      "last_updated": null,
+      "fingerprint": "sha256:f44e8310de8d5b8e",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "up-notfair",
@@ -601,7 +813,11 @@
       "kind": "upstream",
       "topics": [
         "upstream"
-      ]
+      ],
+      "final_url": "https://github.com/nowork-studio/notfair-plugin",
+      "last_updated": null,
+      "fingerprint": "sha256:8a174e48ab8c084f",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-ai-optimization-guide",
@@ -611,7 +827,11 @@
       "kind": "official",
       "topics": [
         "ai-search"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "last_updated": "2026-07-10",
+      "fingerprint": "sha256:d00f56b52bb6fcb0",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-gen-ai-attribution",
@@ -621,7 +841,11 @@
       "kind": "official",
       "topics": [
         "ai-search"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality",
+      "last_updated": "2026-11-24",
+      "fingerprint": "sha256:b27c98b6bac9da88",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-gsc-genai-report",
@@ -632,7 +856,11 @@
       "topics": [
         "measurement",
         "ai-search"
-      ]
+      ],
+      "final_url": "https://support.google.com/webmasters/answer/16984139",
+      "last_updated": null,
+      "fingerprint": "sha256:ed7d887e08dadf17",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-gsc-genai-control",
@@ -643,7 +871,11 @@
       "topics": [
         "ai-search",
         "indexing"
-      ]
+      ],
+      "final_url": "https://support.google.com/webmasters/answer/16908024",
+      "last_updated": null,
+      "fingerprint": "sha256:8732f2041cf9f22f",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "cf-managed-robots",
@@ -653,7 +885,11 @@
       "kind": "official",
       "topics": [
         "ai-crawlers"
-      ]
+      ],
+      "final_url": "https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/",
+      "last_updated": "2026-11-02",
+      "fingerprint": "sha256:def2a042805a0c8d",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "ga4-default-channels",
@@ -664,7 +900,11 @@
       "topics": [
         "measurement",
         "ai-search"
-      ]
+      ],
+      "final_url": "https://support.google.com/analytics/answer/9756891",
+      "last_updated": null,
+      "fingerprint": "sha256:d4621d57edba838b",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "ga4-custom-channels",
@@ -675,7 +915,11 @@
       "topics": [
         "measurement",
         "ai-search"
-      ]
+      ],
+      "final_url": "https://support.google.com/analytics/answer/13051316",
+      "last_updated": null,
+      "fingerprint": "sha256:5eea66c0b43ebfbe",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "ga4-direct",
@@ -685,7 +929,11 @@
       "kind": "official",
       "topics": [
         "measurement"
-      ]
+      ],
+      "final_url": "https://support.google.com/analytics/answer/15258820",
+      "last_updated": null,
+      "fingerprint": "sha256:1a24262ee741ac3a",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "oai-business-hub",
@@ -697,7 +945,11 @@
         "ai-search",
         "entity",
         "measurement"
-      ]
+      ],
+      "final_url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt",
+      "last_updated": null,
+      "fingerprint": "sha256:5db77c7fbe092ecd",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-ranking-systems",
@@ -707,7 +959,11 @@
       "kind": "official",
       "topics": [
         "ranking"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/ranking-systems-guide",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:8d0ba1ccee5a9b83",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-quality-reviews",
@@ -717,7 +973,11 @@
       "kind": "official",
       "topics": [
         "content"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:8b847ed0255313f2",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-core-updates",
@@ -727,7 +987,11 @@
       "kind": "official",
       "topics": [
         "measurement"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/core-updates",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:4acf87d6632e1645",
+      "checked_on": "2026-11-30"
     },
     {
       "id": "g-search-central-blog",
@@ -737,7 +1001,11 @@
       "kind": "official",
       "topics": [
         "measurement"
-      ]
+      ],
+      "final_url": "https://developers.google.com/search/blog",
+      "last_updated": "2026-07-16",
+      "fingerprint": "sha256:41828fff1792a44f",
+      "checked_on": "2026-11-30"
     }
   ]
 }

@@ -16,10 +16,21 @@ import json
 import pathlib
 import sys
 import urllib.request
+import zlib
 
 import _registry
 
 UA = "Mozilla/5.0 (compatible; aeo-fetch-ranges/1.0)"
+
+
+def _gunzip(data):
+    """Some servers send gzip even when it wasn't requested; decode it (a truncated stream is fine)."""
+    if data[:2] == b"\x1f\x8b":
+        try:
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(data)
+        except zlib.error:
+            return data
+    return data
 
 
 def targets(bots, only=None):
@@ -45,7 +56,7 @@ def count_networks(node):
 def http_get(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+        return _gunzip(resp.read())
 
 
 def save_all(pairs, out_dir, fetch=http_get, today=None):

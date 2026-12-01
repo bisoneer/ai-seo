@@ -4,7 +4,9 @@
 Usage:
   python3 nojs_parity.py --url https://example.com/pricing --rendered rendered.txt --must "$49/mo" "10,000 API calls"
   python3 nojs_parity.py --html-file page.html --rendered rendered.txt --must "$49/mo"
-rendered.txt = document.body.innerText captured in a real browser.
+rendered.txt = document.body.innerText captured in a real browser. A saved rendered HTML file
+(document.documentElement.outerHTML) also works; its visible text is extracted the same way.
+--must takes one or more phrases and can be repeated.
 Exit code 1 when verdict is FAIL (a result, not a crash).
 """
 import argparse
@@ -12,11 +14,22 @@ import json
 import pathlib
 import sys
 import urllib.request
+import zlib
 from html.parser import HTMLParser
 
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 SKIP = {"script", "style", "template", "svg", "head"}
+
+
+def _gunzip(data):
+    """Some servers send gzip even when it wasn't requested; decode it (a truncated stream is fine)."""
+    if data[:2] == b"\x1f\x8b":
+        try:
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(data)
+        except zlib.error:
+            return data
+    return data
 
 
 class _TextExtractor(HTMLParser):
@@ -63,7 +76,15 @@ def parity(raw_text, rendered_text, phrases):
 def fetch_html(url, ua=BROWSER_UA):
     req = urllib.request.Request(url, headers={"User-Agent": ua})
     with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read(3_000_000).decode("utf-8", "replace")
+        return _gunzip(resp.read(3_000_000)).decode("utf-8", "replace")
+
+
+def rendered_text(content):
+    """innerText as-is; rendered HTML reduced to its visible text."""
+    head = content.lstrip()[:500].lower()
+    if head.startswith("<!doctype") or head.startswith("<html") or "<body" in content[:5000].lower():
+        return visible_text(content)
+    return content
 
 
 def main():
@@ -71,7 +92,7 @@ def main():
     ap.add_argument("--url")
     ap.add_argument("--html-file")
     ap.add_argument("--rendered", required=True)
-    ap.add_argument("--must", nargs="*", default=[])
+    ap.add_argument("--must", nargs="+", action="extend", default=[])
     ap.add_argument("--ua", default=BROWSER_UA)
     a = ap.parse_args()
     if a.html_file:
@@ -80,7 +101,8 @@ def main():
         html = fetch_html(a.url, a.ua)
     else:
         ap.error("give --url or --html-file")
-    result = parity(visible_text(html), pathlib.Path(a.rendered).read_text(encoding="utf-8", errors="replace"), a.must)
+    rendered = rendered_text(pathlib.Path(a.rendered).read_text(encoding="utf-8", errors="replace"))
+    result = parity(visible_text(html), rendered, a.must)
     result["source"] = a.url or a.html_file
     print(json.dumps(result, indent=2))
     sys.exit(1 if result["verdict"] == "FAIL" else 0)

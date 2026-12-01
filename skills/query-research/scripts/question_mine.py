@@ -15,6 +15,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import zlib
 
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
@@ -37,6 +38,16 @@ INTENT_RULES = [
 QUESTION_START = re.compile(r"^(how|what|why|when|which|who|where|is|are|can|does|do|should|will)\b")
 EXCLUDE = re.compile(r"\b(jobs?|salary|salaries|careers?|login|log in|sign in|internships?|course|certification)\b")
 FIELDS = ["question", "intent", "source", "seed", "impressions"]
+
+
+def _gunzip(data):
+    """Some servers send gzip even when it wasn't requested; decode it (a truncated stream is fine)."""
+    if data[:2] == b"\x1f\x8b":
+        try:
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(data)
+        except zlib.error:
+            return data
+    return data
 
 
 def _norm(s):
@@ -76,7 +87,7 @@ def parse_suggest(raw):
 def _get(url):
     req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
     with urllib.request.urlopen(req, timeout=15) as resp:
-        return resp.read().decode("utf-8", "replace")
+        return _gunzip(resp.read()).decode("utf-8", "replace")
 
 
 def from_autocomplete(seed, delay=0.5):

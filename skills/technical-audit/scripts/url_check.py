@@ -15,10 +15,21 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from html.parser import HTMLParser
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+
+def _gunzip(data):
+    """Some servers send gzip even when it wasn't requested; decode it (a truncated stream is fine)."""
+    if data[:2] == b"\x1f\x8b":
+        try:
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(data)
+        except zlib.error:
+            return data
+    return data
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -55,9 +66,9 @@ def fetch_once(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         with OPENER.open(req, timeout=20) as resp:
-            return resp.status, _headers(resp.headers), resp.read(2_000_000).decode("utf-8", "replace")
+            return resp.status, _headers(resp.headers), _gunzip(resp.read(2_000_000)).decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        body = e.read(2_000_000).decode("utf-8", "replace") if e.fp else ""
+        body = _gunzip(e.read(2_000_000)).decode("utf-8", "replace") if e.fp else ""
         return e.code, _headers(e.headers), body
 
 

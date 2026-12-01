@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.13 - 2026-11-30
+- `technical-audit` 0.2.3: `nojs_parity.py` accepts a saved rendered HTML file as well as innerText, and `--must` can be repeated. Both were silent traps: a rendered HTML file inflated the word count into a false FAIL, and a repeated `--must` kept only the last phrase.
+- `tools/check_sources.py`: fingerprints ignore digit runs of 15 or more (Google Help Center prints a per-request token in the page text, which flagged five sources as CHANGED on every run).
+- Every script that fetches web pages decodes gzip that a server sends without being asked. One schema.org server does this, which made its page read as garbage on alternate fetches and flagged it as CHANGED.
+- `sources/registry.json`: first stored baseline (page dates and fingerprints), so the weekly check reports real changes instead of NEW.
+
 ## 0.2.12 - 2026-11-30
 - `search-program` 0.2.6: new `google_updates.py` reads Google's Search Status Dashboard and Search Central blog feeds. `recent` lists what changed this week; `window` lists every update or outage overlapping a traffic change. New Google updates section, weekly cadence for updates and the source check, and Google's guidance to wait a full week after a core update completes before comparing.
 - `search-console` 0.2.3: `gsc_query.py` adds `--branded`, `--countries`, `--devices`, and `--type` (including `webMultimodal`), from the Search Analytics API update of 2026-11-16.

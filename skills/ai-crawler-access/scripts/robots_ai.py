@@ -17,6 +17,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 
 import _registry
 
@@ -30,6 +31,16 @@ AGENTS = [(b["token"], b["operator"], b["purpose"], b["kind"]) for b in _registr
 SIGNAL_KEYS = {"search", "ai-input", "ai-train", "use"}
 CF_BEGIN, CF_END = "# begin cloudflare managed content", "# end cloudflare managed content"
 CF_POLICY = "# as a condition of accessing this website, you agree to abide by the"
+
+
+def _gunzip(data):
+    """Some servers send gzip even when it wasn't requested; decode it (a truncated stream is fine)."""
+    if data[:2] == b"\x1f\x8b":
+        try:
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(data)
+        except zlib.error:
+            return data
+    return data
 
 
 def parse_robots(text):
@@ -135,7 +146,7 @@ def fetch_robots(site, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return url, resp.status, resp.read(500_000).decode("utf-8", "replace")
+            return url, resp.status, _gunzip(resp.read(500_000)).decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return url, e.code, ""
 

@@ -14,11 +14,22 @@ import pathlib
 import re
 import sys
 import urllib.request
+import zlib
 from html.parser import HTMLParser
 
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 SKIP = {"script", "style", "template", "svg", "head"}
+
+
+def _gunzip(data):
+    """Some servers send gzip even when it wasn't requested; decode it (a truncated stream is fine)."""
+    if data[:2] == b"\x1f\x8b":
+        try:
+            return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(data)
+        except zlib.error:
+            return data
+    return data
 
 
 class _TextExtractor(HTMLParser):
@@ -91,7 +102,7 @@ def check_document(doc_id, text, facts):
 def fetch_html(url):
     req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
     with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read(3_000_000).decode("utf-8", "replace")
+        return _gunzip(resp.read(3_000_000)).decode("utf-8", "replace")
 
 
 def main():
