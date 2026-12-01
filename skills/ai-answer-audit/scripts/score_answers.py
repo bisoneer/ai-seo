@@ -2,7 +2,7 @@
 """Score captured AI answers: brand mention rate, own-domain citation rate, recommendations, competitors.
 
 Usage:
-  python3 score_answers.py --answers answers.jsonl --facts brand-facts.json [--prompts prompts.json]
+  python3 score_answers.py --answers answers.jsonl --facts brand-facts.json [--prompts prompts.json ...]
       [--export-texts DIR] [--compare ENGINE_A ENGINE_B]
 answers.jsonl lines: {"prompt_id","engine","method","run","captured_on","text","cited_urls":[...]}
   optional human judgments: "recommended": true|false, or "recommended_brands": ["Globex", "Acme"]
@@ -12,6 +12,8 @@ answers.jsonl lines: {"prompt_id","engine","method","run","captured_on","text","
 Prompts tagged "brand", or whose text names the brand, are branded: reported per prompt and per intent,
 but kept out of "headline" and "recommendations". A brand mention in a sentence holding one of the
 brand-facts "not_us" markers is not counted. Rates are k/n sampled observations, not ranks.
+Several --prompts files (for example prompt_matrix.py output, one per region) are merged; prompts carrying
+"region" or "persona" add discovery-only "by_region" and "by_persona" breakdowns.
 """
 import argparse
 import collections
@@ -118,6 +120,7 @@ def score(answers, facts, prompts=None):
         cited.update(urls)
 
     rows, engines, intents, headline, warnings = [], {}, {}, {}, []
+    regions, personas = {}, {}
     for (pid, eng), c in cells.items():
         meta = prompts.get(pid, {})
         intent = meta.get("intent") or "untagged"
@@ -127,6 +130,7 @@ def score(answers, facts, prompts=None):
             warnings.append(msg)
         rows.append({"prompt_id": pid, "prompt": meta.get("prompt", ""), "intent": meta.get("intent", ""),
                      "branded": branded, "engine": eng, **_summary(c),
+                     **{k: meta[k] for k in ("base_id", "region", "persona") if meta.get(k)},
                      "open_ground": _rate(c["open"], c["listed"]) if c["listed"] else "not judged",
                      "competitors": dict(c["competitors"].most_common()),
                      "brands_named": sorted(c["named"]),
@@ -135,6 +139,10 @@ def score(answers, facts, prompts=None):
         _add(intents.setdefault(intent, {}), c)
         if not branded:
             _add(headline, c)
+            if meta.get("region"):
+                _add(regions.setdefault(meta["region"], {}), c)
+            if meta.get("persona"):
+                _add(personas.setdefault(meta["persona"], {}), c)
 
     total = sum(sov.values())
     recommendations: dict = {"answers_judged": judged_lists}
@@ -149,8 +157,13 @@ def score(answers, facts, prompts=None):
     by_engine = {eng: {k: v for k, v in _summary(t).items() if k != "recommendation_rate"}
                  for eng, t in engines.items()}
     top = [{"url": u, "count": n, "own": is_own(domain(u), own)} for u, n in cited.most_common(50)]
-    return {"headline": {"scope": "discovery prompts only", **_summary(headline)},
-            "by_intent": {i: _summary(t) for i, t in intents.items()},
+    out = {"headline": {"scope": "discovery prompts only", **_summary(headline)},
+           "by_intent": {i: _summary(t) for i, t in intents.items()}}
+    if regions:
+        out["by_region"] = {r: _summary(t) for r, t in regions.items()}
+    if personas:
+        out["by_persona"] = {p: _summary(t) for p, t in personas.items()}
+    return out | {
             "recommendations": recommendations, "warnings": warnings,
             "cells": rows, "by_engine": by_engine, "top_cited_urls": top}
 
@@ -182,18 +195,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--answers", required=True)
     ap.add_argument("--facts", required=True)
-    ap.add_argument("--prompts")
+    ap.add_argument("--prompts", nargs="+", help="one or more prompts files (merged by id)")
     ap.add_argument("--export-texts")
     ap.add_argument("--compare", nargs=2, metavar=("ENGINE_A", "ENGINE_B"),
                     help="app vs API spot check on the same prompts, e.g. chatgpt chatgpt-api")
     a = ap.parse_args()
     answers = [json.loads(l) for l in open(a.answers, encoding="utf-8") if l.strip()]
     facts = json.loads(pathlib.Path(a.facts).read_text(encoding="utf-8"))
-    prompts, result_version = {}, ""
-    if a.prompts:
-        data = json.loads(pathlib.Path(a.prompts).read_text(encoding="utf-8"))
-        prompts = {p["id"]: p for p in data.get("prompts", [])}
-        result_version = data.get("version", "")
+    prompts, versions = {}, []
+    for path in a.prompts or []:
+        data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+        prompts.update({p["id"]: p for p in data.get("prompts", [])})
+        if data.get("version") and data["version"] not in versions:
+            versions.append(data["version"])
+    result_version = ", ".join(versions)
     if a.export_texts:
         export_texts(answers, a.export_texts)
     result = score(answers, facts, prompts)

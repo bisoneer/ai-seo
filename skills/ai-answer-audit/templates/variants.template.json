@@ -1,0 +1,26 @@
+{
+  "personas": [
+    {
+      "id": "base",
+      "prefix": ""
+    },
+    {
+      "id": "ops-small",
+      "prefix": "I run operations at a 10-person agency and can spend about $50 a month."
+    },
+    {
+      "id": "it-enterprise",
+      "prefix": "I'm the IT lead at a 2,000-person company and need SSO and an audit log."
+    }
+  ],
+  "regions": [
+    {
+      "id": "us",
+      "country": "US"
+    },
+    {
+      "id": "uk",
+      "country": "GB"
+    }
+  ]
+}

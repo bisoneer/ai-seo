@@ -165,7 +165,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--answers", required=True)
     ap.add_argument("--facts", required=True)
-    ap.add_argument("--prompts")
+    ap.add_argument("--prompts", nargs="+", help="one or more prompts files (merged by id)")
     ap.add_argument("--all-prompts", action="store_true", help="keep branded prompts in the census")
     ap.add_argument("--min", type=int, default=2, help="answers a page needs to be an outreach target")
     ap.add_argument("--kind", action="append", default=[], metavar="DOMAIN=KIND",
@@ -180,9 +180,9 @@ def main():
     answers = [json.loads(l) for l in open(a.answers, encoding="utf-8") if l.strip()]
     facts = json.loads(pathlib.Path(a.facts).read_text(encoding="utf-8"))
     prompts = {}
-    if a.prompts:
-        data = json.loads(pathlib.Path(a.prompts).read_text(encoding="utf-8"))
-        prompts = {p["id"]: p for p in data.get("prompts", [])}
+    for path in a.prompts or []:
+        data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+        prompts.update({p["id"]: p for p in data.get("prompts", [])})
     print(json.dumps(census(answers, facts, prompts, a.all_prompts, a.min, overrides), indent=2))
 
 

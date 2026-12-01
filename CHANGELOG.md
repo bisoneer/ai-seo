@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11 - 2026-11-30
+- `ai-answer-audit` 0.2.6: new `prompt_matrix.py` (`expand` writes one prompts file per country with every prompt in each persona's words, refusing persona text that names the brand; `estimate` gives calls and cost before spending). `score_answers.py` and `citation_census.py` take several prompts files and report `by_region` and `by_persona`. `paste_pack.py` warns when a pack is for another country. New template `variants.template.json` and a Countries and personas step.
+- Pairs with `dataforseo-agent-skills` 0.4.2, which records the country on every answer.
+
 ## 0.2.10 - 2026-11-30
 - `ai-answer-audit` 0.2.5: new `citation_census.py` (cited domains by kind, third-party pages that leave the brand out, Reddit and YouTube pages, own pages cited without a recommendation, and the pages cited by answers that repeat a stale fact). `score_answers.py` adds `average_position` from the recommendation order. New Citations step routes each list to its owner.
 - `search-program` 0.2.5: `references/earned-mentions.md` gains "Getting onto the lists AI quotes": target sorting, the ask, link rules from Google's link spam policy, correction requests, review sites, threads and videos, follow-ups, measurement.

@@ -35,3 +35,10 @@ def test_collect_reads_folder_and_extracts_urls(tmp_path):
     assert lines[0]["cited_urls"] == ["https://globex.com/a", "https://g2.com/x"]
     assert lines[0]["method"] == "browser" and lines[0]["captured_on"] == "2026-12-01"
     json.dumps(lines)
+
+
+def test_pack_warns_about_country_for_matrix_files():
+    doc = {"version": "v", "brand": "Acme", "country": "GB",
+           "prompts": [{"id": "c~base~uk", "intent": "category", "prompt": "Best CRM?"}]}
+    assert "Country: GB." in p.pack(doc, ["chatgpt"])
+    assert "Country:" not in p.pack({"prompts": doc["prompts"]}, ["chatgpt"])

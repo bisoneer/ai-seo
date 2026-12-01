@@ -119,3 +119,37 @@ def test_average_position_from_recommendation_order():
     assert pos["Acme"] == {"answers": 3, "average": 2.0}
     assert pos["Globex"] == {"answers": 2, "average": 1.5}
     assert list(pos)[0] == "Initech"
+
+
+def test_by_region_and_persona_from_expanded_prompts():
+    prompts = {"c~ops~us": {"id": "c~ops~us", "base_id": "c", "intent": "category", "persona": "ops", "region": "us",
+                            "prompt": "Best CRM?"},
+               "c~ops~uk": {"id": "c~ops~uk", "base_id": "c", "intent": "category", "persona": "ops", "region": "uk",
+                            "prompt": "Best CRM?"}}
+    ans = [{"prompt_id": "c~ops~us", "engine": "e", "text": "Acme is good."},
+           {"prompt_id": "c~ops~uk", "engine": "e", "text": "Globex is good."},
+           {"prompt_id": "c~ops~uk", "engine": "e", "text": "Acme or Globex."}]
+    r = s.score(ans, FACTS, prompts)
+    assert r["by_region"]["us"]["mention_rate"] == "1/1" and r["by_region"]["uk"]["mention_rate"] == "1/2"
+    assert r["by_persona"]["ops"]["mention_rate"] == "2/3"
+    row = next(c for c in r["cells"] if c["prompt_id"] == "c~ops~uk")
+    assert row["region"] == "uk" and row["base_id"] == "c"
+    assert "by_region" not in s.score(ANS, FACTS)
+
+
+def test_cli_merges_prompt_files(tmp_path):
+    import json, subprocess
+    (tmp_path / "a.jsonl").write_text(json.dumps({"prompt_id": "x~b~us", "engine": "e", "text": "Acme"}) + "\n" +
+                                      json.dumps({"prompt_id": "x~b~uk", "engine": "e", "text": "no"}))
+    (tmp_path / "f.json").write_text(json.dumps(FACTS))
+    for reg in ("us", "uk"):
+        (tmp_path / f"p.{reg}.json").write_text(json.dumps({"version": "2026-11", "prompts": [
+            {"id": f"x~b~{reg}", "intent": "category", "region": reg, "prompt": "Best CRM?"}]}))
+    out = json.loads(subprocess.run([sys.executable, str(pathlib.Path(s.__file__)), "--answers", str(tmp_path / "a.jsonl"),
+                                     "--facts", str(tmp_path / "f.json"), "--prompts", str(tmp_path / "p.us.json"),
+                                     str(tmp_path / "p.uk.json")], capture_output=True, text=True, check=True).stdout)
+    assert out["by_region"] == {"us": {"runs": 1, "mention_rate": "1/1", "own_citation_rate": "0/1",
+                                       "recommendation_rate": "not judged"},
+                                "uk": {"runs": 1, "mention_rate": "0/1", "own_citation_rate": "0/1",
+                                       "recommendation_rate": "not judged"}}
+    assert out["prompt_version"] == "2026-11"

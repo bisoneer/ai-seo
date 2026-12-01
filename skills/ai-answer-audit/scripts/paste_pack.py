@@ -33,6 +33,10 @@ def pack(prompts, engines):
            "Paste only the prompt text, never the brand or the reason you are asking.",
            "Save the answer with its source links to aeo/pasted/<engine>/<id>.md "
            "(run 2: <id>__2.md, run 3: <id>__3.md).", ""]
+    if prompts.get("country"):
+        out[-1:-1] = [f"Country: {prompts['country']}. A browser shows answers for where the sampler is. Run these "
+                      "from that country, or use the API with --country; never label a run with a country it "
+                      "was not run from."]
     for title, group in (("Discovery", discovery), ("Branded", branded)):
         if not group:
             continue
