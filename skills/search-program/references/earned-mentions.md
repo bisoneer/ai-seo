@@ -41,8 +41,15 @@ Start from `ai-answer-audit` `citation_census.py`: `outreach` lists third-party 
 7. **Follow-ups.** One follow-up after 7 to 10 days, then stop. Record replies and outcomes in `aeo/outreach.md`.
 8. **Measure.** After the next monthly sample, re-run the census. A target page that changed shows the client in `mention_us`; an answer that changed shows it in `score_answers.py`. Report each separately; one month of movement is not a trend.
 
+## Platforms, Favorites, and Search profile
+Google's own advice for AI answers includes being present beyond the website [S:g-blog-ai-search-conversation]. Check these once per engagement:
+- **Video and social platforms.** Where the census shows YouTube or social posts cited for buyer questions, publishing there is part of the work, and first-hand posts on platforms can appear in Google's AI answers [S:g-blog-ai-search-conversation]. Ask the user to add those accounts in Search Console as platform properties (YouTube, Instagram, TikTok, and X are supported) to see their Search and AI numbers [S:g-gsc-platform-properties].
+- **Favorites.** Google merged Preferred Sources and Discover Follows into Favorites. For people who favorite a site, its pages are more likely to show as a supporting link in AI Mode and AI Overviews, and in Top Stories, with a "Favorite" badge [S:g-favorites]. Rules: domains and subdomains only, not subfolders; the site must be included in Search generative AI features in Search Console; first check the site appears in the favorites tool. The ways to ask for it are Google's button (a script tag plus one element, a site-wide code change that needs approval and a developer ticket) or a plain link to the favorites tool in newsletters and social posts [S:g-favorites]. It only affects people who choose the site, so it helps returning readers, not new reach. Worth it for publishers and sites with a loyal audience; low priority for lead-generation sites, where the newsletter link is enough.
+- **Search profile.** Google says a claimed Search profile gathers a brand's accounts, videos, and posts in one place [S:g-blog-ai-search-conversation]. If one exists for the client, keep it consistent with `brand-facts.json`.
+
 ## Measure (after 60 to 90 days)
 - Citations by prompt in `ai-answer-audit`.
+- Impression share bands for the target query groups in the Search Console Insights report [S:g-blog-genai-insights].
 - New linking domains in the GSC Links report.
 - Unlinked mentions found by search.
 - One spike is not causation; compare with the same period before.

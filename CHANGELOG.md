@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.17 - 2026-12-01
+Google's 2026-12-01 Search Console and AI search announcements (checked against Google's blog and help pages, prompted by a Marie Haynes post).
+- `search-console` 0.2.5: the Generative AI performance report now has clicks and CTR, not only impressions. The Insights report's new Generative AI features card shows query groups with an impression share band; the skill now reads it and treats a core topic in a low band, or missing, as a lead. Asks about platform properties (YouTube, Instagram, TikTok, X) and property groups.
+- `search-program` 0.2.8: AI clicks are reported as part of Web traffic; impressions and impression share as visibility. The earned-mentions playbook gains a section on video and social platforms, Google's new Favorites (formerly Preferred Sources), and the Search profile, and measures impression share for target query groups.
+- `ai-answer-audit` 0.2.8: uses Insights query groups and impression share to choose and check prompts.
+- Sources: added `g-blog-ai-search-conversation`, `g-blog-genai-insights`, `g-gsc-insights`, `g-gsc-platform-properties`, `g-favorites`; re-read `g-gsc-genai-report` and `g-ai-optimization-guide`.
+
 ## 0.2.16 - 2026-12-01
 - `technical-audit` 0.2.6: `page_drift.py compare` reports a baseline URL that wasn't in this run as info ("not checked this run"), not critical. Checking a few pages against a full baseline flagged every other page as critical, though a broken page already shows up as a status change.
 

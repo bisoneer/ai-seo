@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.7
+  version: 0.2.8
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass); wespreadjam/openaeo:skills/openaeo/SKILL.md (measuring AI referrals in analytics and a "how did you hear about us" option)
@@ -69,7 +69,7 @@ Score every finding before it goes in a report. Sort by the score, not by the or
 
 ## Evidence rules
 - GSC average position is impression-weighted, not a rank. Query rows hide anonymized queries, so they never sum to page totals [S:g-gsc-searchanalytics]. The last 2 to 3 days are incomplete; use final data for trends.
-- AI Overviews and AI Mode traffic is inside the GSC Performance report, "Web" search type [S:g-ai-features]. Their impressions also have their own Generative AI performance report, by page, country, date, and device (no queries, no API) [S:g-gsc-genai-report]. Report those impressions next to clicks, never as traffic.
+- AI Overviews and AI Mode traffic is inside the GSC Performance report, "Web" search type [S:g-ai-features]. They also have their own Generative AI performance report with clicks, impressions, and CTR by page, country, date, and device (no queries, no API) [S:g-gsc-genai-report], and the Insights report shows the query groups behind them with an impression share band [S:g-blog-genai-insights]. Report AI clicks as part of Web traffic, not on top of it, and report impressions and impression share as visibility, not traffic.
 - AI answer results are sampled observations with prompts, engines, and dates attached, never a rank.
 - Before blaming or crediting a change, check tracking, then indexing and technical changes, then confirmed Google updates [S:g-search-updates] [S:g-status-dashboard], then SERP layout, then competitors [S:g-traffic-drops]. For the update check run `python3 scripts/google_updates.py window --start <first day of the change> --end <last day>`; it lists every dashboard incident (core, spam, and other ranking updates, plus crawling, indexing, and serving problems) that overlaps those dates. An overlap is a candidate cause, not proof: compare the affected pages and queries with what the update targets before saying so.
 - After a core update, wait at least a full week after the dashboard marks it complete, then compare that week with a week before the update began [S:g-core-updates]. Judging mid-rollout reads noise as a result.
@@ -136,4 +136,4 @@ Every external claim in these skills cites a source id like `[S:g-ai-features]` 
 - Each fix has a verification step and a date to check (GSC changes need 2 to 4 weeks of final data).
 
 ## Sources
-- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide] [S:ga4-default-channels] [S:ga4-custom-channels] [S:ga4-direct] [S:oai-business-hub] [S:g-ranking-systems] [S:g-core-updates] [S:g-search-central-blog]
+- [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide] [S:ga4-default-channels] [S:ga4-custom-channels] [S:ga4-direct] [S:oai-business-hub] [S:g-ranking-systems] [S:g-core-updates] [S:g-search-central-blog] [S:g-blog-genai-insights] [S:g-favorites] [S:g-blog-ai-search-conversation] [S:g-gsc-platform-properties]

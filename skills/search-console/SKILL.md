@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library); a Google Search Console OAuth token in GSC_ACCESS_TOKEN; optional Bing Webmaster API key in BING_WEBMASTER_API_KEY; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.4
+  version: 0.2.5
   tags: seo, google-search-console, bing-webmaster-tools, url-inspection, indexnow, measurement
   related_skills: search-program, content-opportunities, technical-audit
   provenance: nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of pairing Search Analytics pulls with URL Inspection on top pages); AgriciDaniel/claude-seo:scripts/bing_webmaster.py (idea of a read-only Bing Webmaster API client, ideas only with no code or text used)
@@ -26,7 +26,8 @@ Don't use for: deciding what to fix from the data (`content-opportunities`), cra
 ## Prerequisites
 - GSC: the user's account has access to the property. A short-lived OAuth access token with the `webmasters.readonly` scope in `GSC_ACCESS_TOKEN` (from the user's OAuth client, a connector, or `gcloud auth print-access-token` with the right scopes). Never write the token to a file or a message.
 - No API access: ask the user for Performance report exports (Queries, Pages, Dates) and Page indexing exports, and work from those.
-- AI features: the Generative AI performance report export (Pages and Dates tabs) and the value under Settings > Search generative AI (include, exclude, or inherit). Neither is in the API.
+- AI features: the Generative AI performance report export (Pages, Countries, Devices, Dates), the Generative AI features card in the Insights report (query groups and impression share; read or screenshot it, there is no export or API), and the value under Settings > Search generative AI (include, exclude, or inherit). None of these is in the API.
+- Social and video: if the brand has YouTube, Instagram, TikTok, or X accounts, ask whether they are added as platform properties in Search Console [S:g-gsc-platform-properties]. Verified web and platform properties of the same brand appear together as a property group with a combined overview [S:g-blog-genai-insights].
 - Bing: an API key in `BING_WEBMASTER_API_KEY`. The user makes it in Bing Webmaster Tools under Settings > API Access; there is one key per user [S:bing-wmt-api-access]. Without a key, use Webmaster Tools exports (Search Performance, Site Explorer, URL Inspection), or the user reads the screens with you.
 
 ## How to Run
@@ -57,7 +58,8 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
    - Average position is impression-weighted across every query and SERP feature. Filter to a page and a query before reading it as a position.
    - Anonymized queries are dropped from query rows, so query totals never match page totals.
    - Recent days are incomplete. `--fresh` includes them; never call a trend on them.
-   - AI Overviews and AI Mode appearances are counted in the "Web" search type with everything else [S:g-ai-features]. The Generative AI performance report (Performance > Generative AI) shows them on their own: impressions by page, country, date, and device, with an export button and the usual 1,000-row table limit [S:g-gsc-genai-report]. It has no query dimension, and the Search Analytics API documents no AI type or filter [S:g-gsc-searchanalytics], so ask the user for that report's export. No report usually means too few AI impressions, or the site is excluded in Settings > Search generative AI.
+   - AI Overviews and AI Mode appearances are counted in the "Web" search type with everything else [S:g-ai-features]. The Generative AI performance report (Performance > Generative AI) shows them on their own: clicks, impressions, and CTR by page, country, date, and device, filterable to text or multimodal searches, with an export button and the usual 1,000-row table limit [S:g-gsc-genai-report]. It has no query dimension, and the Search Analytics API documents no AI type or filter [S:g-gsc-searchanalytics], so ask the user for that report's export. No report usually means too few AI impressions, or the site is excluded in Settings > Search generative AI.
+   - Queries behind AI appearances are only shown as query groups (similar queries grouped, never single queries) on the Insights report's Generative AI features card: top, trending up, and trending down groups, each with impressions and, from 100 impressions up, an impression share band (0-20% up to 80-100%) [S:g-blog-genai-insights] [S:g-gsc-insights]. The Insights report is still rolling out, so some properties don't have it yet [S:g-gsc-insights]. Impression share is the share of AI responses for that group that linked the site at least once. A core topic in a low band is a content lead; a core topic missing from the groups is a gap [S:g-ai-optimization-guide].
    - Impressions with no clicks can mean a SERP feature, an AI Overview, a low rank, or a weak snippet. Check the live SERP before recommending anything.
 4. **Inspect money pages.** Run `inspect` on `urls-priority.txt`. The API has per-property daily quotas [S:g-gsc-limits], so inspect money pages and samples, not whole sites [S:g-gsc-url-inspection]. Flag `canonical_mismatch`, any verdict other than PASS, and old `last_crawl` dates.
 5. **Diagnose drops** in this order: tracking, indexing and technical changes, confirmed updates [S:g-search-updates], SERP layout and AI features, competitors [S:g-traffic-drops]. Done when each step has a note, even "checked, nothing found".
@@ -78,4 +80,4 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 - The output JSON records `site`, `start`, `end`, `dimensions`, `data_state`, and filter; the report quotes them.
 
 ## Sources
-- [S:g-gsc-searchanalytics] [S:g-gsc-url-inspection] [S:g-ai-features] [S:g-search-updates] [S:g-traffic-drops] [S:bing-guidelines] [S:bing-wmt-docs] [S:indexnow] [S:g-gsc-genai-report] [S:bing-wmt-api-access] [S:bing-wmt-api-methods]
+- [S:g-gsc-searchanalytics] [S:g-gsc-url-inspection] [S:g-ai-features] [S:g-search-updates] [S:g-traffic-drops] [S:bing-guidelines] [S:bing-wmt-docs] [S:indexnow] [S:g-gsc-genai-report] [S:g-blog-genai-insights] [S:g-gsc-insights] [S:g-gsc-platform-properties] [S:g-ai-optimization-guide] [S:bing-wmt-api-access] [S:bing-wmt-api-methods]

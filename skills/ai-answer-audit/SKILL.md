@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; a real browser or AI vendor API keys to sample answers.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.7
+  version: 0.2.8
   tags: aeo, ai-visibility, chatgpt, perplexity, claude, gemini, grok, ai-overviews, citations
   related_skills: search-program, brand-facts, ai-crawler-access, query-research, dataforseo, profound
   provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder); nowork-studio/notfair-plugin:skills/geo-optimizer/SKILL.md (idea of tracking a fixed prompt set across AI engines); wespreadjam/openaeo:skills/openaeo/SKILL.md (sampling from a clean folder, app vs API spot checks, buyer-word prompts, open ground, untracked competitors, same-name confusion, paste pack); graphed-inc/marketing-skills:skills/ai-search/SKILL.md (fan-out query counts, dead cited pages, before and after a fix, competitors as businesses only, ideas only with no code or text used)
@@ -39,7 +39,7 @@ Don't use for: crawler access (`ai-crawler-access`), fixing facts (`brand-facts`
 - Paste pack, for no API budget (records method `browser`). `paste_pack.py pack` prints every prompt ready to paste into each app; save each answer with its sources as `aeo/pasted/<engine>/<prompt_id>.md` (`<prompt_id>__2.md` for run 2), then `paste_pack.py collect` writes the `answers.jsonl` lines.
 - `api`: vendor APIs with web search enabled: OpenAI's web search tool [S:oai-web-search-tool], Anthropic's web search tool [S:anthropic-web-search-tool], xAI's web search tool for Grok, which returns citations [S:xai-web-search] [S:xai-citations]. API answers differ from the consumer apps; never mix methods in one rate.
 - `api` through DataForSEO: `dataforseo` samples ChatGPT, Claude, Gemini, and Perplexity at volume and converts the answers to this file's format with engine `<engine>-api`. Vendor panels such as `profound` or Ahrefs Brand Radar are separate measurements; report them beside these rates, never inside them.
-- Google AI Overviews and AI Mode: capture in a browser. Their traffic is inside GSC "Web" totals [S:g-ai-features], and their impressions by page are in the Generative AI performance report [S:g-gsc-genai-report]. That report has no queries, so the prompts and the answer text still come from the SERP. Google picks links from ranked results plus related "fan-out" searches, then links pages that corroborate the answer [S:g-gen-ai-attribution].
+- Google AI Overviews and AI Mode: capture in a browser. Their traffic is inside GSC "Web" totals [S:g-ai-features], and their clicks and impressions by page are in the Generative AI performance report [S:g-gsc-genai-report]. The Insights report adds query groups with an impression share band, which is Google's own measure of how often AI answers on a topic link the site [S:g-blog-genai-insights]. Use those groups to choose and check prompts. Neither shows single queries or answer text, so the prompts and answers still come from the SERP. Google picks links from ranked results plus related "fan-out" searches, then links pages that corroborate the answer [S:g-gen-ai-attribution].
 - ChatGPT search shows sources and links when it searches the web [S:oai-chatgpt-search].
 - ChatGPT Business Hub: once the business profile is claimed, OpenAI reports its own mention and website click counts. For an online business its mention means ChatGPT referenced the website, not just the name [S:oai-business-hub]. It is first-party data with a different definition: report it beside these rates (`search-program`), never inside them.
 
@@ -102,4 +102,4 @@ Score output:
 - The report table rows match `score_answers.py` output exactly.
 
 ## Sources
-- [S:oai-web-search-tool] [S:anthropic-web-search-tool] [S:xai-web-search] [S:xai-citations] [S:g-ai-features] [S:oai-chatgpt-search] [S:g-gsc-genai-report] [S:g-gen-ai-attribution] [S:oai-business-hub] [S:g-ai-optimization-guide]
+- [S:oai-web-search-tool] [S:anthropic-web-search-tool] [S:xai-web-search] [S:xai-citations] [S:g-ai-features] [S:oai-chatgpt-search] [S:g-gsc-genai-report] [S:g-gen-ai-attribution] [S:oai-business-hub] [S:g-ai-optimization-guide] [S:g-blog-genai-insights]

@@ -829,9 +829,9 @@
         "ai-search"
       ],
       "final_url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
-      "last_updated": "2026-07-10",
-      "fingerprint": "sha256:d00f56b52bb6fcb0",
-      "checked_on": "2026-11-30"
+      "last_updated": "2026-12-01",
+      "fingerprint": "sha256:778d2e2182a596e0",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-gen-ai-attribution",
@@ -859,8 +859,8 @@
       ],
       "final_url": "https://support.google.com/webmasters/answer/16984139",
       "last_updated": null,
-      "fingerprint": "sha256:ed7d887e08dadf17",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:05d25ec09dcd4227",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-gsc-genai-control",
@@ -1075,6 +1075,79 @@
       "final_url": "https://developer.chrome.com/docs/crux/history-api",
       "last_updated": "2025-04-11",
       "fingerprint": "sha256:102e68310ddef1f4",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "g-blog-ai-search-conversation",
+      "publisher": "Google",
+      "title": "How to be heard within the AI search conversation",
+      "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+      "kind": "official",
+      "topics": [
+        "ai-search"
+      ],
+      "final_url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+      "last_updated": null,
+      "fingerprint": "sha256:79d21bacab5eab22",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "g-blog-genai-insights",
+      "publisher": "Google",
+      "title": "Deeper insights into your Search generative AI and property group performance in Search Console",
+      "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+      "kind": "official",
+      "topics": [
+        "measurement",
+        "ai-search"
+      ],
+      "final_url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+      "last_updated": null,
+      "fingerprint": "sha256:1518e99cc6f38fba",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "g-gsc-insights",
+      "publisher": "Google",
+      "title": "Search Console Insights report",
+      "url": "https://support.google.com/webmasters/answer/16308503",
+      "kind": "official",
+      "topics": [
+        "measurement",
+        "ai-search"
+      ],
+      "final_url": "https://support.google.com/webmasters/answer/16308503",
+      "last_updated": null,
+      "fingerprint": "sha256:bafd143020def61f",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "g-gsc-platform-properties",
+      "publisher": "Google",
+      "title": "Platform properties in Search Console",
+      "url": "https://support.google.com/webmasters/answer/17148418",
+      "kind": "official",
+      "topics": [
+        "measurement",
+        "ai-search"
+      ],
+      "final_url": "https://support.google.com/webmasters/answer/17148418",
+      "last_updated": null,
+      "fingerprint": "sha256:483f52840fa46c7d",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "g-favorites",
+      "publisher": "Google",
+      "title": "Help your readers find your site through favorites in Google Search",
+      "url": "https://developers.google.com/search/docs/appearance/favorites",
+      "kind": "official",
+      "topics": [
+        "ai-search"
+      ],
+      "final_url": "https://developers.google.com/search/docs/appearance/favorites",
+      "last_updated": "2026-12-01",
+      "fingerprint": "sha256:f8c357d0c6c0f3a2",
       "checked_on": "2026-12-01"
     }
   ]
