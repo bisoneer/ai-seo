@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5 - 2026-12-01
+- `reference/corrections.md` no longer treats Google as the judge of AI answers in general. I removed the entries on structured data and llms.txt for AI (only Google had spoken, and Bing says structured data may help Copilot grounding), folded the passage length claim into the GEO paper entry, and added Bing's guidelines on word count, titles, and JavaScript.
+- Footnotes now give one entry per project, with that project's last update date and links to every cited line at its latest commit.
+
 ## 0.3.4 - 2026-12-01
 - Removed the "What this does, in plain English" heading from the top of the README, the reference page, and the corrections page; the intro now sits right under the title. The validator flags headings that describe themselves instead of naming the content.
 
