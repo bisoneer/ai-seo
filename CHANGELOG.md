@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.16 - 2026-12-01
+- `technical-audit` 0.2.6: `page_drift.py compare` reports a baseline URL that wasn't in this run as info ("not checked this run"), not critical. Checking a few pages against a full baseline flagged every other page as critical, though a broken page already shows up as a status change.
+
 ## 0.2.15 - 2026-12-01
 Ideas from AgriciDaniel/claude-seo (MIT), rebuilt as stdlib scripts from Microsoft's and Google's API documentation; see NOTICE.md.
 - `search-console` 0.2.4: new `bing_wmt.py` reads Bing Webmaster Tools with an API key in `BING_WEBMASTER_API_KEY`: sites, daily traffic, queries and pages (summed over `--since`, position weighted by impressions, `--striking`), queries for one page and pages for one query, URL info for money pages, crawl stats, crawl issues, and inbound link counts. Read-only calls only, and the key is never printed.

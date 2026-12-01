@@ -45,8 +45,14 @@ def test_status_redirect_and_missing_url():
     got = {(c["url"], c["field"]): c["severity"] for c in r["changes"]}
     assert got[("https://x.com/pricing", "status")] == "critical"
     assert got[("https://x.com/old", "final_url")] == "critical"
-    assert got[("https://x.com/c", "url")] == "critical"
+    assert got[("https://x.com/c", "url")] == "info"
     assert got[("https://x.com/new", "url")] == "info"
+
+
+def test_subset_run_raises_no_critical():
+    base = {"pages": [_page(), _page(url="https://x.com/c")]}
+    r = d.compare(base, {"pages": [_page()]})
+    assert r["counts"] == {"critical": 0, "high": 0, "medium": 0, "info": 1}
 
 
 def test_jsonld_and_size_shifts():

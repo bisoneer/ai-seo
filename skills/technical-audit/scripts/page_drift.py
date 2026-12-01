@@ -9,10 +9,10 @@ The last form takes a fresh snapshot and compares it in one step (add --save FIL
 Per page: status, final URL after redirects, canonical, meta and header robots, title, meta
 description, H1s, JSON-LD types and parse errors, word count, internal link count.
 Changes are graded by what they can do to search, not by page quality:
-  critical  page gone or erroring, new redirect, noindex added, canonical moved, URL dropped
+  critical  page gone or erroring, new redirect, noindex added, canonical moved
   high      title or H1 changed, JSON-LD types removed, new JSON-LD parse errors
   medium    description changed, word count or internal links moved 20% or more
-  info      noindex removed, JSON-LD types added, URL added
+  info      noindex removed, JSON-LD types added, URL added, URL not checked this run
 compare exits 1 when anything is critical, so a scheduled run can flag it. Raw HTML only (no JS):
 a change on a JavaScript-built page must be confirmed in a rendered browser before it is reported.
 Sequential, 1 second gap.
@@ -139,8 +139,8 @@ def compare(base, cur):
     changes = []
     for k, p in old.items():
         if k not in new:
-            changes.append({"url": p["url"], "severity": "critical", "field": "url", "before": p["url"],
-                            "after": None, "note": "URL is missing from the current snapshot."})
+            changes.append({"url": p["url"], "severity": "info", "field": "url", "before": p["url"],
+                            "after": None, "note": "Not checked this run (not in the current URL list)."})
         else:
             changes.extend(diff_page(p, new[k]))
     for k, p in new.items():
