@@ -11,8 +11,9 @@ Earlier vendor skills shaped some ideas: section order, a checklist item, a meas
 | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | MIT | Copyright (c) 2026 Zubair Trabzada | `989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c` |
 | [wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) | MIT | Copyright (c) 2026 openaeo contributors | `7a580e6483da95d94522f4256ea52c9a9561b562` |
 | [graphed-inc/marketing-skills](https://github.com/graphed-inc/marketing-skills) | MIT | Copyright (c) 2026 Graphed Inc. | `a06d78a49b3e1aa7f566c567234ffeef8436511e` |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | MIT | Copyright (c) 2026 agricidaniel | `b209a0976b2bf5b1363c537c2505a53c2680316f` |
 
-All five projects are MIT licensed. If text from any of them is ever quoted here, the quote must be marked, the source file named in the skill's `metadata.provenance`, and the upstream copyright and permission notice added to this file.
+All six projects are MIT licensed. If text from any of them is ever quoted here, the quote must be marked, the source file named in the skill's `metadata.provenance`, and the upstream copyright and permission notice added to this file.
 
 ## Documentation sources
 

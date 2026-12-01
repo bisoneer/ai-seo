@@ -2,13 +2,13 @@
 name: search-console
 description: "Use when pulling GSC or Bing Webmaster data. Read it right."
 license: MIT
-compatibility: Python 3 (standard library); a Google Search Console OAuth token in GSC_ACCESS_TOKEN; web access.
+compatibility: Python 3 (standard library); a Google Search Console OAuth token in GSC_ACCESS_TOKEN; optional Bing Webmaster API key in BING_WEBMASTER_API_KEY; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.3
+  version: 0.2.4
   tags: seo, google-search-console, bing-webmaster-tools, url-inspection, indexnow, measurement
   related_skills: search-program, content-opportunities, technical-audit
-  provenance: nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of pairing Search Analytics pulls with URL Inspection on top pages)
+  provenance: nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of pairing Search Analytics pulls with URL Inspection on top pages); AgriciDaniel/claude-seo:scripts/bing_webmaster.py (idea of a read-only Bing Webmaster API client, ideas only with no code or text used)
 ---
 
 # Search Console
@@ -27,7 +27,7 @@ Don't use for: deciding what to fix from the data (`content-opportunities`), cra
 - GSC: the user's account has access to the property. A short-lived OAuth access token with the `webmasters.readonly` scope in `GSC_ACCESS_TOKEN` (from the user's OAuth client, a connector, or `gcloud auth print-access-token` with the right scopes). Never write the token to a file or a message.
 - No API access: ask the user for Performance report exports (Queries, Pages, Dates) and Page indexing exports, and work from those.
 - AI features: the Generative AI performance report export (Pages and Dates tabs) and the value under Settings > Search generative AI (include, exclude, or inherit). Neither is in the API.
-- Bing: Webmaster Tools exports (Search Performance, Site Explorer, URL Inspection), or the user reads the screens with you.
+- Bing: an API key in `BING_WEBMASTER_API_KEY`. The user makes it in Bing Webmaster Tools under Settings > API Access; there is one key per user [S:bing-wmt-api-access]. Without a key, use Webmaster Tools exports (Search Performance, Site Explorer, URL Inspection), or the user reads the screens with you.
 
 ## How to Run
 Set `S` to this skill's `scripts` folder and run these from the engagement folder in a shell.
@@ -42,6 +42,13 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 | `python3 $S/gsc_query.py query ... --countries DEU AUT CHE --devices MOBILE` | Several countries or devices in one request (3-letter country codes) |
 | `python3 $S/gsc_query.py query ... --type webMultimodal --dimensions page` | Google Lens, Circle to Search, and image upload traffic |
 | `python3 $S/gsc_query.py inspect --site sc-domain:HOST --url-file urls-priority.txt > seo/gsc/inspect.json` | URL Inspection verdict, coverage, canonicals, last crawl |
+| `python3 $S/bing_wmt.py sites` | Sites the Bing key can read, and whether each is verified |
+| `python3 $S/bing_wmt.py traffic --site https://HOST/ --since A > seo/bing/traffic.json` | Daily Bing clicks and impressions |
+| `python3 $S/bing_wmt.py queries --site https://HOST/ --since A --striking 5 20 100 > seo/bing/queries.json` | Bing queries summed over the window, plus positions 5 to 20 |
+| `python3 $S/bing_wmt.py pages --site https://HOST/ --since A > seo/bing/pages.json` | Bing clicks and impressions by page |
+| `python3 $S/bing_wmt.py page-queries --site https://HOST/ --page URL` / `query-pages ... --query "Q"` | Queries for one page, or pages for one query |
+| `python3 $S/bing_wmt.py url-info --site https://HOST/ --url-file urls-priority.txt > seo/bing/url-info.json` | Bing's discovery date, last crawl, HTTP status, and clicks for each money page |
+| `python3 $S/bing_wmt.py crawl --site https://HOST/` / `issues` / `links` | Daily crawl and index counts, URLs with crawl issues, pages with inbound links |
 
 ## Procedure
 1. **Pick the window.** Default: last 28 complete days of final data vs the previous 28. Year over year when the business is seasonal. Done when both windows are written in the output file name and report.
@@ -54,7 +61,7 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
    - Impressions with no clicks can mean a SERP feature, an AI Overview, a low rank, or a weak snippet. Check the live SERP before recommending anything.
 4. **Inspect money pages.** Run `inspect` on `urls-priority.txt`. The API has per-property daily quotas [S:g-gsc-limits], so inspect money pages and samples, not whole sites [S:g-gsc-url-inspection]. Flag `canonical_mismatch`, any verdict other than PASS, and old `last_crawl` dates.
 5. **Diagnose drops** in this order: tracking, indexing and technical changes, confirmed updates [S:g-search-updates], SERP layout and AI features, competitors [S:g-traffic-drops]. Done when each step has a note, even "checked, nothing found".
-6. **Bing.** Compare Bing clicks and indexed counts with Google for money pages. Bing's index is used beyond bing.com (Microsoft Copilot, for one), so Bing-only indexing gaps are real findings. Bing's guidelines [S:bing-guidelines] render only in a browser; read them there before quoting them. IndexNow lets a site notify participating engines of changed URLs [S:indexnow]; recommend it, don't submit without approval.
+6. **Bing.** Run `bing_wmt.py traffic`, `queries`, `url-info` on `urls-priority.txt`, and `issues` [S:bing-wmt-api-methods]. Compare Bing clicks and indexed counts with Google for money pages; a money page Bing has never crawled, or crawled long ago, is a finding. Bing's index is used beyond bing.com (Microsoft Copilot, for one), so Bing-only indexing gaps are real findings. Bing's guidelines [S:bing-guidelines] render only in a browser; read them there before quoting them. IndexNow lets a site notify participating engines of changed URLs [S:indexnow]; recommend it, don't submit without approval.
 
 ## Pitfalls
 - A GSC property can be domain (`sc-domain:example.com`) or URL prefix (`https://www.example.com/`); data differs. Name which.
@@ -62,10 +69,13 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 - `--branded` returns no rows for properties Google hasn't classified (too little volume, or not a top-level property), and has no data before 2026-02-21. No rows means "not available", not "no branded traffic" [S:g-gsc-searchanalytics].
 - `gsc_query.py` sleeps 1 second between inspections. Don't parallelize; respect quota.
 - Exports from the UI cap at 1,000 rows. Say so when working from exports.
+- Bing query and page stats refresh weekly and arrive as dated rows; `--since` picks the window. Daily traffic counts web, chat, news, images, videos, and knowledge panel together from 2023-03-24 on [S:bing-wmt-api-methods]. Don't line Bing's window up against GSC's without saying how the dates differ.
+- Bing's API takes the key as a URL parameter. `bing_wmt.py` never prints request URLs; don't add debug output that does.
+- `--site` must match the site exactly as verified in Bing (scheme, `www`, trailing slash). Run `sites` first when a call fails.
 
 ## Verification
 - `cd $S && pytest -q` passes.
 - The output JSON records `site`, `start`, `end`, `dimensions`, `data_state`, and filter; the report quotes them.
 
 ## Sources
-- [S:g-gsc-searchanalytics] [S:g-gsc-url-inspection] [S:g-ai-features] [S:g-search-updates] [S:g-traffic-drops] [S:bing-guidelines] [S:bing-wmt-docs] [S:indexnow] [S:g-gsc-genai-report]
+- [S:g-gsc-searchanalytics] [S:g-gsc-url-inspection] [S:g-ai-features] [S:g-search-updates] [S:g-traffic-drops] [S:bing-guidelines] [S:bing-wmt-docs] [S:indexnow] [S:g-gsc-genai-report] [S:bing-wmt-api-access] [S:bing-wmt-api-methods]

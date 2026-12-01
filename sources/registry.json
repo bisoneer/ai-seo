@@ -1020,6 +1020,62 @@
       "last_updated": "2026-08-20",
       "fingerprint": "sha256:67ccbf6b41bd2ac7",
       "checked_on": "2026-12-01"
+    },
+    {
+      "id": "bing-wmt-api-access",
+      "publisher": "Microsoft",
+      "title": "Getting access to the Bing Webmaster API",
+      "url": "https://learn.microsoft.com/en-us/bingwebmaster/getting-access",
+      "kind": "official",
+      "topics": [
+        "measurement"
+      ],
+      "final_url": "https://learn.microsoft.com/en-us/bingwebmaster/getting-access",
+      "last_updated": null,
+      "fingerprint": "sha256:8a876d9cb6d8348e",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "bing-wmt-api-methods",
+      "publisher": "Microsoft",
+      "title": "IWebmasterApi interface (Bing Webmaster API methods)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi?view=bing-webmaster-dotnet",
+      "kind": "official",
+      "topics": [
+        "measurement"
+      ],
+      "final_url": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi?view=bing-webmaster-dotnet",
+      "last_updated": null,
+      "fingerprint": "sha256:6dced9b5a9560e6e",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "crux-api",
+      "publisher": "Google (Chrome)",
+      "title": "CrUX API",
+      "url": "https://developer.chrome.com/docs/crux/api",
+      "kind": "official",
+      "topics": [
+        "performance"
+      ],
+      "final_url": "https://developer.chrome.com/docs/crux/api",
+      "last_updated": "2026-11-11",
+      "fingerprint": "sha256:c892572765ecd294",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "crux-history-api",
+      "publisher": "Google (Chrome)",
+      "title": "CrUX History API",
+      "url": "https://developer.chrome.com/docs/crux/history-api",
+      "kind": "official",
+      "topics": [
+        "performance"
+      ],
+      "final_url": "https://developer.chrome.com/docs/crux/history-api",
+      "last_updated": "2025-04-11",
+      "fingerprint": "sha256:102e68310ddef1f4",
+      "checked_on": "2026-12-01"
     }
   ]
 }
