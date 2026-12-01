@@ -1,7 +1,5 @@
 # ai-seo
 
-## What this does, in plain English
-
 When people look for a product or a service, they search Google or ask an AI assistant like ChatGPT. This collection teaches an AI assistant that can work on your computer, such as Claude Code, Cursor, Codex, or Hermes Agent, how to do the work that gets a business found in both places: checking the website for problems, finding what customers ask, correcting wrong information about the company, and checking what AI assistants say about it.
 
 You install it once, then ask in everyday words, for example "why isn't our pricing page showing up in Google?" or "does ChatGPT recommend us?". The assistant follows the matching skill step by step, shows its evidence, and tells you what to fix first. It reports and recommends. It does not change your website unless you approve each change.

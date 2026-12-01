@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.4 - 2026-12-01
+- Removed the "What this does, in plain English" heading from the top of the README, the reference page, and the corrections page; the intro now sits right under the title. The validator flags headings that describe themselves instead of naming the content.
+
 ## 0.3.3 - 2026-12-01
 - New `reference/corrections.md`: common SEO and AI search misconceptions I ran into while researching other projects (word count floors, passage lengths, GEO lift numbers, title length rules, structured data and llms.txt for AI, training versus search bots, Google-Extended, JavaScript, crawl budget, and routine disavow), each with what the official documentation says, a citation, and what my skills do instead. Footnotes point to the exact lines in each project at the version I read.
 

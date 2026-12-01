@@ -1,7 +1,5 @@
 # Corrections
 
-## What this is, in plain English
-
 While I researched other people's SEO and AI search skills, I kept running into the same advice that the official documentation says is wrong, or only partly right. This page lists those misconceptions, what the documentation actually says, and what I do instead.
 
 Each misconception has footnotes pointing to the exact lines where I saw it in another project, at the version I read. These are smart people, and their projects gave me many of the ideas I build on (see the [reference page](README.md)). They fix things too: claude-seo removed keyword density targets in an earlier release, and marketingskills stopped treating GPTBot and ClaudeBot as citation bots. I'm listing these so readers can check the source for themselves, not to score points.

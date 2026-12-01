@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-seo",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Cited, tested SEO and AI answer visibility (AEO) skills: technical audits, AI crawler access, Search Console, page reviews, structured data, query research, site structure, brand facts, and AI answer audits.",
   "author": {
     "name": "Justin Brock",
