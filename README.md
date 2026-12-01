@@ -48,20 +48,20 @@ Each tool has its own repo, named `<tool>-agent-skills`, so you only install the
 
 The small programs (scripts) in each skill need only Python 3, which most computers already have, and each one has its own tests.
 
-## How these skills are built
+## How I built these skills
 
 I wanted skills that go from data to a plan to the actual fix, not another reporting dashboard. So each one starts from real data (your own search numbers, crawls, and the tools' reports), turns it into a short list of what to do first, and writes the fix so a developer can ship it. I wanted it to work in any AI assistant, use small tested scripts wherever possible, and keep each paid tool in its own repo so you only install what you use.
 
-I also wanted every skill built from the official documentation. When someone else's project had a good idea, I went to Google's, Bing's, or the AI company's own docs and wrote my version from scratch. Each skill credits those people in its "Where the ideas came from" section.
+I also build every skill from the official documentation. When someone else's project had a good idea, I went to Google's, Bing's, or the AI company's own docs and wrote my version from scratch. Each skill credits those people in its "Where the ideas came from" section.
 
-Every fact about Google, AI companies, or a vendor links to the official page it came from, and the repo re-checks those pages so the skills get fixed when the facts change.
+I link every fact about Google, the AI companies, or a vendor to the official page it came from. A script re-checks those pages, so I know when to fix a skill because the facts changed.
 
-- Every claim about how a search engine, AI system, or vendor behaves cites the page it came from: `[S:<id>]` in the skill, resolved in `sources/registry.json` with the date the page was last checked.
-- `tools/check_sources.py` re-fetches every source and flags pages that changed or moved, so the skills are re-read when the documentation they rest on changes.
-- Common SEO and AEO folklore (keyword density targets, ideal word counts, LSI keywords, llms.txt or special markup as a ranking lever) is called out in the skills, citing the search engine's own statement where one exists. Tactics that risk a spam policy are flagged with the policy.
-- Each skill states when to use it, its steps (with a done condition wherever one can be checked), its pitfalls, and how to verify the result. Fixes are written for templates where possible, and as developer handoffs: URL pattern, current state, required state, how to check.
-- Scripts are Python 3 standard library only, take any credentials from environment variables, and have offline tests next to them. CI runs the validator (`tools/validate_skills.py`) and the tests on every push.
-- Ideas that came from other people's projects are credited in plain words in each skill's "Where the ideas came from" section, in `metadata.provenance`, and in [NOTICE.md](NOTICE.md). The validator checks that all three agree.
+- Every claim about how a search engine, AI system, or vendor behaves cites its source as `[S:<id>]`. The file `sources/registry.json` lists each source with its address and the date I last checked it.
+- `tools/check_sources.py` re-fetches every source and flags pages that changed or moved, so I re-read the skills that rest on them.
+- The skills call out common SEO and AEO folklore (keyword density targets, ideal word counts, LSI keywords, llms.txt or special markup as a ranking lever) and quote the search engine's own statement where one exists. When a tactic risks breaking a spam policy, the skill names the policy.
+- Each skill says when to use it, lists its steps (with a done check wherever one exists), warns about pitfalls, and shows how to verify the result. The skills write fixes for whole templates where they can, as handoffs a developer can ship: the URL pattern, what it does now, what it should do, and how to check.
+- The scripts use only Python 3's standard library, read credentials from environment variables, and come with offline tests. CI runs the validator (`tools/validate_skills.py`) and the tests on every push.
+- Each skill credits the people whose projects gave me an idea in three places: its "Where the ideas came from" section, `metadata.provenance`, and [NOTICE.md](NOTICE.md). The validator checks that all three agree.
 
 ## Install
 
