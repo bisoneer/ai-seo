@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.4
+  version: 0.2.5
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass); wespreadjam/openaeo:skills/openaeo/SKILL.md (measuring AI referrals in analytics and a "how did you hear about us" option)
@@ -103,7 +103,7 @@ Once the ChatGPT business profile is claimed (`brand-facts`), Business Hub shows
 - Discovery topics are grouped themes, not prompts. Use them to suggest new prompts for `ai-answer-audit` and pages for `query-research`, not as search volume.
 
 ## Earned mentions and original research
-AI answers and journalists cite specific, sourced numbers. When the answer audit shows competitors cited for facts the client could own, follow `references/earned-mentions.md`. No paid links, link exchanges, or scaled pages built to manipulate rankings [S:g-spam-policies].
+AI answers and journalists cite specific, sourced numbers. When the answer audit shows competitors cited for facts the client could own, or the citation census lists pages that leave the client out, follow `references/earned-mentions.md` (original research, and getting onto the lists AI quotes). No paid links, link exchanges, or scaled pages built to manipulate rankings [S:g-spam-policies].
 
 ## Keeping this set current
 Every external claim in these skills cites a source id like `[S:g-ai-features]` that resolves in the repo's `sources/registry.json`.

@@ -30,6 +30,17 @@ Links and AI citations are earned by publishing things worth citing. This file c
 - Reclaim unlinked brand mentions and broken links that pointed at the client.
 - No paid links without `rel="sponsored"`, no link exchanges, no mass guest posting for anchors (Google spam policies, `g-spam-policies` in the registry).
 
+## Getting onto the lists AI quotes
+Start from `ai-answer-audit` `citation_census.py`: `outreach` lists third-party pages that answers cite for buyer questions without naming the client; `community` lists the forum threads and videos they cite.
+1. **Sort the targets.** For each `outreach` page record in `aeo/outreach.md`: URL, kind (list article, review site, comparison, news, directory), answers citing it, competitors it recommends, last updated date, who writes or edits it, and how it takes submissions (form, email, none). Done when every page has an owner on the client side or is marked "skip" with a reason.
+2. **Check the client belongs there.** If the list's criteria don't fit the product, skip it. A pitch that doesn't fit wastes the relationship.
+3. **The ask.** One short email to the author or editor: what the product does in one sentence, who it is for and who it isn't for, 2 or 3 verified facts from `brand-facts.json` with their source pages, and an offer of access to try it. Never make coverage, a link, or a rating a condition. Sending someone a product in exchange for writing about it with a link is listed as link spam, and paid links must be marked `rel="sponsored"` or `rel="nofollow"` [S:g-spam-policies]. If a list sells placements, the client may buy one only if the link is marked that way and the listing is labeled as paid.
+4. **Wrong facts on a list.** If the page states an old price or a missing feature (`brand-facts` STALE on the captured page), send a correction request with the current fact and the page that proves it. That is a different email from a pitch; keep it to the correction.
+5. **Review sites** (G2, Capterra, and similar): claim the profile and keep it current (`brand-facts`). Ask real customers for reviews through the site's own process. Never write, buy, or filter reviews.
+6. **Threads and videos.** Where the census shows Reddit, Quora, or YouTube pages cited for a buyer question, a named employee answers in the thread, says where they work, and follows that community's rules; or the client publishes a video that answers the question better than the cited one. No fake accounts, no posting through third parties pretending to be customers. Google lists seeking inauthentic mentions among things not to do [S:g-ai-optimization-guide].
+7. **Follow-ups.** One follow-up after 7 to 10 days, then stop. Record replies and outcomes in `aeo/outreach.md`.
+8. **Measure.** After the next monthly sample, re-run the census. A target page that changed shows the client in `mention_us`; an answer that changed shows it in `score_answers.py`. Report each separately; one month of movement is not a trend.
+
 ## Measure (after 60 to 90 days)
 - Citations by prompt in `ai-answer-audit`.
 - New linking domains in the GSC Links report.
@@ -39,3 +50,4 @@ Links and AI citations are earned by publishing things worth citing. This file c
 ## Pitfalls
 - Small n with big claims gets torn apart. Publish ranges or confidence intervals when n is under 1,000.
 - Survey panels vary in quality. Disclose the panel source and screening.
+- Outreach volume is not the goal. Ten well-matched asks to pages AI already cites beat a hundred cold emails.

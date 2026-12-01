@@ -109,3 +109,13 @@ def test_compare_engines():
     rows = s.compare(s.score(ans, FACTS)["cells"], "chatgpt", "chatgpt-api")
     assert rows == [{"prompt_id": "p1", "chatgpt": {"mention_rate": "1/1", "brands": ["Acme", "Globex", "Initech"]},
                      "chatgpt-api": {"mention_rate": "0/1", "brands": ["Globex"]}, "differs": True}]
+
+
+def test_average_position_from_recommendation_order():
+    ans = [{"prompt_id": "p", "engine": "e", "text": "x", "recommended_brands": ["Globex", "Acme"]},
+           {"prompt_id": "p", "engine": "e", "text": "x", "recommended_brands": ["Acme"]},
+           {"prompt_id": "p", "engine": "e", "text": "x", "recommended_brands": ["Initech", "Globex", "Acme"]}]
+    pos = s.score(ans, FACTS)["recommendations"]["average_position"]
+    assert pos["Acme"] == {"answers": 3, "average": 2.0}
+    assert pos["Globex"] == {"answers": 2, "average": 1.5}
+    assert list(pos)[0] == "Initech"

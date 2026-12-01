@@ -7,6 +7,7 @@ Usage:
 answers.jsonl lines: {"prompt_id","engine","method","run","captured_on","text","cited_urls":[...]}
   optional human judgments: "recommended": true|false, or "recommended_brands": ["Globex", "Acme"]
   (every brand the answer presents as a good choice, in its order; [] when it recommends none).
+  Recommendation order gives each brand's average position (1 = recommended first).
 
 Prompts tagged "brand", or whose text names the brand, are branded: reported per prompt and per intent,
 but kept out of "headline" and "recommendations". A brand mention in a sentence holding one of the
@@ -76,6 +77,7 @@ def score(answers, facts, prompts=None):
 
     cells, cited = {}, collections.Counter()
     sov, first, untracked = collections.Counter(), collections.Counter(), collections.Counter()
+    positions = collections.defaultdict(list)
     judged_lists = open_ground = 0
     for a in answers:
         pid = a["prompt_id"]
@@ -109,6 +111,8 @@ def score(answers, facts, prompts=None):
                 sov.update(names)
                 if names:
                     first[names[0]] += 1
+                for i, b in enumerate(names, 1):
+                    positions[b].append(i)
                 untracked.update(n for n in names if n.lower() not in canon)
         c["domains"].update(doms)
         cited.update(urls)
@@ -139,6 +143,8 @@ def score(answers, facts, prompts=None):
             "open_ground": _rate(open_ground, judged_lists),
             "share_of_voice": {b: _rate(n, total) for b, n in sov.most_common()},
             "first_place": dict(first.most_common()),
+            "average_position": {b: {"answers": len(p), "average": round(sum(p) / len(p), 1)}
+                                 for b, p in sorted(positions.items(), key=lambda kv: (sum(kv[1]) / len(kv[1]), -len(kv[1])))},
             "untracked_competitors": {b: n for b, n in untracked.most_common() if n >= 2}})
     by_engine = {eng: {k: v for k, v in _summary(t).items() if k != "recommendation_rate"}
                  for eng, t in engines.items()}

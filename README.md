@@ -22,10 +22,10 @@ Words you will see:
 | [`page-review`](skills/page-review/SKILL.md) | Looks at one page next to the pages Google and AI answers prefer right now, and lists the specific edits that would make it the better answer. |
 | [`structured-data`](skills/structured-data/SKILL.md) | Adds or fixes structured data: labels hidden in a page's code that tell Google exactly what the page is about, such as a product and its price, a business and its address, or an article and its author. |
 | [`query-research`](skills/query-research/SKILL.md) | Finds the questions your customers actually ask, from your own search data and your sales and support notes, and matches each one to the page that should answer it. |
-| [`content-opportunities`](skills/content-opportunities/SKILL.md) | Finds the existing pages closest to paying off (already showing up near the bottom of page 1 or on page 2 of Google) and which pages to improve, combine, or remove before anyone writes new ones. |
+| [`content-opportunities`](skills/content-opportunities/SKILL.md) | Finds the existing pages closest to paying off (already showing up near the bottom of page 1 or on page 2 of Google) and which pages to improve, combine, or remove before anyone writes new ones. It also sets the rules for honest "us vs them" comparison pages. |
 | [`site-structure`](skills/site-structure/SKILL.md) | Plans how your pages are organized and linked to each other, so customers and Google can reach your most important pages in a few clicks. |
 | [`brand-facts`](skills/brand-facts/SKILL.md) | Keeps one checked list of facts about the company (prices, plans, features, what it does) and finds places that say something different: your own site, review sites like G2 and Capterra, directories, and AI answers. |
-| [`ai-answer-audit`](skills/ai-answer-audit/SKILL.md) | Asks ChatGPT, Gemini, Perplexity, Claude, and Google's AI the questions your buyers ask, saves the answers, and scores how often you are mentioned, linked to, and actually recommended compared with competitors. |
+| [`ai-answer-audit`](skills/ai-answer-audit/SKILL.md) | Asks ChatGPT, Gemini, Perplexity, Claude, and Google's AI the questions your buyers ask, saves the answers, and scores how often you are mentioned, linked to, and actually recommended compared with competitors. It also lists the websites those answers rely on, so you know which articles, review sites, and Reddit threads to get onto. |
 
 ### Add-ons for paid tools (separate repos)
 

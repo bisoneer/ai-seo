@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.10 - 2026-11-30
+- `ai-answer-audit` 0.2.5: new `citation_census.py` (cited domains by kind, third-party pages that leave the brand out, Reddit and YouTube pages, own pages cited without a recommendation, and the pages cited by answers that repeat a stale fact). `score_answers.py` adds `average_position` from the recommendation order. New Citations step routes each list to its owner.
+- `search-program` 0.2.5: `references/earned-mentions.md` gains "Getting onto the lists AI quotes": target sorting, the ask, link rules from Google's link spam policy, correction requests, review sites, threads and videos, follow-ups, measurement.
+- `content-opportunities` 0.2.2: rules for honest comparison and alternatives pages. Source: Google's "Write high quality reviews".
+- Source: `g-quality-reviews`.
+
 ## 0.2.9 - 2026-11-30
 - `brand-facts` 0.2.3: claim and maintain the ChatGPT business profile in Business Hub (verification methods, agency access, claiming does not change visibility). Source: OpenAI Help Center article 20001635.
 - `search-program` 0.2.4: monthly ChatGPT Business Hub insights (mentions, website clicks, discovery topics) reported beside the answer audit; OpenAI's mention definition differs; blank is not zero. Retired Google systems (Panda, Penguin, helpful content) and bought links added to pitfalls. Report template gains a Business Hub table.

@@ -708,6 +708,16 @@
       "topics": [
         "ranking"
       ]
+    },
+    {
+      "id": "g-quality-reviews",
+      "publisher": "Google",
+      "title": "Write high quality reviews",
+      "url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews",
+      "kind": "official",
+      "topics": [
+        "content"
+      ]
     }
   ]
 }
