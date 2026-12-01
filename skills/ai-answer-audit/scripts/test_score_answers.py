@@ -153,3 +153,38 @@ def test_cli_merges_prompt_files(tmp_path):
                                 "uk": {"runs": 1, "mention_rate": "0/1", "own_citation_rate": "0/1",
                                        "recommendation_rate": "not judged"}}
     assert out["prompt_version"] == "2026-11"
+
+
+def test_prompt_ids_filter_and_baseline_change(tmp_path):
+    import json, subprocess
+    script = str(pathlib.Path(s.__file__))
+    f = tmp_path / "f.json"
+    f.write_text(json.dumps(FACTS))
+    before = ANS + [{"prompt_id": "p2", "engine": "chatgpt", "run": 1, "text": "Initech."}]
+    after = [dict(x) for x in ANS]
+    after[1] = dict(after[1], text="Acme now leads.", cited_urls=["https://acme.io/guide"])
+    (tmp_path / "b.jsonl").write_text("".join(json.dumps(x) + "\n" for x in before))
+    (tmp_path / "a.jsonl").write_text("".join(json.dumps(x) + "\n" for x in after))
+    base = ["--facts", str(f), "--prompt-ids", "p1"]
+    r1 = subprocess.run([sys.executable, script, "--answers", str(tmp_path / "b.jsonl")] + base,
+                        capture_output=True, text=True, check=True).stdout
+    assert json.loads(r1)["answers"] == 3 and json.loads(r1)["prompt_ids"] == ["p1"]
+    (tmp_path / "before.json").write_text(r1)
+    out = json.loads(subprocess.run([sys.executable, script, "--answers", str(tmp_path / "a.jsonl"), "--baseline",
+                                     str(tmp_path / "before.json")] + base, capture_output=True, text=True,
+                                    check=True).stdout)
+    cell = [c for c in out["change"]["cells"] if c["engine"] == "perplexity"][0]
+    assert cell["before"]["mention_rate"] == "1/2" and cell["after"]["mention_rate"] == "2/2"
+    assert cell["after"]["own_citation_rate"] == "2/2"
+    assert out["change"]["notes"] == [] and out["change"]["only_before"] == []
+    bad = subprocess.run([sys.executable, script, "--answers", str(tmp_path / "a.jsonl"), "--facts", str(f),
+                          "--prompt-ids", "nope"], capture_output=True, text=True)
+    assert bad.returncode == 2 and "nope" in bad.stderr
+
+
+def test_change_notes_unlike_runs():
+    before = {"prompt_version": "v1", "cells": [{"prompt_id": "p", "engine": "chatgpt", "runs": 3}]}
+    after = {"prompt_version": "v2", "prompt_ids": ["p"],
+             "cells": [{"prompt_id": "p", "engine": "chatgpt", "runs": 2}, {"prompt_id": "p", "engine": "gemini", "runs": 3}]}
+    c = s.change(before, after)
+    assert len(c["notes"]) == 4 and c["only_after"] == ["p on gemini"]

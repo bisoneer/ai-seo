@@ -3,7 +3,7 @@
 
 Usage:
   python3 citation_census.py --answers answers.jsonl --facts brand-facts.json [--prompts prompts.json]
-      [--all-prompts] [--min 2] [--kind DOMAIN=KIND ...]
+      [--all-prompts] [--min 2] [--kind DOMAIN=KIND ...] [--own-urls FILE]
 
 Reads the same answers.jsonl and brand-facts.json as score_answers.py. Discovery prompts only by
 default (prompts tagged "brand", or whose text names the brand, are left out); --all-prompts keeps them.
@@ -16,6 +16,10 @@ Output (JSON):
   own_not_recommended  own pages cited in answers that do not recommend the brand
   wrong_fact_sources   answers repeating a "stale" value from brand-facts.json (all prompts,
                  branded included) and the pages they cited: candidates for the stale source
+  own_cited      every own-domain URL the answers cite (all prompts); --own-urls FILE also writes
+                 them one per line, for technical-audit url_check.py to find dead or redirected ones
+  fan_out        searches the engines ran before answering (answer lines carrying "fan_out_queries",
+                 e.g. from dataforseo dfs_api.py answers), counted across answers in scope, most frequent first
 Counts are sampled observations from the captured answers, not a rank.
 """
 import argparse
@@ -80,9 +84,12 @@ def census(answers, facts, prompts=None, all_prompts=False, min_answers=2, overr
     page: dict[str, dict[str, Any]] = collections.defaultdict(new_page)
     kinds_hit = collections.Counter()
     wrong, wrong_urls = [], collections.Counter()
+    own_cited = collections.Counter()
+    fan: dict[str, dict[str, Any]] = {}
     for a in answers:
         pid, eng = a["prompt_id"], a["engine"]
         text, urls = a.get("text", ""), list(dict.fromkeys(a.get("cited_urls", [])))
+        own_cited.update(u for u in urls if is_own(domain(u), own))
         low = text.lower()
         for fid, value in stale:
             if value.lower() in low:
@@ -92,6 +99,11 @@ def census(answers, facts, prompts=None, all_prompts=False, min_answers=2, overr
         if is_branded(pid) and not all_prompts:
             continue
         n += 1
+        for q in dict.fromkeys(str(x).strip().lower() for x in a.get("fan_out_queries") or [] if str(x).strip()):
+            f = fan.setdefault(q, {"query": q, "answers": 0, "prompts": set(), "engines": set()})
+            f["answers"] += 1
+            f["prompts"].add(pid)
+            f["engines"].add(eng)
         us = bool(mentions(text, aliases, not_us))
         rivals = mentions(text, comps)
         recs = a.get("recommended_brands")
@@ -154,6 +166,10 @@ def census(answers, facts, prompts=None, all_prompts=False, min_answers=2, overr
         "outreach": outreach,
         "community": community,
         "own_not_recommended": own_nr,
+        "own_cited": [{"url": u, "count": k} for u, k in sorted(own_cited.items(), key=lambda kv: (-kv[1], kv[0]))],
+        "fan_out": [{"query": f["query"], "answers": _rate(f["answers"], n), "prompts": len(f["prompts"]),
+                     "engines": sorted(f["engines"])}
+                    for f in sorted(fan.values(), key=lambda f: (-f["answers"], -len(f["prompts"]), f["query"]))],
         "wrong_fact_sources": {
             "answers": wrong,
             "cited_by_wrong_answers": [{"url": u, "count": c, "own": is_own(domain(u), own)}
@@ -170,6 +186,7 @@ def main():
     ap.add_argument("--min", type=int, default=2, help="answers a page needs to be an outreach target")
     ap.add_argument("--kind", action="append", default=[], metavar="DOMAIN=KIND",
                     help="label a domain, e.g. --kind bestemailtools.com=list")
+    ap.add_argument("--own-urls", help="also write every own-domain URL cited, one per line, to this file")
     a = ap.parse_args()
     overrides = {}
     for item in a.kind:
@@ -183,7 +200,10 @@ def main():
     for path in a.prompts or []:
         data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
         prompts.update({p["id"]: p for p in data.get("prompts", [])})
-    print(json.dumps(census(answers, facts, prompts, a.all_prompts, a.min, overrides), indent=2))
+    result = census(answers, facts, prompts, a.all_prompts, a.min, overrides)
+    if a.own_urls:
+        pathlib.Path(a.own_urls).write_text("".join(r["url"] + "\n" for r in result["own_cited"]), encoding="utf-8")
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

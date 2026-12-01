@@ -3,7 +3,7 @@
 
 Usage:
   python3 score_answers.py --answers answers.jsonl --facts brand-facts.json [--prompts prompts.json ...]
-      [--export-texts DIR] [--compare ENGINE_A ENGINE_B]
+      [--export-texts DIR] [--compare ENGINE_A ENGINE_B] [--prompt-ids ID ...] [--baseline before.json]
 answers.jsonl lines: {"prompt_id","engine","method","run","captured_on","text","cited_urls":[...]}
   optional human judgments: "recommended": true|false, or "recommended_brands": ["Globex", "Acme"]
   (every brand the answer presents as a good choice, in its order; [] when it recommends none).
@@ -14,6 +14,10 @@ but kept out of "headline" and "recommendations". A brand mention in a sentence 
 brand-facts "not_us" markers is not counted. Rates are k/n sampled observations, not ranks.
 Several --prompts files (for example prompt_matrix.py output, one per region) are merged; prompts carrying
 "region" or "persona" add discovery-only "by_region" and "by_persona" breakdowns.
+--prompt-ids scores only those prompts (the ones a fix targets). --baseline takes an earlier output of this
+script and adds "change": before and after rates per prompt and engine, plus notes on anything that makes the
+two runs unlike (prompt version, prompt set, engines, run counts). A change is a sampled observation, not proof
+that the fix caused it.
 """
 import argparse
 import collections
@@ -183,6 +187,34 @@ def compare(cells, engine_a, engine_b):
     return out
 
 
+def _rates(row):
+    return {k: row.get(k) for k in ("runs", "mention_rate", "own_citation_rate", "recommendation_rate")}
+
+
+def change(before, after):
+    """Before and after rates for the same prompts; notes say what makes the two runs unlike."""
+    notes = []
+    if before.get("prompt_version") != after.get("prompt_version"):
+        notes.append(f"prompt version differs: {before.get('prompt_version')!r} then {after.get('prompt_version')!r}")
+    if before.get("prompt_ids") != after.get("prompt_ids"):
+        notes.append("prompt sets differ; compare only the cells listed under cells")
+    b = {(r["prompt_id"], r["engine"]): r for r in before.get("cells", [])}
+    a = {(r["prompt_id"], r["engine"]): r for r in after.get("cells", [])}
+    cells = []
+    for key in sorted(b.keys() & a.keys()):
+        if b[key]["runs"] != a[key]["runs"]:
+            notes.append(f"{key[0]} on {key[1]}: {b[key]['runs']} runs before, {a[key]['runs']} after")
+        cells.append({"prompt_id": key[0], "engine": key[1], "before": _rates(b[key]), "after": _rates(a[key])})
+    eng_b, eng_a = {k[1] for k in b}, {k[1] for k in a}
+    if eng_b != eng_a:
+        notes.append(f"engines differ: {sorted(eng_b)} then {sorted(eng_a)}")
+    return {"headline": {"before": before.get("headline"), "after": after.get("headline")},
+            "cells": cells,
+            "only_before": [f"{p} on {e}" for p, e in sorted(b.keys() - a.keys())],
+            "only_after": [f"{p} on {e}" for p, e in sorted(a.keys() - b.keys())],
+            "notes": notes}
+
+
 def export_texts(answers, directory):
     out = pathlib.Path(directory)
     out.mkdir(parents=True, exist_ok=True)
@@ -199,8 +231,15 @@ def main():
     ap.add_argument("--export-texts")
     ap.add_argument("--compare", nargs=2, metavar=("ENGINE_A", "ENGINE_B"),
                     help="app vs API spot check on the same prompts, e.g. chatgpt chatgpt-api")
+    ap.add_argument("--prompt-ids", nargs="+", help="score only these prompt ids")
+    ap.add_argument("--baseline", help="an earlier output of this script; adds before and after rates")
     a = ap.parse_args()
     answers = [json.loads(l) for l in open(a.answers, encoding="utf-8") if l.strip()]
+    if a.prompt_ids:
+        missing = sorted(set(a.prompt_ids) - {x["prompt_id"] for x in answers})
+        if missing:
+            ap.error(f"no answers for prompt ids: {', '.join(missing)}")
+        answers = [x for x in answers if x["prompt_id"] in set(a.prompt_ids)]
     facts = json.loads(pathlib.Path(a.facts).read_text(encoding="utf-8"))
     prompts, versions = {}, []
     for path in a.prompts or []:
@@ -216,6 +255,10 @@ def main():
         result["compare"] = compare(result["cells"], *a.compare)
     result["prompt_version"] = result_version
     result["answers"] = len(answers)
+    if a.prompt_ids:
+        result["prompt_ids"] = sorted(set(a.prompt_ids))
+    if a.baseline:
+        result["change"] = change(json.loads(pathlib.Path(a.baseline).read_text(encoding="utf-8")), result)
     print(json.dumps(result, indent=2))
 
 

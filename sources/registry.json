@@ -1006,6 +1006,20 @@
       "last_updated": "2026-07-16",
       "fingerprint": "sha256:41828fff1792a44f",
       "checked_on": "2026-11-30"
+    },
+    {
+      "id": "g-site-move",
+      "publisher": "Google",
+      "title": "Site moves with URL changes",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+      "kind": "official",
+      "topics": [
+        "crawl"
+      ],
+      "final_url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+      "last_updated": "2026-08-20",
+      "fingerprint": "sha256:67ccbf6b41bd2ac7",
+      "checked_on": "2026-12-01"
     }
   ]
 }

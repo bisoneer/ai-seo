@@ -10,8 +10,9 @@ Earlier vendor skills shaped some ideas: section order, a checklist item, a meas
 | [nowork-studio/notfair-plugin](https://github.com/nowork-studio/notfair-plugin) | MIT | Copyright (c) 2026 Toprank Contributors | `be3a43233c8836525fafcfdb85f78fb08e56a43f` |
 | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | MIT | Copyright (c) 2026 Zubair Trabzada | `989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c` |
 | [wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) | MIT | Copyright (c) 2026 openaeo contributors | `7a580e6483da95d94522f4256ea52c9a9561b562` |
+| [graphed-inc/marketing-skills](https://github.com/graphed-inc/marketing-skills) | MIT | Copyright (c) 2026 Graphed Inc. | `a06d78a49b3e1aa7f566c567234ffeef8436511e` |
 
-All four projects are MIT licensed. If text from any of them is ever quoted here, the quote must be marked, the source file named in the skill's `metadata.provenance`, and the upstream copyright and permission notice added to this file.
+All five projects are MIT licensed. If text from any of them is ever quoted here, the quote must be marked, the source file named in the skill's `metadata.provenance`, and the upstream copyright and permission notice added to this file.
 
 ## Documentation sources
 

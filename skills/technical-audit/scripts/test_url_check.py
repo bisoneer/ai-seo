@@ -35,3 +35,11 @@ def test_meta_robots_and_link_header_canonical():
     headers = {"link": '<https://x.com/a>; rel="canonical"'}
     r = u.analyze("https://x.com/a", ["https://x.com/a"], 200, headers, body)
     assert r["flags"] == ["NOINDEX"]
+
+
+def test_redirect_to_home_is_flagged_only_for_inner_pages():
+    body = '<link rel="canonical" href="https://x.com/">'
+    r = u.analyze("https://x.com/old-guide", ["https://x.com/old-guide", "https://x.com/"], 200, {}, body)
+    assert r["flags"] == ["REDIRECT_TO_HOME"]
+    r = u.analyze("http://x.com", ["http://x.com", "https://x.com/"], 200, {}, body)
+    assert r["flags"] == []

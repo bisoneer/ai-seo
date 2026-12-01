@@ -85,6 +85,9 @@ def analyze(url, chain, status, headers, body):
         flags.append("DEAD")
     if len(chain) > 2:
         flags.append("REDIRECT_CHAIN")
+    if len(chain) > 1 and urllib.parse.urlsplit(url).path not in ("", "/") \
+            and urllib.parse.urlsplit(final).path in ("", "/"):
+        flags.append("REDIRECT_TO_HOME")
     if "noindex" in robots:
         flags.append("NOINDEX")
     if status < 400 and not target:

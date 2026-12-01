@@ -82,3 +82,28 @@ def test_cli(tmp_path):
                           "--prompts", str(tmp_path / "p.json"), "--kind", "bestapis.com=list"],
                          capture_output=True, text=True, check=True).stdout
     assert json.loads(out)["outreach"][0]["kind"] == "list"
+
+
+def test_own_cited_urls_listed_from_all_prompts_and_written(tmp_path):
+    ans = ANS + [{"prompt_id": "b1", "engine": "claude", "text": "Acme.", "cited_urls": ["https://acme.io/old-pricing"]}]
+    r = cc.census(ans, FACTS, PROMPTS)
+    assert r["own_cited"] == [{"url": "https://acme.io/features", "count": 2},
+                              {"url": "https://acme.io/old-pricing", "count": 1}]
+    a, f, out = tmp_path / "a.jsonl", tmp_path / "f.json", tmp_path / "own.txt"
+    a.write_text("".join(json.dumps(x) + "\n" for x in ans))
+    f.write_text(json.dumps(FACTS))
+    subprocess.run([sys.executable, str(pathlib.Path(cc.__file__)), "--answers", str(a), "--facts", str(f),
+                    "--own-urls", str(out)], check=True, capture_output=True)
+    assert out.read_text().split() == ["https://acme.io/features", "https://acme.io/old-pricing"]
+
+
+def test_fan_out_queries_counted_across_answers():
+    ans = [dict(x) for x in ANS]
+    ans[0]["fan_out_queries"] = ["best email API 2026", "Globex pricing", "best email api 2026"]
+    ans[1]["fan_out_queries"] = ["best email API 2026"]
+    ans[3]["fan_out_queries"] = ["acme pricing"]
+    r = cc.census(ans, FACTS, PROMPTS)
+    assert r["fan_out"][0] == {"query": "best email api 2026", "answers": "2/3", "prompts": 1,
+                               "engines": ["chatgpt", "perplexity"]}
+    assert [f["query"] for f in r["fan_out"]] == ["best email api 2026", "globex pricing"]
+    assert run()["fan_out"] == []

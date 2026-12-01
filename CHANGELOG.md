@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.14 - 2026-11-30
+Ideas from graphed-inc/marketing-skills `skills/ai-search` (MIT), rebuilt as scripts; see NOTICE.md.
+- `ai-answer-audit` 0.2.7:
+  - `citation_census.py` counts `fan_out` (the searches engines ran before answering, from answer lines carrying `fan_out_queries`) and lists `own_cited`; `--own-urls FILE` writes the own pages AI cites for `url_check.py`.
+  - `score_answers.py --prompt-ids` scores only the prompts a fix targets; `--baseline before.json` adds `change` with before and after rates and notes on anything that makes the runs unlike.
+  - New steps: dead cited pages, fan-out searches to `query-research`, and before and after a fix. Competitors are businesses, not marketplaces or review sites.
+- `technical-audit` 0.2.4: `url_check.py` flags `REDIRECT_TO_HOME` (an inner page redirected to the homepage), which Google may treat as a soft 404 [S:g-site-move].
+- `query-research` 0.2.2: takes fan-out searches as seed questions.
+- Pairs with dataforseo-agent-skills 0.4.4, whose `answers` now keeps `fan_out_queries`.
+
 ## 0.2.13 - 2026-11-30
 - `technical-audit` 0.2.3: `nojs_parity.py` accepts a saved rendered HTML file as well as innerText, and `--must` can be repeated. Both were silent traps: a rendered HTML file inflated the word count into a false FAIL, and a repeated `--must` kept only the last phrase.
 - `tools/check_sources.py`: fingerprints ignore digit runs of 15 or more (Google Help Center prints a per-request token in the page text, which flagged five sources as CHANGED on every run).

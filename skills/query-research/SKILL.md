@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: seo, aeo, keyword-research, buyer-questions, autocomplete, intent, competitors
   related_skills: search-program, search-console, content-opportunities, site-structure, ai-answer-audit, ahrefs, dataforseo
   provenance: nowork-studio/notfair-plugin:skills/keyword-research/SKILL.md (idea of clustering queries by intent and mapping clusters to pages); nowork-studio/notfair-plugin:skills/competitor-pages/SKILL.md (idea of a competitor page gap check for a target query)
@@ -27,6 +27,7 @@ Don't use for: improving pages that already rank (`content-opportunities`, `page
 - 3 to 10 seed terms: category, product, problem, competitor names.
 - GSC Queries export (CSV from the Performance report) or `search-console` JSON.
 - Sales call notes, support tickets, or chat logs as plain text, if the client has them. Strip personal data first.
+- `fan_out` from `ai-answer-audit` `aeo/census.json`, if answers were captured through DataForSEO: the searches AI engines ran before answering the client's prompts. Treat them like seed questions: map each frequent one to an existing page or a gap. They are what the engine looked up, not buyer demand; never build a page per fan-out search.
 
 ## How to Run
 Set `S` to this skill's `scripts` folder and run these from the engagement folder in a shell.
