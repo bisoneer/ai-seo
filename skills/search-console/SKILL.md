@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library); a Google Search Console OAuth token in GSC_ACCESS_TOKEN; optional Bing Webmaster API key in BING_WEBMASTER_API_KEY; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.5
+  version: 0.2.6
   tags: seo, google-search-console, bing-webmaster-tools, url-inspection, indexnow, measurement
   related_skills: search-program, content-opportunities, technical-audit
   provenance: nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of pairing Search Analytics pulls with URL Inspection on top pages); AgriciDaniel/claude-seo:scripts/bing_webmaster.py (idea of a read-only Bing Webmaster API client, ideas only with no code or text used)
@@ -78,6 +78,12 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 ## Verification
 - `cd $S && pytest -q` passes.
 - The output JSON records `site`, `start`, `end`, `dimensions`, `data_state`, and filter; the report quotes them.
+
+## Where the ideas came from
+
+The [NotFair plugin](https://github.com/nowork-studio/notfair-plugin) gave me the idea of pairing the search numbers with Google's URL Inspection check on your top pages. AgriciDaniel's [claude-seo](https://github.com/AgriciDaniel/claude-seo) gave me the idea of pulling Bing Webmaster Tools data straight into your assistant, read-only.
+
+I liked these ideas, went to the official documentation from Google, Bing, and the AI companies, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:g-gsc-searchanalytics] [S:g-gsc-url-inspection] [S:g-ai-features] [S:g-search-updates] [S:g-traffic-drops] [S:bing-guidelines] [S:bing-wmt-docs] [S:indexnow] [S:g-gsc-genai-report] [S:g-blog-genai-insights] [S:g-gsc-insights] [S:g-gsc-platform-properties] [S:g-ai-optimization-guide] [S:bing-wmt-api-access] [S:bing-wmt-api-methods]

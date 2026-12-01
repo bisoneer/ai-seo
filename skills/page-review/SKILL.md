@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access and a real browser to check the live page and SERP.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.3
+  version: 0.2.4
   tags: seo, aeo, on-page, title, meta-description, content-quality, intent
   related_skills: search-program, technical-audit, structured-data, search-console, brand-facts
   provenance: nowork-studio/notfair-plugin:skills/seo-page/SKILL.md (idea of a single-page review that starts from the queries the page already gets); nowork-studio/notfair-plugin:skills/meta-tags-optimizer/SKILL.md (idea of writing title and description options against the live SERP); coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea of making key claims extractable as standalone sentences)
@@ -46,6 +46,12 @@ Don't use for: site-wide audits (`technical-audit`), schema writing (`structured
 
 ## Verification
 - After edits ship: `search-console` page-level clicks, impressions, and CTR for the target queries, 28 days before vs 28 days after, final data. Note any update in that window before crediting the edit.
+
+## Where the ideas came from
+
+The [NotFair plugin](https://github.com/nowork-studio/notfair-plugin) gave me two ideas: start a page review from the searches the page already shows up for, and write title and description options while looking at the live results page. Corey Haines' [marketingskills](https://github.com/coreyhaines31/marketingskills) gave me the idea of writing key claims so each sentence makes sense on its own, which makes them easy for AI answers to quote.
+
+I liked these ideas, went to the official documentation from Google, Bing, and the AI companies, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:g-title-links] [S:g-snippets] [S:g-helpful-content] [S:g-ai-features] [S:g-links-crawlable] [S:g-gen-ai-content] [S:g-seo-starter] [S:g-ai-optimization-guide]

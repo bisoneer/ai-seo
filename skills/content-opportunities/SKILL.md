@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; a Search Console export.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.2
+  version: 0.2.3
   tags: seo, content, striking-distance, cannibalization, content-decay, pruning
   related_skills: search-program, search-console, page-review, query-research, site-structure, ahrefs, dataforseo
   provenance: nowork-studio/notfair-plugin:skills/content-planner/SKILL.md (idea of a content plan driven by Search Console data)
@@ -62,6 +62,12 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 ## Verification
 - `cd $S && pytest -q` passes.
 - After changes ship, re-run the same commands for the next equal window and report the movement for the changed pages only.
+
+## Where the ideas came from
+
+The [NotFair plugin](https://github.com/nowork-studio/notfair-plugin) gave me the idea of building a content plan from your own Search Console data instead of a keyword list.
+
+I liked the idea, went to the official documentation, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:g-helpful-content] [S:g-search-updates] [S:g-traffic-drops] [S:g-canonical] [S:g-quality-reviews] [S:g-spam-policies]

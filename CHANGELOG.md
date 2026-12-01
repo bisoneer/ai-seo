@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 - 2026-12-01
+- Every skill now has a "Where the ideas came from" section that credits, in plain words, the people whose projects gave me an idea, and says I wrote the skill from scratch from the official documentation. The validator checks that each project in `metadata.provenance` is linked there.
+- The reference page lists "Core ideas I like" for each project instead of what was taken, drops the "Where it shows up" column, and has an "On my list to look at" table.
+- README, NOTICE, and the reference page now speak in first person, and the README explains why the skills are built the way they are.
+- `ai-crawler-access` rewords its JavaScript line and says a spoofed test comes from your IP.
+
 ## 0.3.1 - 2026-12-01
 - The validator now flags stock phrases that make text sound machine-written, in any markdown file, so the docs keep sounding like a person wrote them. The list is `AI_PHRASES` in `tools/validate_skills.py`.
 - New `reference/` page: other people's SEO skills, including the ones we learned from and Ian Nuttall's SEO Skill, SEO tools an assistant can drive (OpenSEO, Graphed AI SEO Tool), the standards and formats the skills follow, and the research behind them.

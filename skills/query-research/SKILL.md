@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.2
+  version: 0.2.3
   tags: seo, aeo, keyword-research, buyer-questions, autocomplete, intent, competitors
   related_skills: search-program, search-console, content-opportunities, site-structure, ai-answer-audit, ahrefs, dataforseo
   provenance: nowork-studio/notfair-plugin:skills/keyword-research/SKILL.md (idea of clustering queries by intent and mapping clusters to pages); nowork-studio/notfair-plugin:skills/competitor-pages/SKILL.md (idea of a competitor page gap check for a target query)
@@ -54,6 +54,12 @@ Output columns: `question,intent,source,seed,impressions`. Autocomplete sources 
 ## Verification
 - `cd $S && pytest -q` passes.
 - Every cluster in the deliverable has evidence (source column), intent, SERP format, and a mapped page.
+
+## Where the ideas came from
+
+The [NotFair plugin](https://github.com/nowork-studio/notfair-plugin) gave me two ideas: group searches by what the person wants and match each group to one page, and check a competitor's page against yours for a single search.
+
+I liked these ideas, went to the official documentation from Google, Bing, and the AI companies, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:g-helpful-content] [S:g-spam-policies] [S:g-seo-starter]

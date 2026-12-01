@@ -14,8 +14,8 @@ Words you will see:
 
 ## What's in this repo
 
-- [`skills/`](skills/): our skills. Each one is written from Google's, Bing's, and the AI companies' own documentation, and we test them before we call them ready. The table below says what each one does.
-- [`reference/`](reference/README.md): other people's SEO skills, SEO tools an assistant can drive, the standards and formats these skills follow, and the research we read, with what we took from each.
+- [`skills/`](skills/): my skills. Each one is written from Google's, Bing's, and the AI companies' own documentation, and I test them before I call them ready. The table below says what each one does.
+- [`reference/`](reference/README.md): other people's SEO skills, SEO tools an assistant can drive, the standards and formats these skills follow, and the research I read, with the core ideas I like from each.
 - Tool add-ons: one repo per SEO tool, named `<tool>-agent-skills`, listed [below](#tool-add-ons).
 
 ## What each skill does
@@ -50,6 +50,10 @@ The small programs (scripts) in each skill need only Python 3, which most comput
 
 ## How these skills are built
 
+I wanted skills that go from data to a plan to the actual fix, not another reporting dashboard. So each one starts from real data (your own search numbers, crawls, and the tools' reports), turns it into a short list of what to do first, and writes the fix so a developer can ship it. I wanted it to work in any AI assistant, use small tested scripts wherever possible, and keep each paid tool in its own repo so you only install what you use.
+
+I also wanted every skill built from the official documentation. When someone else's project had a good idea, I went to Google's, Bing's, or the AI company's own docs and wrote my version from scratch. Each skill credits those people in its "Where the ideas came from" section.
+
 Every fact about Google, AI companies, or a vendor links to the official page it came from, and the repo re-checks those pages so the skills get fixed when the facts change.
 
 - Every claim about how a search engine, AI system, or vendor behaves cites the page it came from: `[S:<id>]` in the skill, resolved in `sources/registry.json` with the date the page was last checked.
@@ -57,7 +61,7 @@ Every fact about Google, AI companies, or a vendor links to the official page it
 - Common SEO and AEO folklore (keyword density targets, ideal word counts, LSI keywords, llms.txt or special markup as a ranking lever) is called out in the skills, citing the search engine's own statement where one exists. Tactics that risk a spam policy are flagged with the policy.
 - Each skill states when to use it, its steps (with a done condition wherever one can be checked), its pitfalls, and how to verify the result. Fixes are written for templates where possible, and as developer handoffs: URL pattern, current state, required state, how to check.
 - Scripts are Python 3 standard library only, take any credentials from environment variables, and have offline tests next to them. CI runs the validator (`tools/validate_skills.py`) and the tests on every push.
-- Ideas taken from other projects are credited per skill in `metadata.provenance` and in [NOTICE.md](NOTICE.md).
+- Ideas that came from other people's projects are credited in plain words in each skill's "Where the ideas came from" section, in `metadata.provenance`, and in [NOTICE.md](NOTICE.md). The validator checks that all three agree.
 
 ## Install
 

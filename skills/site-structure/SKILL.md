@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to read the live site.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: seo, information-architecture, internal-linking, urls, navigation, migrations
   related_skills: search-program, technical-audit, query-research, content-opportunities
   provenance: coreyhaines31/marketingskills:skills/site-architecture/SKILL.md (idea of designing page hierarchy and hub pages from query clusters)
@@ -43,6 +43,12 @@ Don't use for: redirects during a live migration without a plan the user approve
 
 ## Verification
 - Re-run `page_facts.py` after changes ship; orphans drop and money-page inbound counts rise.
+
+## Where the ideas came from
+
+Corey Haines' [marketingskills](https://github.com/coreyhaines31/marketingskills) gave me the idea of planning site sections and hub pages from groups of related searches.
+
+I liked the idea, went to the official documentation, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:g-links-crawlable] [S:g-canonical] [S:g-seo-starter]

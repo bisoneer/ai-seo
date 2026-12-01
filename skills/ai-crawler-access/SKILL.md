@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the scripts; web access; server access logs for the log check.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.4
+  version: 0.2.5
   tags: aeo, ai-crawlers, robots, cdn, logs, gptbot, claudebot, perplexitybot
   related_skills: search-program, technical-audit, ai-answer-audit, brand-facts
   provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder); zubair-trabzada/geo-seo-claude:scripts/fetch_page.py (detecting Cloudflare's managed robots.txt block); wespreadjam/openaeo:skills/openaeo/references/site-checks.md (checking robots.txt on every host, not only www)
@@ -53,12 +53,12 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 1. **Robots.** Robots.txt rules apply only to the host, protocol, and port they are served on [S:g-robots-spec], so `blog.`, `docs.`, `help.`, and `app.` hosts each need their own check. List every host that serves money pages, docs, or pricing (from the crawl, sitemaps, and the nav), then run `robots_ai.py` with one `--site` per host. Done when every agent has a verdict for every money path on every host. A robots.txt 5xx is P0 (`technical-audit`). A block with `cloudflare_block: true` was added by Cloudflare: the change is made in the Cloudflare dashboard (AI Crawler and Agent access policies), not in the origin file, and the site owner often doesn't know it is there.
 2. **Label each block by `purpose`.** `training` blocks are a business choice. Blocks on `search`, `user-fetch`, or `search+ai` agents remove the site from those answers. `control-token` entries are robots-only signals. Done when each block reads "intentional? confirm with client".
 3. **CDN and WAF.** Run `ua_probe.py`, then read the CDN's own view (Cloudflare: AI Crawl Control; Security, Bots; Security Events filtered by those user agents). Done when every URL and agent has a probe verdict and a dashboard note or "dashboard not available".
-4. **Text without JavaScript.** Most AI crawlers do not run JavaScript. Run `technical-audit` `nojs_parity.py` on each money page with prices, limits, and integration names from `aeo/brand-facts.json` as `--must`.
+4. **Text without JavaScript.** AI crawlers mostly read a page's raw HTML and skip anything that only appears after JavaScript runs. Run `technical-audit` `nojs_parity.py` on each money page with prices, limits, and integration names from `aeo/brand-facts.json` as `--must`.
 5. **Logs.** Logs contain IPs, which are personal data: keep them in the client folder, never paste raw lines in chat or reports. Run `fetch_ranges.py`, then `ai_bot_logs.py`. Done when `unparsed_lines` is under 1% of total; otherwise fix `--format`.
 6. **Interpret `summary.json`.** `failed` verification = spoofer, exclude everywhere. 403 or 429 = WAF blocking that agent (confirms or refutes step 3). `never_fetched` money pages. User-fetch agents' top paths are the pages AI reads to answer questions now: that is the "retrieved" rung of the ladder (retrieved, cited, mentioned, recommended); the other rungs come from `ai-answer-audit`. `ai_referrals` is a floor, not a total.
 
 ## Pitfalls
-- A spoofed UA comes from our IP. `OK` does not prove the real bot gets in (CDNs verify by IP). `BLOCKED` against a 200 browser baseline strongly suggests a UA rule; confirm in the dashboard or logs. `INCONCLUSIVE` means we were blocked as a browser too.
+- A spoofed UA comes from your IP. `OK` does not prove the real bot gets in (CDNs verify by IP). `BLOCKED` against a 200 browser baseline strongly suggests a UA rule; confirm in the dashboard or logs. `INCONCLUSIVE` means the check was blocked as a browser too.
 - Blocking `GPTBot` or `ClaudeBot` is a training opt-out, not a citation opt-out.
 - Python's `urllib.robotparser` ignores `*` and `$` and uses first match. `robots_ai.py` has its own matcher. Don't swap it back.
 - Anthropic publishes one IP list for all its bots: it proves "from Anthropic", not which bot.
@@ -69,6 +69,12 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 - `cd $S && pytest -q` passes.
 - After a fix ships, re-run the same script on the same URLs and show the verdict changed.
 - Spot-check 3 verified GPTBot log lines: their IPs fall inside `aeo/logs/ranges/GPTBot.json`.
+
+## Where the ideas came from
+
+Corey Haines' [marketingskills](https://github.com/coreyhaines31/marketingskills) gave me the ladder for AI visibility, and this skill covers its first step: the AI company's crawler has to be able to reach your pages. Zubair Trabzada's [geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) gave me the idea of spotting Cloudflare's managed robots.txt, which can block AI crawlers without the site owner knowing. The [openaeo](https://github.com/wespreadjam/openaeo) team at Jam reminded me to check robots.txt on every subdomain, not just www.
+
+I liked these ideas, went to the official documentation from Google, Bing, and the AI companies, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:oai-bots] [S:anthropic-crawlers] [S:ietf-aipref-draft] [S:pplx-crawlers] [S:g-google-extended] [S:g-ai-features] [S:g-snippets] [S:g-common-crawlers] [S:g-verify-requests] [S:bing-crawlers] [S:xai-web-search] [S:xai-training-summary] [S:xai-consumer-faq] [S:cf-ai-crawl-control] [S:cf-verified-bots] [S:content-signals] [S:rfc9309] [S:apple-applebot] [S:meta-crawlers] [S:ccbot] [S:g-gsc-genai-control] [S:cf-managed-robots] [S:g-robots-spec]

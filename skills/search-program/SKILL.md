@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.8
+  version: 0.2.9
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (idea of an audit priority order (crawl, technical, on-page, content, authority)); nowork-studio/notfair-plugin:skills/seo-analysis/SKILL.md (idea of loading prior audit history before a new pass); wespreadjam/openaeo:skills/openaeo/SKILL.md (measuring AI referrals in analytics and a "how did you hear about us" option)
@@ -134,6 +134,12 @@ Every external claim in these skills cites a source id like `[S:g-ai-features]` 
 ## Verification
 - The report's priority table has impact, confidence, effort, owner on every row.
 - Each fix has a verification step and a date to check (GSC changes need 2 to 4 weeks of final data).
+
+## Where the ideas came from
+
+Corey Haines' [marketingskills](https://github.com/coreyhaines31/marketingskills) gave me the order an audit runs in: can Google crawl it, then the technical setup, then the pages, the content, and finally links. The [NotFair plugin](https://github.com/nowork-studio/notfair-plugin) gave me the idea of reading past audits before starting a new one. The [openaeo](https://github.com/wespreadjam/openaeo) team at Jam gave me the idea of measuring visits from AI tools in analytics, and adding "AI assistant" as an answer to "how did you hear about us".
+
+I liked these ideas, went to the official documentation from Google, Bing, and the AI companies, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:g-ai-features] [S:g-gsc-searchanalytics] [S:g-search-updates] [S:g-status-dashboard] [S:g-traffic-drops] [S:g-spam-policies] [S:llmstxt] [S:geo-paper] [S:g-gsc-genai-report] [S:g-gsc-genai-control] [S:g-ai-optimization-guide] [S:ga4-default-channels] [S:ga4-custom-channels] [S:ga4-direct] [S:oai-business-hub] [S:g-ranking-systems] [S:g-core-updates] [S:g-search-central-blog] [S:g-blog-genai-insights] [S:g-favorites] [S:g-blog-ai-search-conversation] [S:g-gsc-platform-properties]

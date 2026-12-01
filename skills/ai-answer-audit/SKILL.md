@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; a real browser or AI vendor API keys to sample answers.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.8
+  version: 0.2.9
   tags: aeo, ai-visibility, chatgpt, perplexity, claude, gemini, grok, ai-overviews, citations
   related_skills: search-program, brand-facts, ai-crawler-access, query-research, dataforseo, profound
   provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (the retrieved, cited, mentioned, recommended visibility ladder); nowork-studio/notfair-plugin:skills/geo-optimizer/SKILL.md (idea of tracking a fixed prompt set across AI engines); wespreadjam/openaeo:skills/openaeo/SKILL.md (sampling from a clean folder, app vs API spot checks, buyer-word prompts, open ground, untracked competitors, same-name confusion, paste pack); graphed-inc/marketing-skills:skills/ai-search/SKILL.md (fan-out query counts, dead cited pages, before and after a fix, competitors as businesses only, ideas only with no code or text used)
@@ -100,6 +100,12 @@ Score output:
 ## Verification
 - `cd $S && pytest -q` passes.
 - The report table rows match `score_answers.py` output exactly.
+
+## Where the ideas came from
+
+Corey Haines' [marketingskills](https://github.com/coreyhaines31/marketingskills) gave me the ladder this skill scores against: an AI tool finds your page, cites it, mentions you, then recommends you. The [NotFair plugin](https://github.com/nowork-studio/notfair-plugin) gave me the idea of asking AI tools the same set of questions over time. The [openaeo](https://github.com/wespreadjam/openaeo) team at Jam gave me rules for asking fairly: start each run fresh, spot-check the apps against the APIs, use the words buyers actually use, and watch for competitors you aren't tracking and for companies with the same name. Graphed's [marketing skills](https://github.com/graphed-inc/marketing-skills) gave me the ideas of counting the extra searches an AI tool runs behind one question, finding pages AI answers cite that no longer exist, asking again after a fix, and counting only real businesses as competitors.
+
+I liked these ideas, went to the official documentation from Google, Bing, and the AI companies, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:oai-web-search-tool] [S:anthropic-web-search-tool] [S:xai-web-search] [S:xai-citations] [S:g-ai-features] [S:oai-chatgpt-search] [S:g-gsc-genai-report] [S:g-gen-ai-attribution] [S:oai-business-hub] [S:g-ai-optimization-guide] [S:g-blog-genai-insights]

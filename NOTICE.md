@@ -2,7 +2,7 @@
 
 This repository is an original skill set written by Justin Brock. The skill text, scripts, tests, and tools here were written for this repository. No skill file was copied from another project.
 
-Earlier vendor skills shaped some ideas: section order, a checklist item, a measurement framing. Each skill names what it borrowed in its frontmatter under `metadata.provenance`, with the upstream repo, file, and the idea used. Those upstream projects:
+Other people's skill projects gave me some of the core ideas: a section order, a checklist item, a way to measure something. I liked those ideas, went to the official documentation, and wrote each skill from scratch. Each skill credits the people behind those ideas in its "Where the ideas came from" section, and in its frontmatter under `metadata.provenance` with the project, file, and idea. Those projects:
 
 | Project | License | Copyright | Commit reviewed |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Facts about search engines and AI crawlers come from the publishers' own documen
 | Path | What it is |
 |---|---|
 | `skills/` | 11 skills, one folder each |
-| `reference/` | Other people's skills, tools, standards, and research we read, with what we took from each |
+| `reference/` | Other people's skills, tools, standards, and research I read, with the core ideas I like from each |
 | `plugin.json` | Agent Plugins 1.0.0 manifest |
 | `.claude-plugin/` | Claude Code plugin manifest and the `ai-seo` marketplace |
 | `sources/registry.json` | Every cited source, with the date it was last checked |

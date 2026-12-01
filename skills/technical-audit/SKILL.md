@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the scripts; curl; a real browser for rendered text; optional Chrome UX Report API key in CRUX_API_KEY; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.6
+  version: 0.2.7
   tags: seo, technical, crawl, indexing, canonical, sitemap, rendering, core-web-vitals
   related_skills: search-program, ai-crawler-access, search-console, structured-data, site-structure, screaming-frog
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (checklist coverage ideas for crawlability, indexation, and speed); nowork-studio/notfair-plugin:skills/sitemap-audit/SKILL.md (idea of checking sitemap hosts and listed-URL status); nowork-studio/notfair-plugin:skills/broken-link-checker/SKILL.md (idea of reporting links to dead internal URLs); AgriciDaniel/claude-seo:scripts/crux_history.py (idea of pulling CrUX history for trends, ideas only with no code or text used); AgriciDaniel/claude-seo:scripts/drift_compare.py (idea of snapshotting key page elements and comparing later, ideas only with no code or text used)
@@ -69,6 +69,12 @@ Set `S` to this skill's `scripts` folder and run these from the engagement folde
 ## Verification
 - `cd $S && pytest -q` passes.
 - After a fix ships, re-run the same command on the same URLs and show the flag is gone. For speed fixes, wait until at least 4 history periods start after the fix date before calling a change. For indexing fixes, re-check URL Inspection (`search-console`) after recrawl.
+
+## Where the ideas came from
+
+Corey Haines' [marketingskills](https://github.com/coreyhaines31/marketingskills) gave me a checklist of what to cover for crawling, indexing, and speed. The [NotFair plugin](https://github.com/nowork-studio/notfair-plugin) gave me the ideas of checking the hosts and pages listed in sitemaps, and reporting links that point to dead pages on your own site. AgriciDaniel's [claude-seo](https://github.com/AgriciDaniel/claude-seo) gave me the ideas of tracking page speed for real visitors over time, and saving a snapshot of key pages so an accidental change shows up later.
+
+I liked these ideas, went to the official documentation from Google, Bing, and the AI companies, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:g-technical-reqs] [S:g-robots-spec] [S:rfc9309] [S:g-canonical] [S:g-block-indexing] [S:g-sitemaps] [S:g-links-crawlable] [S:g-js-seo] [S:g-hreflang] [S:webdev-vitals] [S:g-cwv] [S:g-page-experience] [S:g-gsc-genai-control] [S:g-site-move] [S:crux-api] [S:crux-history-api]

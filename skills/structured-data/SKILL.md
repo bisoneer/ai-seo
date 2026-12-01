@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs web access to read the live page.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.1
+  version: 0.2.2
   tags: seo, aeo, schema-org, json-ld, rich-results, entity
   related_skills: search-program, technical-audit, page-review, brand-facts
   provenance: coreyhaines31/marketingskills:skills/schema/SKILL.md (idea of choosing schema types per page type); nowork-studio/notfair-plugin:skills/schema-markup-generator/SKILL.md (idea of generating JSON-LD from the page's visible facts)
@@ -48,6 +48,12 @@ Don't use for: rankings promises. Structured data makes a page eligible for feat
 ## Verification
 - Rich Results Test passes on one URL per template after deploy.
 - GSC enhancement reports show the type with no new errors after recrawl (1 to 4 weeks).
+
+## Where the ideas came from
+
+Corey Haines' [marketingskills](https://github.com/coreyhaines31/marketingskills) gave me the idea of choosing structured data by page type. The [NotFair plugin](https://github.com/nowork-studio/notfair-plugin) gave me the idea of building it only from facts that are visible on the page.
+
+I liked these ideas, went to the official documentation from Google, Bing, and the AI companies, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:g-sd-policies] [S:g-sd-gallery] [S:schema-org] [S:g-business-details] [S:g-ai-features]

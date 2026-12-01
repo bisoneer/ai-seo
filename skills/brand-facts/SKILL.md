@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the script; web access and a real browser for JavaScript pages.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.3
+  version: 0.2.4
   tags: aeo, entity, brand, pricing, consistency, knowledge-panel
   related_skills: search-program, ai-answer-audit, structured-data, page-review
   provenance: coreyhaines31/marketingskills:skills/ai-seo/SKILL.md (idea that consistent brand facts across the web shape AI answers); wespreadjam/openaeo:skills/openaeo/SKILL.md (listing same-name companies so their mentions are not counted)
@@ -56,6 +56,12 @@ Findings: `STALE` (an old value is present), `MISSING_ON_SOURCE` (the fact's own
 ## Verification
 - `cd $S && pytest -q` passes.
 - Re-run the same scans after fixes; the finding count drops and fixed sources show no STALE rows.
+
+## Where the ideas came from
+
+Corey Haines' [marketingskills](https://github.com/coreyhaines31/marketingskills) gave me the idea that a company's facts need to match everywhere on the web, because AI answers repeat whatever they find. The [openaeo](https://github.com/wespreadjam/openaeo) team at Jam gave me the idea of listing other companies with the same name, so their mentions don't get counted as yours.
+
+I liked these ideas, went to the official documentation from Google, Bing, and the AI companies, and wrote this skill from scratch. No text or code was copied.
 
 ## Sources
 - [S:g-business-details] [S:g-sd-policies] [S:g-ai-features] [S:oai-business-hub]
