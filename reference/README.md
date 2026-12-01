@@ -6,7 +6,7 @@ These are the other SEO skill sets, tools, standards, and papers we read while b
 
 Nothing in this folder is a skill, and nothing here is copied. Each entry is our own short description with a link to the original. Every project listed under "Other people's skills" is MIT licensed, and each is credited in [NOTICE.md](../NOTICE.md) with the exact commit we read.
 
-Last checked: 2026-12-01.
+Last checked: 2026-12-01. When we find another SEO or AI answer skill or tool worth knowing about, it goes here.
 
 ## Other people's skills
 
@@ -29,6 +29,7 @@ SEO apps an AI assistant can drive for you. These are full programs, not skills.
 |---|---|---|
 | [OpenSEO](https://github.com/every-app/open-seo) | A free, open source SEO app (MIT) you can run yourself or use hosted. It does keyword research, rank tracking, backlinks, site audits, and AI visibility, using DataForSEO for its data. | It comes with its own agent skills and an MCP server, so an assistant can use it directly. Running your own copy needs a DataForSEO key and either a Cloudflare account or Docker. We haven't set one up. |
 | [Graphed AI SEO Tool](https://github.com/graphed-inc/marketing-skills/tree/main/skills/ai-seo-tool) | An SEO app that a coding agent installs into your Graphed account. It covers keywords, rankings, competitors, backlinks, and AI mentions, and can show Search Console and Google Analytics data next to them. | Paid lookups are billed through Graphed, and every one is saved in the app's database. It has an MCP server too. We haven't tried it. |
+| [SEO Skill](https://seoskill.dev/tools/reverse-engineer-seo) | A hosted service with paid plans, by Ian Nuttall, that gives Claude Code, Codex, Cursor, and other agents an SEO skill, a command line tool, and an MCP server. It reads your Search Console and Google Analytics data, and runs keyword, competitor, backlink, and AI answer research on its own data account, or on your DataForSEO or Ahrefs key. | Its "reverse engineer" report looks at any site: when its Google traffic grew, which kinds of pages bring it, how much is brand searches, where its links and AI Overview citations come from, and ideas you could copy. Its suggested prompt has the agent say what the research will cost before spending anything. Each idea ends with a prompt that checks it against your own pages, and it suggests comparing Search Console clicks 28 days after a page goes live. We haven't tried it. |
 
 ## Standards and formats
 
