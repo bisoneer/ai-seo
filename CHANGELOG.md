@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.3.1 - 2026-12-01
-- The validator now flags stock AI phrases ("leverage", "comprehensive", "serves as", and others) in any markdown file, so the docs keep sounding like a person wrote them.
+- The validator now flags stock phrases that make text sound machine-written, in any markdown file, so the docs keep sounding like a person wrote them. The list is `AI_PHRASES` in `tools/validate_skills.py`.
 
 ## 0.3.0 - 2026-12-01
 - Repo, plugin, and marketplace renamed from `aeo-seo` to `ai-seo`. GitHub redirects the old URL. If you installed the plugin, reinstall it: `/plugin marketplace add jbrck/ai-seo` then `/plugin install ai-seo@ai-seo` in Claude Code, or `hermes plugins install jbrck/ai-seo`. Skill names are unchanged.
