@@ -4,6 +4,7 @@
 - The validator now flags stock phrases that make text sound machine-written, in any markdown file, so the docs keep sounding like a person wrote them. The list is `AI_PHRASES` in `tools/validate_skills.py`.
 - New `reference/` page: other people's SEO skills, including the ones we learned from and Ian Nuttall's SEO Skill, SEO tools an assistant can drive (OpenSEO, Graphed AI SEO Tool), the standards and formats the skills follow, and the research behind them.
 - The README now opens with a map of the repo, and the tool add-ons section lists a planned Semrush add-on with its placeholder repo.
+- README wording made plainer: the repeated "In short:" label at the top of each section is gone, and the sentence stays.
 
 ## 0.3.0 - 2026-12-01
 - Repo, plugin, and marketplace renamed from `aeo-seo` to `ai-seo`. GitHub redirects the old URL. If you installed the plugin, reinstall it: `/plugin marketplace add jbrck/ai-seo` then `/plugin install ai-seo@ai-seo` in Claude Code, or `hermes plugins install jbrck/ai-seo`. Skill names are unchanged.
