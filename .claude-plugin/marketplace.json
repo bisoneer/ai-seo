@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "ai-seo and its vendor tool skills",
-    "version": "0.3.7"
+    "version": "0.3.8"
   },
   "plugins": [
     {
       "name": "ai-seo",
       "source": "./",
-      "description": "Cited, tested AI SEO skills (search and AI answer visibility): technical audits, AI crawler access, Search Console, page reviews, structured data, query research, site structure, brand facts, and AI answer audits."
+      "description": "Cited, tested AI SEO skills (search and AI answer visibility): technical audits, AI crawler access, Search Console, page reviews, structured data, query research, site structure, hreflang for language and country versions, brand facts, and AI answer audits."
     },
     {
       "name": "screaming-frog-agent-skills",

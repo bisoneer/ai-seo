@@ -184,8 +184,8 @@
       ],
       "final_url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
       "last_updated": "2026-07-10",
-      "fingerprint": "sha256:07b91aae02f8ed15",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:cf757fe48859d10f",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-block-indexing",
@@ -212,8 +212,8 @@
       ],
       "final_url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
       "last_updated": "2026-11-27",
-      "fingerprint": "sha256:7dca160959f89549",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:4a91e28625660238",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-links-crawlable",
@@ -240,8 +240,37 @@
       ],
       "final_url": "https://developers.google.com/search/docs/specialty/international/localized-versions",
       "last_updated": "2026-09-21",
-      "fingerprint": "sha256:b69038c1ff90fe43",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:63d79e6e9c3cb965",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "g-multi-regional",
+      "publisher": "Google",
+      "title": "Managing multi-regional and multilingual sites",
+      "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites",
+      "kind": "official",
+      "topics": [
+        "international"
+      ],
+      "final_url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites",
+      "last_updated": "2025-12-10",
+      "fingerprint": "sha256:d5f30202f888b7c9",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "iana-subtags",
+      "publisher": "IANA",
+      "title": "Language Subtag Registry",
+      "url": "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry",
+      "kind": "standard",
+      "topics": [
+        "international"
+      ],
+      "note": "Source of skills/hreflang/assets/subtags.json. A changed fingerprint means a new File-Date; rebuild the asset with build_subtags.py.",
+      "final_url": "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry",
+      "last_updated": null,
+      "fingerprint": "sha256:e94e251c17627cb5",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-title-links",

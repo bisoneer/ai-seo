@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.8 - 2026-12-01
+- New skill, `hreflang`, for sites with language or country versions. `hreflang_map.py` reads hreflang from HTML tags, HTTP headers, and sitemaps; `hreflang_check.py` grades each problem against Google's rules (return links, self links, codes, targets that redirect, canonicals in another language, mixed methods); `locale_parity.py` flags versions whose main text is still untranslated; `lang_redirect_probe.py` finds pages that redirect or change by browser language; `hreflang_build.py` writes correct tags as HTML, headers, or a sitemap. Language, script, and region codes come from the IANA registry, bundled and rebuilt with `build_subtags.py`.
+- `technical-audit` 0.2.8: hands language and country versions to `hreflang`.
+- Sources: added Google's multi-regional sites guide and the IANA Language Subtag Registry, and re-read the localized versions, canonical, and sitemap pages.
+
 ## 0.3.7 - 2026-12-01
 - `ai-crawler-access`: `OAI-AdsBot` is now in the bot list with OpenAI's published IP ranges, so `robots_ai.py`, `fetch_ranges.py`, and `ai_bot_logs.py` all recognize it. A new `ads` purpose marks it.
 

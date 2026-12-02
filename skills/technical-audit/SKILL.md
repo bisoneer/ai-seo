@@ -5,9 +5,9 @@ license: MIT
 compatibility: Python 3 (standard library) for the scripts; curl; a real browser for rendered text; optional Chrome UX Report API key in CRUX_API_KEY; web access.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.2.7
+  version: 0.2.8
   tags: seo, technical, crawl, indexing, canonical, sitemap, rendering, core-web-vitals
-  related_skills: search-program, ai-crawler-access, search-console, structured-data, site-structure, screaming-frog
+  related_skills: search-program, ai-crawler-access, search-console, structured-data, site-structure, hreflang, screaming-frog
   provenance: coreyhaines31/marketingskills:skills/seo-audit/SKILL.md (checklist coverage ideas for crawlability, indexation, and speed); nowork-studio/notfair-plugin:skills/sitemap-audit/SKILL.md (idea of checking sitemap hosts and listed-URL status); nowork-studio/notfair-plugin:skills/broken-link-checker/SKILL.md (idea of reporting links to dead internal URLs); AgriciDaniel/claude-seo:scripts/crux_history.py (idea of pulling CrUX history for trends, ideas only with no code or text used); AgriciDaniel/claude-seo:scripts/drift_compare.py (idea of snapshotting key page elements and comparing later, ideas only with no code or text used)
 ---
 
@@ -22,7 +22,7 @@ Finds what stops pages from being crawled, rendered, or indexed, starting with m
 - Before and after a migration, redesign, CMS or CDN change
 - Quarterly, per `search-program`
 
-Don't use for: AI crawler and robots questions (`ai-crawler-access`), GSC data pulls (`search-console`), schema design (`structured-data`).
+Don't use for: AI crawler and robots questions (`ai-crawler-access`), GSC data pulls (`search-console`), schema design (`structured-data`), language and country versions (`hreflang`).
 
 ## Inputs
 - `urls-priority.txt` from `search-program`.

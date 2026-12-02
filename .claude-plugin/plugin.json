@@ -1,7 +1,7 @@
 {
   "name": "ai-seo",
-  "version": "0.3.7",
-  "description": "Cited, tested SEO and AI answer visibility (AEO) skills: technical audits, AI crawler access, Search Console, page reviews, structured data, query research, site structure, brand facts, and AI answer audits.",
+  "version": "0.3.8",
+  "description": "Cited, tested SEO and AI answer visibility (AEO) skills: technical audits, AI crawler access, Search Console, page reviews, structured data, query research, site structure, hreflang for language and country versions, brand facts, and AI answer audits.",
   "author": {
     "name": "Justin Brock",
     "url": "https://github.com/jbrck"
