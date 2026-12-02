@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.7 - 2026-12-01
+- `ai-crawler-access`: `OAI-AdsBot` is now in the bot list with OpenAI's published IP ranges, so `robots_ai.py`, `fetch_ranges.py`, and `ai_bot_logs.py` all recognize it. A new `ads` purpose marks it.
+
 ## 0.3.6 - 2026-12-01
 - Re-read the 12 cited sources that changed since 2026-11-30 and stored their new fingerprints.
 - `brand-facts`: OpenAI now says claiming a ChatGPT business profile "doesn't guarantee increased visibility", a weaker claim than the skill gave it; the skill quotes the new wording and adds that ads don't influence answers.

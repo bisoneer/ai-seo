@@ -7,7 +7,7 @@ import json
 import pathlib
 
 REGISTRY = pathlib.Path(__file__).resolve().parent.parent / "assets" / "ai_bots.json"
-PURPOSES = {"training", "search", "user-fetch", "search+ai", "control-token", "mixed", "legacy"}
+PURPOSES = {"training", "search", "user-fetch", "search+ai", "control-token", "mixed", "legacy", "ads"}
 KINDS = {"crawler", "token"}
 
 

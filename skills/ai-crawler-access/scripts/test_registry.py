@@ -51,3 +51,9 @@ def test_scripts_read_the_registry():
     assert {a[0] for a in robots_ai.AGENTS} == {b["token"] for b in reg.bots()}
     assert set(ai_bot_logs.AGENT_TOKENS) == crawlers
     assert set(ua_probe.AI_UAS) == {b["token"] for b in reg.bots() if b.get("ua")}
+
+
+def test_openai_ads_bot_is_listed_as_ads():
+    b = {x["token"]: x for x in reg.bots()}["OAI-AdsBot"]
+    assert b["purpose"] == "ads" and b["operator"] == "OpenAI"
+    assert b["ip_ranges_url"] == "https://openai.com/adsbot.json"
