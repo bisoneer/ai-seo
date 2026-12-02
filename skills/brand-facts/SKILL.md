@@ -49,7 +49,7 @@ Findings: `STALE` (an old value is present), `MISSING_ON_SOURCE` (the fact's own
 ## Pitfalls
 - Never fix facts on third-party sites by creating fake accounts or reviews. Only owned or legitimately claimable profiles.
 - `facts_drift.py` matches strings. Add every format the price appears in (`$49/mo`, `$49 per month`, `49 USD`) to `current` and `stale`.
-- Claiming the ChatGPT business profile lets the business correct its details and see insights. OpenAI says claiming or disputing a profile doesn't change its visibility in ChatGPT [S:oai-business-hub], so never sell it as a way to get recommended.
+- Claiming the ChatGPT business profile lets the business correct its details and see insights. OpenAI says claiming "doesn't guarantee increased visibility or give you direct control over ChatGPT's independent recommendations", and that advertising doesn't influence those answers [S:oai-business-hub], so never sell it as a way to get recommended.
 - Never share a verification code with anyone, OpenAI Support included [S:oai-business-hub].
 - Facts need a verification date. A fact nobody re-verified in 6 months is unverified.
 

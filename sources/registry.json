@@ -54,9 +54,9 @@
         "on-page"
       ],
       "final_url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
-      "last_updated": "2025-12-10",
-      "fingerprint": "sha256:9bea099d24365112",
-      "checked_on": "2026-11-30"
+      "last_updated": "2026-12-01",
+      "fingerprint": "sha256:0a48aed22da500a7",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-helpful-content",
@@ -83,9 +83,9 @@
         "policy"
       ],
       "final_url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
-      "last_updated": "2026-10-01",
-      "fingerprint": "sha256:fce6231145093d7f",
-      "checked_on": "2026-11-30"
+      "last_updated": "2026-12-01",
+      "fingerprint": "sha256:a94929d31ca9c360",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-ai-features",
@@ -380,9 +380,9 @@
         "changes"
       ],
       "final_url": "https://developers.google.com/search/updates",
-      "last_updated": "2026-11-27",
-      "fingerprint": "sha256:85d44d1a6e7e8f79",
-      "checked_on": "2026-11-30"
+      "last_updated": "2026-12-01",
+      "fingerprint": "sha256:d0b5e50160f07c08",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-status-dashboard",
@@ -451,8 +451,8 @@
       ],
       "final_url": "https://developers.openai.com/api/docs/bots",
       "last_updated": null,
-      "fingerprint": "sha256:637909c27c8d3a31",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:3d3262f28c881de4",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "oai-chatgpt-search",
@@ -465,8 +465,8 @@
       ],
       "final_url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
       "last_updated": null,
-      "fingerprint": "sha256:587159952cb585d4",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:802123191f83a8bb",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "oai-web-search-tool",
@@ -479,8 +479,8 @@
       ],
       "final_url": "https://developers.openai.com/api/docs/guides/tools-web-search",
       "last_updated": null,
-      "fingerprint": "sha256:2c9ecd63e910bcf1",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:3228b2e4eadc47c5",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "anthropic-crawlers",
@@ -773,8 +773,8 @@
       "note": "Proposal. No major AI search engine documents using it.",
       "final_url": "https://llmstxt.org/",
       "last_updated": null,
-      "fingerprint": "sha256:6d6266176f97502a",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:2d8169dd0104217f",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "geo-paper",
@@ -802,8 +802,8 @@
       ],
       "final_url": "https://github.com/coreyhaines31/marketingskills",
       "last_updated": null,
-      "fingerprint": "sha256:f44e8310de8d5b8e",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:6681de4b319b5af3",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "up-notfair",
@@ -816,8 +816,8 @@
       ],
       "final_url": "https://github.com/nowork-studio/notfair-plugin",
       "last_updated": null,
-      "fingerprint": "sha256:8a174e48ab8c084f",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:defcf4f2e5c337b0",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-ai-optimization-guide",
@@ -948,22 +948,22 @@
       ],
       "final_url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt",
       "last_updated": null,
-      "fingerprint": "sha256:5db77c7fbe092ecd",
-      "checked_on": "2026-11-30"
+      "fingerprint": "sha256:e50a780b600d57b3",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-ranking-systems",
       "publisher": "Google",
       "title": "A guide to Google Search ranking systems",
-      "url": "https://developers.google.com/search/docs/appearance/ranking-systems-guide",
+      "url": "https://developers.google.com/search/docs/ranking/ranking-systems-guide",
       "kind": "official",
       "topics": [
         "ranking"
       ],
-      "final_url": "https://developers.google.com/search/docs/appearance/ranking-systems-guide",
-      "last_updated": "2025-12-10",
-      "fingerprint": "sha256:8d0ba1ccee5a9b83",
-      "checked_on": "2026-11-30"
+      "final_url": "https://developers.google.com/search/docs/ranking/ranking-systems-guide",
+      "last_updated": "2026-12-01",
+      "fingerprint": "sha256:da683d4e4a8d9782",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-quality-reviews",
@@ -983,15 +983,15 @@
       "id": "g-core-updates",
       "publisher": "Google",
       "title": "Google Search's core updates and your website",
-      "url": "https://developers.google.com/search/docs/appearance/core-updates",
+      "url": "https://developers.google.com/search/docs/ranking/core-updates",
       "kind": "official",
       "topics": [
         "measurement"
       ],
-      "final_url": "https://developers.google.com/search/docs/appearance/core-updates",
-      "last_updated": "2025-12-10",
-      "fingerprint": "sha256:4acf87d6632e1645",
-      "checked_on": "2026-11-30"
+      "final_url": "https://developers.google.com/search/docs/ranking/core-updates",
+      "last_updated": "2026-12-01",
+      "fingerprint": "sha256:5c6c1a42ecc9374d",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "g-search-central-blog",

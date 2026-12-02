@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.6 - 2026-12-01
+- Re-read the 12 cited sources that changed since 2026-11-30 and stored their new fingerprints.
+- `brand-facts`: OpenAI now says claiming a ChatGPT business profile "doesn't guarantee increased visibility", a weaker claim than the skill gave it; the skill quotes the new wording and adds that ads don't influence answers.
+- `search-program`: explains llms.txt v2.1 (Lighthouse checks for the file, AI labs publish one for their developer docs) without treating it as a search signal.
+- `ai-crawler-access`: adds OpenAI's new `OAI-AdsBot`.
+- Google moved its ranking systems and core updates pages under `/search/docs/ranking/`; the registry follows.
+
 ## 0.3.5 - 2026-12-01
 - `reference/corrections.md` no longer treats Google as the judge of AI answers in general. I removed the entries on structured data and llms.txt for AI (only Google had spoken, and Bing says structured data may help Copilot grounding), folded the passage length claim into the GEO paper entry, and added Bing's guidelines on word count, titles, and JavaScript.
 - Footnotes now give one entry per project, with that project's last update date and links to every cited line at its latest commit.
