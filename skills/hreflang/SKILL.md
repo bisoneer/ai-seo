@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3 (standard library) for the scripts; web access; optional Search Console access through the search-console skill for per-market numbers.
 metadata:
   author: Justin Brock (jbrck)
-  version: 0.1.0
+  version: 0.1.1
   tags: seo, hreflang, international, multilingual, localization, x-default, canonical, sitemap
   related_skills: technical-audit, site-structure, search-console, ai-answer-audit, search-program, screaming-frog
   provenance: AgriciDaniel/claude-seo:skills/seo-hreflang/SKILL.md (checklist ideas for self links, return links, x-default, codes, and canonical and protocol consistency, plus generating tags as HTML, header, or sitemap and comparing content across versions, ideas only with no code or text used); wespreadjam/openaeo:knowledge/case-studies/multilingual-market.md (measuring each language as its own market and writing local questions natively, ideas only with no text used)

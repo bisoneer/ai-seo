@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.9 - 2026-12-01
+- `hreflang` 0.1.1 and `search-console` 0.2.7: swapped example text in a test fixture and a usage line for neutral, made-up examples (a bakery page and the query "standing desk").
+
 ## 0.3.8 - 2026-12-01
 - New skill, `hreflang`, for sites with language or country versions. `hreflang_map.py` reads hreflang from HTML tags, HTTP headers, and sitemaps; `hreflang_check.py` grades each problem against Google's rules (return links, self links, codes, targets that redirect, canonicals in another language, mixed methods); `locale_parity.py` flags versions whose main text is still untranslated; `lang_redirect_probe.py` finds pages that redirect or change by browser language; `hreflang_build.py` writes correct tags as HTML, headers, or a sitemap. Language, script, and region codes come from the IANA registry, bundled and rebuilt with `build_subtags.py`.
 - `technical-audit` 0.2.8: hands language and country versions to `hreflang`.
