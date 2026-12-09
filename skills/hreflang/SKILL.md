@@ -4,7 +4,7 @@ description: "Use when a site has language or country versions. Check."
 license: MIT
 compatibility: Python 3 (standard library) for the scripts; web access; optional Search Console access through the search-console skill for per-market numbers.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.1.1
   tags: seo, hreflang, international, multilingual, localization, x-default, canonical, sitemap
   related_skills: technical-audit, site-structure, search-console, ai-answer-audit, search-program, screaming-frog

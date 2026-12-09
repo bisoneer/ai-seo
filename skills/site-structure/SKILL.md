@@ -4,7 +4,7 @@ description: "Use when planning URLs, hubs, or internal links."
 license: MIT
 compatibility: Needs web access to read the live site.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.2
   tags: seo, information-architecture, internal-linking, urls, navigation, migrations
   related_skills: search-program, technical-audit, query-research, content-opportunities

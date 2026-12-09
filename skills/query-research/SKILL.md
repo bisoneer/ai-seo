@@ -4,7 +4,7 @@ description: "Use when choosing queries or buyer questions to target."
 license: MIT
 compatibility: Python 3 (standard library) for the script; web access.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.3
   tags: seo, aeo, keyword-research, buyer-questions, autocomplete, intent, competitors
   related_skills: search-program, search-console, content-opportunities, site-structure, ai-answer-audit, ahrefs, dataforseo

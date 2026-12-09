@@ -4,7 +4,7 @@ description: "Use when reviewing one page for search and AI answers."
 license: MIT
 compatibility: Needs web access and a real browser to check the live page and SERP.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.4
   tags: seo, aeo, on-page, title, meta-description, content-quality, intent
   related_skills: search-program, technical-audit, structured-data, search-console, brand-facts

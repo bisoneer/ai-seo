@@ -4,7 +4,7 @@ description: "Use when pulling GSC or Bing Webmaster data. Read it right."
 license: MIT
 compatibility: Python 3 (standard library); a Google Search Console OAuth token in GSC_ACCESS_TOKEN; optional Bing Webmaster API key in BING_WEBMASTER_API_KEY; web access.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.7
   tags: seo, google-search-console, bing-webmaster-tools, url-inspection, indexnow, measurement
   related_skills: search-program, content-opportunities, technical-audit

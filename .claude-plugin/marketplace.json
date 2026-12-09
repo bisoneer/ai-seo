@@ -2,7 +2,7 @@
   "name": "ai-seo",
   "owner": {
     "name": "Justin Brock",
-    "url": "https://github.com/jbrck"
+    "url": "https://github.com/bisoneer"
   },
   "metadata": {
     "description": "ai-seo and its vendor tool skills",
@@ -18,7 +18,7 @@
       "name": "screaming-frog-agent-skills",
       "source": {
         "source": "github",
-        "repo": "jbrck/screaming-frog-agent-skills"
+        "repo": "bisoneer/screaming-frog-agent-skills"
       },
       "description": "Screaming Frog SEO Spider skill for AI agents: headless crawls and crawl triage. Tool skill for ai-seo."
     },
@@ -26,7 +26,7 @@
       "name": "ahrefs-agent-skills",
       "source": {
         "source": "github",
-        "repo": "jbrck/ahrefs-agent-skills"
+        "repo": "bisoneer/ahrefs-agent-skills"
       },
       "description": "Ahrefs skill for AI agents: API v3 pulls with unit tracking. Tool skill for ai-seo."
     },
@@ -34,7 +34,7 @@
       "name": "profound-agent-skills",
       "source": {
         "source": "github",
-        "repo": "jbrck/profound-agent-skills"
+        "repo": "bisoneer/profound-agent-skills"
       },
       "description": "Profound skill for AI agents: AI visibility and citation reports. Tool skill for ai-seo."
     },
@@ -42,7 +42,7 @@
       "name": "dataforseo-agent-skills",
       "source": {
         "source": "github",
-        "repo": "jbrck/dataforseo-agent-skills"
+        "repo": "bisoneer/dataforseo-agent-skills"
       },
       "description": "DataForSEO skill for AI agents: SERP, keyword, and budgeted LLM answer pulls. Tool skill for ai-seo."
     }

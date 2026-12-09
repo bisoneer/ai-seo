@@ -4,7 +4,7 @@ description: "Use when brand facts or pricing drift. Find stale copies."
 license: MIT
 compatibility: Python 3 (standard library) for the script; web access and a real browser for JavaScript pages.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.4
   tags: aeo, entity, brand, pricing, consistency, knowledge-panel
   related_skills: search-program, ai-answer-audit, structured-data, page-review

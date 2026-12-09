@@ -4,7 +4,7 @@ description: "Use when running SEO/AEO for a client. Plan and report."
 license: MIT
 compatibility: Needs web access to read live pages and SERPs.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.9
   tags: seo, aeo, program, prioritization, reporting, cadence
   related_skills: technical-audit, ai-crawler-access, search-console, page-review, structured-data, query-research, content-opportunities, site-structure, brand-facts, ai-answer-audit, screaming-frog, ahrefs, profound, dataforseo

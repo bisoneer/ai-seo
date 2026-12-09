@@ -4,7 +4,7 @@ description: "Use when a site may have crawl or index problems. Audit."
 license: MIT
 compatibility: Python 3 (standard library) for the scripts; curl; a real browser for rendered text; optional Chrome UX Report API key in CRUX_API_KEY; web access.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.8
   tags: seo, technical, crawl, indexing, canonical, sitemap, rendering, core-web-vitals
   related_skills: search-program, ai-crawler-access, search-console, structured-data, site-structure, hreflang, screaming-frog

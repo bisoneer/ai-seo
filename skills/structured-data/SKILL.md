@@ -4,7 +4,7 @@ description: "Use when adding or fixing JSON-LD. Match visible content."
 license: MIT
 compatibility: Needs web access to read the live page.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.2
   tags: seo, aeo, schema-org, json-ld, rich-results, entity
   related_skills: search-program, technical-audit, page-review, brand-facts

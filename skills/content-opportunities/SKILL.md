@@ -4,7 +4,7 @@ description: "Use when finding pages to improve, merge, or prune."
 license: MIT
 compatibility: Python 3 (standard library) for the script; a Search Console export.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.3
   tags: seo, content, striking-distance, cannibalization, content-decay, pruning
   related_skills: search-program, search-console, page-review, query-research, site-structure, ahrefs, dataforseo

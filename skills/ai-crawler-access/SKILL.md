@@ -4,7 +4,7 @@ description: "Use when AI bots may be blocked or unseen. Prove access."
 license: MIT
 compatibility: Python 3 (standard library) for the scripts; web access; server access logs for the log check.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.5
   tags: aeo, ai-crawlers, robots, cdn, logs, gptbot, claudebot, perplexitybot
   related_skills: search-program, technical-audit, ai-answer-audit, brand-facts

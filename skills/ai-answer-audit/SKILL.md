@@ -4,7 +4,7 @@ description: "Use when checking what AI says about a brand. Score it."
 license: MIT
 compatibility: Python 3 (standard library) for the script; a real browser or AI vendor API keys to sample answers.
 metadata:
-  author: Justin Brock (jbrck)
+  author: bisoneer
   version: 0.2.9
   tags: aeo, ai-visibility, chatgpt, perplexity, claude, gemini, grok, ai-overviews, citations
   related_skills: search-program, brand-facts, ai-crawler-access, query-research, dataforseo, profound
