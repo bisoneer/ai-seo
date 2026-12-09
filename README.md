@@ -39,11 +39,11 @@ Each tool has its own repo, named `<tool>-agent-skills`, so you only install the
 
 | Skill | What it does |
 |---|---|
-| [`screaming-frog`](https://github.com/jbrck/screaming-frog-agent-skills/blob/main/skills/screaming-frog/SKILL.md) | Runs Screaming Frog, a desktop program that visits every page of your website the way Google does, and turns its very large spreadsheet into a short list of real problems. |
-| [`ahrefs`](https://github.com/jbrck/ahrefs-agent-skills/blob/main/skills/ahrefs/SKILL.md) | Pulls data from Ahrefs, a paid service that estimates which websites link to yours and what people search for, and keeps track of how much each request costs. |
-| [`profound`](https://github.com/jbrck/profound-agent-skills/blob/main/skills/profound/SKILL.md) | Pulls reports from Profound, a paid service that asks AI assistants a fixed set of questions on a schedule and tracks how often they mention and recommend your brand. |
-| [`dataforseo`](https://github.com/jbrck/dataforseo-agent-skills/blob/main/skills/dataforseo/SKILL.md) | Pulls Google results, search volumes, and AI assistant answers from DataForSEO, a pay-per-use data service, and stops before it spends more than the budget you set. |
-| [Semrush (planned)](https://github.com/jbrck/semrush-agent-skills) | Not built yet. Will pull keyword, ranking, and link data from Semrush, a paid SEO data service, and save it where the skills above can read it. |
+| [`screaming-frog`](https://github.com/bisoneer/screaming-frog-agent-skills/blob/main/skills/screaming-frog/SKILL.md) | Runs Screaming Frog, a desktop program that visits every page of your website the way Google does, and turns its very large spreadsheet into a short list of real problems. |
+| [`ahrefs`](https://github.com/bisoneer/ahrefs-agent-skills/blob/main/skills/ahrefs/SKILL.md) | Pulls data from Ahrefs, a paid service that estimates which websites link to yours and what people search for, and keeps track of how much each request costs. |
+| [`profound`](https://github.com/bisoneer/profound-agent-skills/blob/main/skills/profound/SKILL.md) | Pulls reports from Profound, a paid service that asks AI assistants a fixed set of questions on a schedule and tracks how often they mention and recommend your brand. |
+| [`dataforseo`](https://github.com/bisoneer/dataforseo-agent-skills/blob/main/skills/dataforseo/SKILL.md) | Pulls Google results, search volumes, and AI assistant answers from DataForSEO, a pay-per-use data service, and stops before it spends more than the budget you set. |
+| [Semrush (planned)](https://github.com/bisoneer/semrush-agent-skills) | Not built yet. Will pull keyword, ranking, and link data from Semrush, a paid SEO data service, and save it where the skills above can read it. |
 
 The small programs (scripts) in each skill need only Python 3, which most computers already have, and each one has its own tests.
 
@@ -73,7 +73,7 @@ The skills follow the open [Agent Skills](https://agentskills.io/specification) 
 Claude Code, from the `ai-seo` marketplace:
 
 ```
-/plugin marketplace add jbrck/ai-seo
+/plugin marketplace add bisoneer/ai-seo
 /plugin install ai-seo@ai-seo
 /plugin install screaming-frog-agent-skills@ai-seo
 /plugin install ahrefs-agent-skills@ai-seo
@@ -84,7 +84,7 @@ Claude Code, from the `ai-seo` marketplace:
 Hermes Agent:
 
 ```bash
-hermes plugins install jbrck/ai-seo --no-enable
+hermes plugins install bisoneer/ai-seo --no-enable
 hermes plugins enable ai-seo
 ```
 
@@ -97,7 +97,7 @@ Plugin loaders may prefix skill names with the plugin name (for example `ai-seo:
 For any agent that reads `SKILL.md` folders. Symlinks keep the skills current with `git pull`:
 
 ```bash
-git clone https://github.com/jbrck/ai-seo.git ~/ai-seo
+git clone https://github.com/bisoneer/ai-seo.git ~/ai-seo
 mkdir -p ~/.agents/skills
 ln -s ~/ai-seo/skills/* ~/.agents/skills/
 ```

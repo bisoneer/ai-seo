@@ -5,10 +5,10 @@
   "description": "Cited, tested SEO and AI answer visibility (AEO) skills: technical audits, AI crawler access, Search Console, page reviews, structured data, query research, site structure, hreflang for language and country versions, brand facts, and AI answer audits.",
   "author": {
     "name": "Justin Brock",
-    "url": "https://github.com/jbrck"
+    "url": "https://github.com/bisoneer"
   },
-  "homepage": "https://github.com/jbrck/ai-seo",
-  "repository": "https://github.com/jbrck/ai-seo",
+  "homepage": "https://github.com/bisoneer/ai-seo",
+  "repository": "https://github.com/bisoneer/ai-seo",
   "license": "MIT",
   "keywords": [
     "seo",

@@ -26,7 +26,7 @@ import zlib
 INCIDENTS_URL = "https://status.search.google.com/incidents.json"
 BLOG_URL = "https://developers.google.com/static/search/blog/feed.xml"
 DASHBOARD = "https://status.search.google.com"
-UA = "ai-seo google_updates.py (+https://github.com/jbrck/ai-seo)"
+UA = "ai-seo google_updates.py (+https://github.com/bisoneer/ai-seo)"
 
 
 def _gunzip(data):

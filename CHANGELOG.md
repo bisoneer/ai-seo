@@ -42,7 +42,7 @@
 - README wording made plainer: the repeated "In short:" label at the top of each section is gone, and the sentence stays.
 
 ## 0.3.0 - 2026-12-01
-- Repo, plugin, and marketplace renamed from `aeo-seo` to `ai-seo`. GitHub redirects the old URL. If you installed the plugin, reinstall it: `/plugin marketplace add jbrck/ai-seo` then `/plugin install ai-seo@ai-seo` in Claude Code, or `hermes plugins install jbrck/ai-seo`. Skill names are unchanged.
+- Repo, plugin, and marketplace renamed from `aeo-seo` to `ai-seo`. GitHub redirects the old URL. If you installed the plugin, reinstall it: `/plugin marketplace add bisoneer/ai-seo` then `/plugin install ai-seo@ai-seo` in Claude Code, or `hermes plugins install bisoneer/ai-seo`. Skill names are unchanged.
 
 ## 0.2.17 - 2026-12-01
 Google's 2026-12-01 Search Console and AI search announcements (checked against Google's blog and help pages, prompted by a Marie Haynes post).
@@ -135,7 +135,7 @@ Ideas from graphed-inc/marketing-skills `skills/ai-search` (MIT), rebuilt as scr
 - Tool repos and plugins renamed to `screaming-frog-agent-skills`, `ahrefs-agent-skills`, `profound-agent-skills`, and `dataforseo-agent-skills`; README links and marketplace entries updated.
 
 ## 0.2.1 - 2026-11-28
-- Tool repos renamed to `jbrck/screaming-frog`, `jbrck/ahrefs`, `jbrck/profound`, and `jbrck/dataforseo`; README links and marketplace entries updated.
+- Tool repos renamed to `bisoneer/screaming-frog`, `bisoneer/ahrefs`, `bisoneer/profound`, and `bisoneer/dataforseo`; README links and marketplace entries updated.
 
 ## 0.2.0 - 2026-11-28
 - Packaged as a portable plugin: root `plugin.json` (Agent Plugins 1.0.0) for Hermes Agent, Cursor, and other Agent Plugins clients, plus `.claude-plugin/plugin.json` for Claude Code.
