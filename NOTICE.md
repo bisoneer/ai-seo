@@ -1,6 +1,6 @@
 # Provenance
 
-This repository is an original skill set written by Justin Brock. The skill text, scripts, tests, and tools here were written for this repository. No skill file was copied from another project.
+This repository is an original skill set written by bisoneer. The skill text, scripts, tests, and tools here were written for this repository. No skill file was copied from another project.
 
 Other people's skill projects gave me some of the core ideas: a section order, a checklist item, a way to measure something. I liked those ideas, went to the official documentation, and wrote each skill from scratch. Each skill credits the people behind those ideas in its "Where the ideas came from" section, and in its frontmatter under `metadata.provenance` with the project, file, and idea. Those projects:
 
